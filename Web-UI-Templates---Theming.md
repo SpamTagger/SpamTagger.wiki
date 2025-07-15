@@ -1,12 +1,12 @@
 ## WARNING
 
-When you customize your MailCleaner interfaces or reports, it's your **responsibility** to maintain your template. When you have differences between our default template (in which we deploy bug fix, new features etc.) and your new one, you have to reconcile our changes with yours manually. You can make note of any changes made within the default theme directories in the Git history and apply changes as necessary. 
+When you customize your SpamTagger Plus interfaces or reports, it's your **responsibility** to maintain your template. When you have differences between our default template (in which we deploy bug fix, new features etc.) and your new one, you have to reconcile our changes with yours manually. You can make note of any changes made within the default theme directories in the Git history and apply changes as necessary. 
 
 ## Introduction
 
 The web user interface is based on template files and thus can be customized to a significant degree, as long as all of the necessary variables and substitution strings remain intact.
 
-Please make sure that you leave all MailCleaner © Copyrights intact and continue to provide upstream links to our license and source code in order to remain compliant with the license requirements.
+Please make sure that you leave all SpamTagger Plus © Copyrights intact and continue to provide upstream links to our license and source code in order to remain compliant with the license requirements.
 
 ## Creating your own template directories
 
@@ -52,10 +52,10 @@ header_bg.png       75 high   Header background, repeated
 
 ## Apply your custom template
 
-To activate your templates, you need to modify [`Configuration->Domains->[select domain]->Templates->Web user GUI`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#templates) which should now have your new template listed. 
+To activate your templates, you need to modify [`Configuration->Domains->[select domain]->Templates->Web user GUI`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#templates) which should now have your new template listed. 
 
-The default template to use for quarantine summaries as set in [`Configuration->Domains->[select domain]->Preferences`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Preferences).
+The default template to use for quarantine summaries as set in [`Configuration->Domains->[select domain]->Preferences`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Preferences).
 
-Note: The user login page will use the template configured for the [`Configuration->General settings->Defaults->Default domain`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Defaults], since the user's domain is not yet known by the time they arrive at the login page.
+Note: The user login page will use the template configured for the [`Configuration->General settings->Defaults->Default domain`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Defaults], since the user's domain is not yet known by the time they arrive at the login page.
 
 Also note: System emails have different contents per language. If the template does not exist for the selected language, that user will fallback to the default template in their language. If you have users who are using other languages, you should ensure that you apply your changes (eg. new images) to each language directory.

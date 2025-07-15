@@ -1,6 +1,6 @@
 # Installation
 
-Please contact MailCleaner sales to get a trial license.
+Please contact SpamTagger Plus sales to get a trial license.
 
 When this is done, you will receive an activation email from ESET with the subject "Invitation to ESET MSP Administrator". You will also receive a 9 character license key (format: XXX-XXX-XXX) from our sales team. You need to have that key and complete the registration process from the ESET email before proceeding.
 

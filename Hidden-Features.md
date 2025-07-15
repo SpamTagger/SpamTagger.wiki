@@ -1,4 +1,4 @@
-MailCleaner is a very open platform. It provides full access to essentially all of the source code and configuration files. This is a very good thing, because it allows admins the flexibility to apply their own changes and configurations beyond what is possible in the Administrator Interface. However, you need to do so with extreme caution. Changes to the source code or system components can easily break expected behavior or block the Git repository from updating.
+SpamTagger Plus is a very open platform. It provides full access to essentially all of the source code and configuration files. This is a very good thing, because it allows admins the flexibility to apply their own changes and configurations beyond what is possible in the Administrator Interface. However, you need to do so with extreme caution. Changes to the source code or system components can easily break expected behavior or block the Git repository from updating.
 
 Below are some hacks that can be done without too much risk, and in some cases, we have even added shortcuts to make them easier and safer. However, these are still generally risky of advanced options that we discourage you from using unless you have no other choice. Use any of them at your own risk and expect us not to be able to provide support in the event that these do cause problems.
 
@@ -20,7 +20,7 @@ Wildcard addresses can be allowed with '*'. For example you can whitelist a doma
 
 ### Legacy Support
 
-Until recently a beta version of this feature used this pre-existing field for the host list [`Configuration->AntiSpam->Trusted IPs/Networks`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Trusted-IPs/Networks).
+Until recently a beta version of this feature used this pre-existing field for the host list [`Configuration->AntiSpam->Trusted IPs/Networks`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Trusted-IPs/Networks).
 
 This configuration is still supported if the 'full_whitelisted_hosts.list' file does not exist. It is recommended that you migrate to the dedicated file if you have been using the "Trusted IPs/Networks" field.
 
@@ -32,11 +32,11 @@ This feature functions by being the highest priority router in the Incoming MTA 
 
 ## More Frequent Summary Reports
 
-MailCleaner sends summaries about the mail caught in spam filters per day, week or month.
+SpamTagger Plus sends summaries about the mail caught in spam filters per day, week or month.
 
 If you want to get it more often within any of those cycles, this is doable but there are **STRONG** downsides since the code sending these summaries was not meant to be use that way. 
 
-To avoid getting those downsides, we recommend just using the Tag mode of MailCleaner. The mail server or user's mail reader should be able to be configured to direct messages with the Subject tag directly to a Junk folder. This will allow for immediate access to the messages, without having them clog up the Inbox or getting confused with legitimate messages.
+To avoid getting those downsides, we recommend just using the Tag mode of SpamTagger Plus. The mail server or user's mail reader should be able to be configured to direct messages with the Subject tag directly to a Junk folder. This will allow for immediate access to the messages, without having them clog up the Inbox or getting confused with legitimate messages.
 
 If necessary, an admin could schedule additional reports, since this the existing reports are simply a child process of the regular `cron` task anyways. For this example, let us say you want your user to get the summaries every 2 hours during the workday and that your existing daily tasks run at 09:00. This can be done by supplementing for the remaining instances with another `cron` task. Edit the `crontab` file with:
 
@@ -54,17 +54,17 @@ In this example `support@mailcleaner.net` is the user who will be getting the ad
 
 The `crontab` should only be modified on the master server of a cluster. In the above example, you can set a mail address like `support@mailclean.net`, a whole domain like `mailcleaner.net` or `-a` if this would have to be done for all users of all domains.
 
-As noted briefly, the reports include incidents since the start of the day, for as many days back as you define. So, this means that multiple reports per day can be tedious since the copy sent at `17:00` will contain all of the same entries as `15:00`, plus any received in the last 2 hours. Even if there was nothing caught in the last 2 hours, MailCleaner does not keep track of previous reports, so it will send the identical notification again.
+As noted briefly, the reports include incidents since the start of the day, for as many days back as you define. So, this means that multiple reports per day can be tedious since the copy sent at `17:00` will contain all of the same entries as `15:00`, plus any received in the last 2 hours. Even if there was nothing caught in the last 2 hours, SpamTagger Plus does not keep track of previous reports, so it will send the identical notification again.
 
 ## Modifying Exim configuration templates
 
-It is possible to make modifications to the Exim template files so that the generated configuration files contain your own custom settings. [We strongly discourage this](https://github.com/MailCleaner/MailCleaner/wiki/Contributing-Guide#cautions-when-modifying-the-mailcleaner-source-especially-in-production), since modifications can potentially block updates.
+It is possible to make modifications to the Exim template files so that the generated configuration files contain your own custom settings. [We strongly discourage this](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Contributing-Guide#cautions-when-modifying-the-mailcleaner-source-especially-in-production), since modifications can potentially block updates.
 
-Note that the configuration templates are versioned based on the currently installed Exim release. Below, we will use the suffix `_4.98` which is the release available at the time of writing, but you will need to verify that this is correct for your installation. If you have modifications to your templates, updates to later versions will be blocked, [as discussed here](https://github.com/MailCleaner/MailCleaner/wiki/Watchdogs#exim_current)
+Note that the configuration templates are versioned based on the currently installed Exim release. Below, we will use the suffix `_4.98` which is the release available at the time of writing, but you will need to verify that this is correct for your installation. If you have modifications to your templates, updates to later versions will be blocked, [as discussed here](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Watchdogs#exim_current)
 
 ### Exim Stage 1 (Incoming MTA)
 
-This is the most sophisticated template, which does most of the filtering which is configured in [`Configuration->SMTP`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#SMTP), the initial [`Configuration->Domains->[select domain]->Recipient verification`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Recipient-verification) and many other checks. It eventually passes acceptable mail to Stage 2. Outgoing messages are delivered directly by Stage 1 without passing through the other MTA stages.
+This is the most sophisticated template, which does most of the filtering which is configured in [`Configuration->SMTP`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#SMTP), the initial [`Configuration->Domains->[select domain]->Recipient verification`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Recipient-verification) and many other checks. It eventually passes acceptable mail to Stage 2. Outgoing messages are delivered directly by Stage 1 without passing through the other MTA stages.
 
 It uses the configuration template `/usr/mailcleaner/etc/exim/exim_stage1.conf_template_4.98`.
 

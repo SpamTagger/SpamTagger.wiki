@@ -2,11 +2,11 @@ Greylisting is a method of blocking spam, where The MTA temporarily fails incomi
 
 Greylisting takes advantage of the fact that well-behaved sending systems tend to implement a retry-queue when they receive a tempfail. Whereas spammers tend to work in a "fire-and-forget" fashion and are hence not likely to reattempt mail delivery. The feature can save a large amount of resources especially during periods of dictionary attacks since it is one of the very first tests run.
 
-MailCleaner keeps records of addresses that have passed the greylist for 60 days. If no other mail exchange occurs between this address and the recipient within this time period, the record expires and greylisting reapplies to that address.
+SpamTagger Plus keeps records of addresses that have passed the greylist for 60 days. If no other mail exchange occurs between this address and the recipient within this time period, the record expires and greylisting reapplies to that address.
 
 The period within which a subsequent attempt must be made is configurable by the appliance administrator from:
 
-[`Configuration->SMTP->Greylisting`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Greylisting)
+[`Configuration->SMTP->Greylisting`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Greylisting)
 
 A minimum delay of 0 means that the message will be processed if the sender tries again instantly. 
 

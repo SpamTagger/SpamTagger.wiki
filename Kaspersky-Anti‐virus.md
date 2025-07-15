@@ -1,6 +1,6 @@
 ## Deprecated
 
-**Kaspersky is no longer supported**. MailCleaner will no longer renew or issue new reseller licenses. If you still want to use it, you will need to obtain your own license.
+**Kaspersky is no longer supported**. SpamTagger Plus will no longer renew or issue new reseller licenses. If you still want to use it, you will need to obtain your own license.
 
 ## Installation
 
@@ -49,7 +49,7 @@ rm -rf /opt/kaspersky*
 
 ## Administration
 
-Here are few commands for administering the Kaspersky antivirus in MailCleaner.
+Here are few commands for administering the Kaspersky antivirus in SpamTagger Plus.
 
 ### Manage Daemon
 

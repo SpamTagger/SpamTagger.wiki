@@ -1,16 +1,16 @@
 ## Usages
 
-Between major MailCleaner releases (OS upgrades) it is necessary to perform a migration to the newer appliance. Your MailCleaner server could also be corrupted my enough manual modifications that it is easier to resolve that issue by spinning up a new machine rather than trying to fix it in place. In the even that either of these things happen, you can use the instructions below to create a new appliance with the same Host ID, network configuration (ie. IP address) and role within the cluster, while preserving all of your configuration and bulk data.
+Between major SpamTagger Plus releases (OS upgrades) it is necessary to perform a migration to the newer appliance. Your SpamTagger Plus server could also be corrupted my enough manual modifications that it is easier to resolve that issue by spinning up a new machine rather than trying to fix it in place. In the even that either of these things happen, you can use the instructions below to create a new appliance with the same Host ID, network configuration (ie. IP address) and role within the cluster, while preserving all of your configuration and bulk data.
 
-This procedure **DOES NOT** apply to creating an extra node for the cluster. For that, please follow the [Clustering Guide](https://github.com/MailCleaner/MailCleaner/wiki/Cluster-Configuration).
+This procedure **DOES NOT** apply to creating an extra node for the cluster. For that, please follow the [Clustering Guide](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Cluster-Configuration).
 
 ## Preparation
 
 In this guide, we will use **server01** to refer to the already existing node that you would like to replace and **server02** to refer to the new node which will be replacing it.
 
-* First, [install **server02**](https://github.com/MailCleaner/MailCleaner/wiki/Installation-Guide) and ensure that you have completed the first-run configuration script, using the same hostname, Host ID and other details, except for the networking details.
-* Verify that `/root/Updater4MC/updater4mc.sh` has successfully completed all updates by running it again manually or checking the end of the log `/var/mailcleaner/log/mailcleaner/updater4mc.log`.
-* Verify that it is registered with the same credentials as **server01** at [`Configuration->Base system->Registration`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Registration).
+* First, [install **server02**](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Installation-Guide) and ensure that you have completed the first-run configuration script, using the same hostname, Host ID and other details, except for the networking details.
+* Verify that `/root/Updater4ST/updater4mc.sh` has successfully completed all updates by running it again manually or checking the end of the log `/var/mailcleaner/log/mailcleaner/updater4mc.log`.
+* Verify that it is registered with the same credentials as **server01** at [`Configuration->Base system->Registration`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Registration).
 * If you use any add-ons, also install those before proceeding.
 
 Next, prepare **server01** to be taken out of service:
@@ -19,7 +19,7 @@ Next, prepare **server01** to be taken out of service:
 * Also be sure to remove **server01** as an outgoing relay if it is currently used as one.
 * If you are going to re-use the same hostname and IP for **server02**, be sure to follow those optional steps below.
 
-## Stop MailCleaner on **server01** and **server02**
+## Stop SpamTagger Plus on **server01** and **server02**
 
 ```
 /etc/init.d/mailcleaner stop
@@ -95,7 +95,7 @@ If you are re-using the same hostname and IP, then you will need to restart the 
 /etc/init.d/networking restart
 ```
 
-Now start MailCleaner on **server02**. All the datas (databases, quarantine) from **server01** will now be present on **server02**:
+Now start SpamTagger Plus on **server02**. All the datas (databases, quarantine) from **server01** will now be present on **server02**:
 
 ```
 /etc/init.d/mailcleaner start

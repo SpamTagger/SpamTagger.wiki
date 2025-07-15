@@ -1,8 +1,8 @@
-MailCleaner uses SNMP for internal monitoring (eg. the machine status/statistics at [`Monitoring->Status`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Status) in the Administrator Interface). You can also connect to this interface for external monitoring.
+SpamTagger Plus uses SNMP for internal monitoring (eg. the machine status/statistics at [`Monitoring->Status`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Status) in the Administrator Interface). You can also connect to this interface for external monitoring.
 
 ## Downloading the MIB
 
-MailCleaner has a dedicated MIB that can be accessed at:
+SpamTagger Plus has a dedicated MIB that can be accessed at:
 
 ```
 https://[your mailcleaner]/admin/downloads/MAILCLEANER-MIB.txt
@@ -10,11 +10,11 @@ https://[your mailcleaner]/admin/downloads/MAILCLEANER-MIB.txt
 
 This SNMP MIB describes the available data, including daily counts and statistics, spool level, process statuses, versions, etc.
 
-You should be able to use this file in dedicated SNMP configuration tools to have it begin monitoring MailCleaner.
+You should be able to use this file in dedicated SNMP configuration tools to have it begin monitoring SpamTagger Plus.
 
 ## Authorize remote connection to SNMP service
 
-Some metrics that are available via SNMP should probably be considered private, so by default the SNMP interface only allows local connections. You can add access by remote IP addresses or ranges from [`Configuration->Services->SNMP monitoring->Allowed IP/ranges`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#SNMP-Monitoring).
+Some metrics that are available via SNMP should probably be considered private, so by default the SNMP interface only allows local connections. You can add access by remote IP addresses or ranges from [`Configuration->Services->SNMP monitoring->Allowed IP/ranges`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#SNMP-Monitoring).
 
 You will need to restart SNMP and Firewall services (on every node) to activate the change.
 
@@ -30,19 +30,19 @@ Note that if you are using **Paessler MIB importer** for importing the MIB, note
 
 ## Nagios
 
-There is an unofficial [Nagios plugin for MailCleaner](https://exchange.nagios.org/directory/Plugins/Email-and-Groupware/check_mailcleaner/details)
+There is an unofficial [Nagios plugin for SpamTagger Plus](https://exchange.nagios.org/directory/Plugins/Email-and-Groupware/check_mailcleaner/details)
 
 ## Example shell script
 
-This is a shell script provided by the community in order to checks the MailCleaner overall status using SNMP values without the need for a dedicated SNMP monitoring tool:
+This is a shell script provided by the community in order to checks the SpamTagger Plus overall status using SNMP values without the need for a dedicated SNMP monitoring tool:
 
 ```
 #!/bin/bash
 #set -x
 
-# Checks the MailCleaner overall status using SNMP values.
+# Checks the SpamTagger Plus overall status using SNMP values.
 #
-# NB: don't forget to allow the monitoring poller IP in the MailCleaner configuration
+# NB: don't forget to allow the monitoring poller IP in the SpamTagger Plus configuration
 #     ( Configuration => Services => SNMP monitoring )
 #
 #
@@ -53,7 +53,7 @@ This is a shell script provided by the community in order to checks the MailClea
 Source: http://www.mailcleaner.org/doku.php/documentation:snmp_monitoring
 
 
-Here are the few more traps provided by MailCleaner:
+Here are the few more traps provided by SpamTagger Plus:
 
   extOutput.1 (1.3.6.1.4.1.2021.8.1.101.1): number of filtered messages (integer)
 
@@ -76,7 +76,7 @@ Here are the few more traps provided by MailCleaner:
 
   extOutput.6 (1.3.6.1.4.1.2021.8.1.101.6): spools status, number of messages in queues (integer list, e.g.:|190|4|26)
     Definition and order of spools:
-        incoming : incoming MTA. Messages can be stored here on massive attacks, or when the MailCleaner is used as an outgoing relay for your network.
+        incoming : incoming MTA. Messages can be stored here on massive attacks, or when the SpamTagger Plus is used as an outgoing relay for your network.
         filtering: main engine spool. Messages are stored here when processed by the engine. Less than 300 messages is normal because messages are NOT deleted here until process if completly finished). More messages can be an indication that your system is getting a little bit busy at the time.
         outgoing: outgoing MTA. MEssages are stored here when they cannot be delivered immediatly (temporary failure of destination host)
 
@@ -147,7 +147,7 @@ DISK_WARN=80
 USAGE=" Usage: $0 [options...]
 
  Options:
-    -H <string>    MailCleaner host or IP              (default: ${MC_HOST})
+    -H <string>    SpamTagger Plus host or IP              (default: ${MC_HOST})
     -C <string>    SNMP read community                 (default: ${COMMUNITY})
     -v             Verbose output
     -V             Very verbose output

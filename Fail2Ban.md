@@ -1,4 +1,4 @@
-# Fail2ban Usage in MailCleaner
+# Fail2ban Usage in SpamTagger Plus
 
 <hr/>
 
@@ -6,9 +6,9 @@
 
 <hr/>
 
-Fail2Ban is a utility which does what it's name describes. With a specified number of failures, it will ban an IP from future connections. The failures which are detected, number of failures required and duration of failures are all configurable, so lets look at how it works in MailCleaner.
+Fail2Ban is a utility which does what it's name describes. With a specified number of failures, it will ban an IP from future connections. The failures which are detected, number of failures required and duration of failures are all configurable, so lets look at how it works in SpamTagger Plus.
 
-The definition of the jails are defined in `/usr/mailcleaner/etc/fail2ban/jail.d`. Those files reference filters in `filters.d` and actions in `actions.d`. MailCleaner has one group of 4 jails for each of `ssh`, `exim`, and `webauth` services. Those have suffixes `1d`, `1w`, `1m`, and `1y`, which indicates the ban duration (1 day, 1 week, 1 month, and 1 year). Each looks back double the previous ban duration for an increasing number of infractions. For instance, mc-exim-1w will look back 2 days for double the number of infractions allowed by mc-exim-1d. This means that rather than banning it a second time for 1 day, it will ban it for a week.It will be banned for 1 month, after the third offense within 2 weeks (with 3 times the 1d infraction), and it will be banned for 1 year with a forth offense within 2 months (with 4 times the 1d infractions). 
+The definition of the jails are defined in `/usr/mailcleaner/etc/fail2ban/jail.d`. Those files reference filters in `filters.d` and actions in `actions.d`. SpamTagger Plus has one group of 4 jails for each of `ssh`, `exim`, and `webauth` services. Those have suffixes `1d`, `1w`, `1m`, and `1y`, which indicates the ban duration (1 day, 1 week, 1 month, and 1 year). Each looks back double the previous ban duration for an increasing number of infractions. For instance, mc-exim-1w will look back 2 days for double the number of infractions allowed by mc-exim-1d. This means that rather than banning it a second time for 1 day, it will ban it for a week.It will be banned for 1 month, after the third offense within 2 weeks (with 3 times the 1d infraction), and it will be banned for 1 year with a forth offense within 2 months (with 4 times the 1d infractions). 
 
 Most commands issues to `fail2ban.py` can substitute just the root name (eg. `mc-exim`) and the action will be taken on all 4 jail durations. This simplifies tasks like whitelisting and blacklisting.
 
@@ -189,7 +189,7 @@ fail2ban.py whitelist remove -j <jail> -i <ip>
 | --- |
 
 ## Create custom jail
-In order to create a custom jail in MailCleaner,
+In order to create a custom jail in SpamTagger Plus,
 you will need to add a specific DB's entry on the master server
 
 ```
@@ -204,4 +204,4 @@ echo "INSERT INTO fail2ban_jail (enabled, name, maxretry, findtime, bantime, por
 | maxretry, findtime, bantime | INT |
 | max_count | INT (disabled = 0)|
 
-**Note**: For the banaction please add mc-custom to fully integrate your jail in MailCleaner
+**Note**: For the banaction please add mc-custom to fully integrate your jail in SpamTagger Plus

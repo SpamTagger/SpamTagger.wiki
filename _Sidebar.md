@@ -1,21 +1,21 @@
 # Administrator Shortcuts
 
-* [Installation](https://github.com/MailCleaner/MailCleaner/wiki/Installation-Guide)
-* [Overview of Admin Interface](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface)
-* [General Administration and Maintenance Issues](https://github.com/MailCleaner/MailCleaner/wiki/General-Administration-and-Maintenance-Issues)
-* [Clustering](https://github.com/MailCleaner/MailCleaner/wiki/Cluster-Configuration)
-* [Upgrading](https://github.com/MailCleaner/MailCleaner/wiki/Upgrading-Guide)
-* [FAQ](https://github.com/MailCleaner/MailCleaner/wiki/FAQ-%E2%80%90-Administrators)
+* [Installation](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Installation-Guide)
+* [Overview of Admin Interface](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface)
+* [General Administration and Maintenance Issues](https://github.com/SpamTagger/SpamTagger-Plus/wiki/General-Administration-and-Maintenance-Issues)
+* [Clustering](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Cluster-Configuration)
+* [Upgrading](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Upgrading-Guide)
+* [FAQ](https://github.com/SpamTagger/SpamTagger-Plus/wiki/FAQ-%E2%80%90-Administrators)
 
 # User Shortcuts
 
-* [Overview of User Interface](https://github.com/MailCleaner/MailCleaner/wiki/User-Interface)
-* [FAQ](https://github.com/MailCleaner/MailCleaner/wiki/FAQ-%E2%80%90-Users)
+* [Overview of User Interface](https://github.com/SpamTagger/SpamTagger-Plus/wiki/User-Interface)
+* [FAQ](https://github.com/SpamTagger/SpamTagger-Plus/wiki/FAQ-%E2%80%90-Users)
 
 # Developer Shortcuts
 
-* [Contributing](https://github.com/MailCleaner/MailCleaner/wiki/Contributing-Guide)
-* [API Documentation](https://github.com/MailCleaner/MailCleaner/wiki/API)
-* [Alpha Testing](https://github.com/MailCleaner/MailCleaner/wiki/Alpha-Testing)
+* [Contributing](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Contributing-Guide)
+* [API Documentation](https://github.com/SpamTagger/SpamTagger-Plus/wiki/API)
+* [Alpha Testing](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Alpha-Testing)
 
-Expand `▶ Pages` above to view the Table of Contents for the article you are already reading, or to browse additional topics. You can also [search for keywords](https://github.com/search?q=repo%3AMailCleaner%2FMailCleaner+SEARCH+TERM&type=wikis) in the Wiki.
+Expand `▶ Pages` above to view the Table of Contents for the article you are already reading, or to browse additional topics. You can also [search for keywords](https://github.com/search?q=repo%3ASpamTagger Plus%2FSpamTagger Plus+SEARCH+TERM&type=wikis) in the Wiki.

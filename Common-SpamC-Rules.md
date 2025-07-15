@@ -1,4 +1,4 @@
-Note: If you would like to override the score of a built-in rule or create your own see [this guide](https://github.com/MailCleaner/MailCleaner-Next/wiki/Custom-SpamC-Rules-and-Adjustments)
+Note: If you would like to override the score of a built-in rule or create your own see [this guide](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Custom-SpamC-Rules-and-Adjustments)
 
 This article includes a list of some of the most common SpamC rules which will hit, including a brief explanation of each.
 
@@ -6,7 +6,7 @@ Ideally, every rule would have an explanation, as defined in the `describe` sect
 
 Note that if these descriptions are insufficient, or you don't find the rule you are looking for, you can always go straight to the source and find the rule definitions.
 
-MailCleaner includes several upstream rule sets and plugins which are located in `/var/lib/spamassassin/3.004000/updates_spamassassin_org/`.
+SpamTagger Plus includes several upstream rule sets and plugins which are located in `/var/lib/spamassassin/3.004000/updates_spamassassin_org/`.
 
 We also provide our own rules and plugins in `/usr/mailcleaner/share/spamassassin`. More for Enterprise Edition customers. 
 
@@ -110,7 +110,7 @@ The full circle name used by the sending server is dynamic.
 
 ### RDNS_NONE
 
-MailCleaner checks that the sending server is using a "Full Circle DNS" name. This can be checked [here](http://multirbl.valli.org/fcrdns-test/).
+SpamTagger Plus checks that the sending server is using a "Full Circle DNS" name. This can be checked [here](http://multirbl.valli.org/fcrdns-test/).
 
 ### SARE_ADLTSUB10
 
@@ -152,9 +152,9 @@ An URI is composed of a long hexadecimal sequence
 
 A link contained in the mail is obfuscated.
 
-## MailCleaner rules (Community and Enterprise)
+## SpamTagger Plus rules (Community and Enterprise)
 
-These rules are included within this repository (`share/spamassassin`; or `/usr/mailcleaner/share/spamassassin` on the appliance), and are used by all MailCleaner installations, unless they are overridden.
+These rules are included within this repository (`share/spamassassin`; or `/usr/mailcleaner/share/spamassassin` on the appliance), and are used by all SpamTagger Plus installations, unless they are overridden.
 
 ### BOTNET_BADDNS
 
@@ -200,44 +200,44 @@ A fingerprint of the mail is performed and checked versus fingerprints of known 
 
 These rules are included as part of the Enterprise Edition premium data feeds. Community Edition users will not see these rules. These rules are installed in the same directory (`/usr/mailcleaner/share/spamassassin`), in a different set of files.
 
-### MC_ADULT_BDY_COQUIN_EN
+### ST_ADULT_BDY_COQUIN_EN
 
 Looks in the body of the mail for a word in the list horny horniest naughty naughtiest sluty slutiest
 
-### MC_ADULT_BDY_SEX
+### ST_ADULT_BDY_SEX
 
 The body contains a word starting with "sex"
 
-### MC_ADULT_SUBJ_SEX
+### ST_ADULT_SUBJ_SEX
 
 The subject contains a word starting with "sex"
 
-### MC_CONTAINS_ZERO1 MC_CONTAINS_ZERO2 MC_CONTAINS_ZERO3 MC_CONTAINS_ZERO4 MC_CONTAINS_ZERO5
+### ST_CONTAINS_ZERO1 ST_CONTAINS_ZERO2 ST_CONTAINS_ZERO3 ST_CONTAINS_ZERO4 ST_CONTAINS_ZERO5
 
 The rules detect the use of specific/invisible characters usually used to trick parsers and users. These characters are meant to circumvent anti-spam rules by causing an otherwise valid pattern not to match. eg. a 'zero-width space' could be added to the middle of the word "viagra" like "via&#8203;gra" and it would no longer hit a simple match rule, while still looking correct to the user.
 
 More information at [here](https://en.wikipedia.org/wiki/Zero-width_space).
 
-### MC_ESCURL
+### ST_ESCURL
 
 Detects bad characters in an URL of the message
 
-### MC_FREEMAIL_BODY
+### ST_FREEMAIL_BODY
 
 Detects the use of a "freemail" address in the body of a message. Freemail addresses are mails where one can easily register without giving real information about himself. (for example : gmail.com yahoo.com hotmail.com ...) Spams often contain such mails in the body and ask the recipient of the message to answer to this email address.
 
-### MC_KREDIT
+### ST_KREDIT
 
 The term "kredit" "credit" is present in the body of the mail
 
-### MC_MAILTO_WITH_SUBJ_ORDER
+### ST_MAILTO_WITH_SUBJ_ORDER
 
 Contains a link to send an email with Subjet order/commande/bestellung
 
-### MC_MESSAGESNIFFER
+### ST_MESSAGESNIFFER
 
 This rule give a score when the message was identified as spam by our partner MessageSniffer.
 
-### MC_URI_EASYMONEY_LVL4
+### ST_URI_EASYMONEY_LVL4
 
-(MailCleaner rule) Message contains a sentence like "claim your free copy" or "Check secret story". This rule detects sentences done with this pattern "one of the words(claim see check) + your + one of the word(free full secret) + one of the word (copy story)"
+(SpamTagger Plus rule) Message contains a sentence like "claim your free copy" or "Check secret story". This rule detects sentences done with this pattern "one of the words(claim see check) + your + one of the word(free full secret) + one of the word (copy story)"

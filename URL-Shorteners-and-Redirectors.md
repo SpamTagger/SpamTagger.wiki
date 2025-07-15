@@ -1,16 +1,16 @@
-Some URLs discovered by MailCleaner will be redirected immediately, or after a brief lookup or prompt by the redirecting host. In these cases, the original URL can obscure where the link will actually land the user and will make it difficult for MailCleaner to check the reputation of that host. This can make RBLs less effective.
+Some URLs discovered by SpamTagger Plus will be redirected immediately, or after a brief lookup or prompt by the redirecting host. In these cases, the original URL can obscure where the link will actually land the user and will make it difficult for SpamTagger Plus to check the reputation of that host. This can make RBLs less effective.
 
-## Employ your own redirector service after MailCleaner
+## Employ your own redirector service after SpamTagger Plus
 
-Using a service which provides "click protection" to redirect all links in emails to a secure portal in order to verify the reputation of that URL in read time is a great addition to regular spam filtering. However, if it does so before MailCleaner has a chance to scan the message, this could limit our ability to filter out obviously malicious links.
+Using a service which provides "click protection" to redirect all links in emails to a secure portal in order to verify the reputation of that URL in read time is a great addition to regular spam filtering. However, if it does so before SpamTagger Plus has a chance to scan the message, this could limit our ability to filter out obviously malicious links.
 
-If you use this type of service be sure that it acts on the message after passing through MailCleaner. This will also ensure that we don't reject messages for failing DKIM/DMARC if they are modified before arriving at MailCleaner.
+If you use this type of service be sure that it acts on the message after passing through SpamTagger Plus. This will also ensure that we don't reject messages for failing DKIM/DMARC if they are modified before arriving at SpamTagger Plus.
 
-## Options in MailCleaner to resolve URL redirects
+## Options in SpamTagger Plus to resolve URL redirects
 
-The settings [`Configuration->Anti-spam->UriRBLs->Resolve URL shorteners/redirects'](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#UriRBL) will enable a module which will do it's best to try to determine the eventual destination of redirected links when checking RBLs (for both UriRBL and, SpamC).
+The settings [`Configuration->Anti-spam->UriRBLs->Resolve URL shorteners/redirects'](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#UriRBL) will enable a module which will do it's best to try to determine the eventual destination of redirected links when checking RBLs (for both UriRBL and, SpamC).
 
-This does two main things. Both of these are kicked of by the `lib/MCDnsLists.pm` module module which contains the functions to perform RBL lookups. 
+This does two main things. Both of these are kicked of by the `lib/STDnsLists.pm` module module which contains the functions to perform RBL lookups. 
 
 ### URL Shorteners
 

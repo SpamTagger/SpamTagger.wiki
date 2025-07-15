@@ -1,6 +1,6 @@
-MailCleaner has a number of Watchdogs which report common errors to to the system administrator via an optional [`Home->System warnings`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#System-warnings) field which will appear if any problems exist, and via e-mail during the [`Configuration->General settings->Periodic tasks->Run daily tasks at`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Periodic-tasks) time, if you have configured a [`Configuration->General settings->Defaults->System support address`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Defaults).
+SpamTagger Plus has a number of Watchdogs which report common errors to to the system administrator via an optional [`Home->System warnings`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#System-warnings) field which will appear if any problems exist, and via e-mail during the [`Configuration->General settings->Periodic tasks->Run daily tasks at`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Periodic-tasks) time, if you have configured a [`Configuration->General settings->Defaults->System support address`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Defaults).
 
-If you are using MailCleaner Enterprise Edition, these reports will also be sent to MailCleaner so that our staff can periodically review the warnings on your behalf. Note that there are also a few extra watchdogs that are only included with Enterprise Edition.
+If you are using SpamTagger Plus Enterprise Edition, these reports will also be sent to SpamTagger Plus so that our staff can periodically review the warnings on your behalf. Note that there are also a few extra watchdogs that are only included with Enterprise Edition.
 
 Below are a list of the current Watchdogs as well as recommendations on the possible resolutions.
 
@@ -9,7 +9,7 @@ Notes:
 * At most the watchdog reporting is only generated every 15 minutes, so you will not see them immediately disappear.
 * If you would like to refresh all of the watchdogs immediately, you can use: `
 /usr/mailcleaner/bin/watchdog/watchdogs.pl All ; /usr/mailcleaner/bin/watchdog/watchdogs_report.sh`
-* If you do not care about a particular watchdog, it can be disabled to avoid future alerts by creating a `.disabled` file in the watchdog configuration directory like: `touch /usr/mailcleaner/etc/watchdog/MC_mod_detect_F2B.disabled` 
+* If you do not care about a particular watchdog, it can be disabled to avoid future alerts by creating a `.disabled` file in the watchdog configuration directory like: `touch /usr/mailcleaner/etc/watchdog/ST_mod_detect_F2B.disabled` 
 
 ## detect_bad_DKIM.pl
 
@@ -55,7 +55,7 @@ where **N** is the length. If you see this error, it is likely that OpenSSL will
 
 ## detect_bad_git.sh
 
-This indicates that the last time the automatic update script (/root/Updater4MC/updater4mc.sh) ran, it exited with an error showing that the Git repository couldn't be synced due to local corruption. You can try to diagnose the issue by moving to the MailCleaner repository and checking the status and/or attempting to pull changes:
+This indicates that the last time the automatic update script (/root/Updater4ST/updater4mc.sh) ran, it exited with an error showing that the Git repository couldn't be synced due to local corruption. You can try to diagnose the issue by moving to the SpamTagger Plus repository and checking the status and/or attempting to pull changes:
 
 ```
 cd /usr/mailcleaner
@@ -72,7 +72,7 @@ If you believe the appliance should still be registered, log in to the web inter
 If you intentionally unregistered the appliance, it is possible that this script failed to be removed. You can simply delete the script and its configuration file:
 
 ```
-rm /usr/mailcleaner/bin/watchdog/MC_mod_detect_Community.sh /usr/mailcleaner/etc/watchdog/MC_mod_detect_Community.conf
+rm /usr/mailcleaner/bin/watchdog/ST_mod_detect_Community.sh /usr/mailcleaner/etc/watchdog/ST_mod_detect_Community.conf
 ```
 
 ## detect_F2B
@@ -179,11 +179,11 @@ NOTE: An update to the init scripts should have removed the chance of seeing thi
 
 ## detect_Summaries
 
-Reports an inability for the summaries to be sent due to an inability to connect to the database on the previous day. This normally indicates that the Summaries have conflicted with a MailCleaner restart. This will happen if the summaries are sent too soon after the nightly updates at 10:30pm, or if they are still running prior to the updates. Consider changing the daily task timing from Configuration->General Settings->Periodic Tasks.
+Reports an inability for the summaries to be sent due to an inability to connect to the database on the previous day. This normally indicates that the Summaries have conflicted with a SpamTagger Plus restart. This will happen if the summaries are sent too soon after the nightly updates at 10:30pm, or if they are still running prior to the updates. Consider changing the daily task timing from Configuration->General Settings->Periodic Tasks.
 
 ## detect_unsync_git
 
-Less severe than detect_bad_git. This simply reports that there is something in your Git tree that has diverged from origin/master. This will happen if you or a MailCleaner staff member is testing experimental commits or making other changes that have been commited but not merged upstream. You will have to navigate to /usr/mailcleaner and reset the tree to match origin/master for this to disappear.
+Less severe than detect_bad_git. This simply reports that there is something in your Git tree that has diverged from origin/master. This will happen if you or a SpamTagger Plus staff member is testing experimental commits or making other changes that have been commited but not merged upstream. You will have to navigate to /usr/mailcleaner and reset the tree to match origin/master for this to disappear.
 
 ## disk_full
 
@@ -200,7 +200,7 @@ Same as previous except that it is based on the inode count (available unique fi
 This watchdog should be deprecated. So long as your machine is fully up-to-date, this can only mean that it apparently failed to be removed from your appliance. Simply remove it with:
 
 ```
-rm /usr/mailcleaner/bin/watchdog/MC_mod_exim_4.92.sh /usr/mailcleaner/etc/watchdog/MC_mod_exim_4.92.conf
+rm /usr/mailcleaner/bin/watchdog/ST_mod_exim_4.92.sh /usr/mailcleaner/etc/watchdog/ST_mod_exim_4.92.conf
 ```
 
 ## exim_4.94
@@ -211,7 +211,7 @@ This watchdog should also be deprecated. Upon updating for Exim 4.96, the name o
 
 Checks to make sure that you are using the latest supported version of Exim.
 
-There must be something blocking your update. Run `/root/Updater4MC/updater4mc.sh` and watch the output, or check the output from the last automatic attempt in `/var/mailcleaner/log/mailcleaner/updater4mc.log.0`. It will include detailed instructions. Usually this will look like:
+There must be something blocking your update. Run `/root/Updater4ST/updater4mc.sh` and watch the output, or check the output from the last automatic attempt in `/var/mailcleaner/log/mailcleaner/updater4mc.log.0`. It will include detailed instructions. Usually this will look like:
 
 ```
 ATTENTION: Cannot install Exim 4.98
@@ -228,14 +228,14 @@ Please port your modifications to version of each of these files ending in '_4.9
 
 Once you are statisfied with the state of the '_4.98' templates run the following to force this update:
 
-  bash /root/Updater4MC/updates/91_mc_exim_4.98.update --force
+  bash /root/Updater4ST/updates/91_mc_exim_4.98.update --force
 ```
 
-Follow those instructions, or roll back your customizations and run Updater4MC again.
+Follow those instructions, or roll back your customizations and run Updater4ST again.
 
 ## git_conflicts
 
-The last automatic update was unable to pull changes to the git tree because there are conflicting changes that could not be stashed and restored. This is probably because you've modified files that have since been changed upstream. Manually resolving the merge conflict is generally the only solution. You can find which files cause the issue from the last update log (/root/Updater4MC/updater_<date>.log) which should contain:
+The last automatic update was unable to pull changes to the git tree because there are conflicting changes that could not be stashed and restored. This is probably because you've modified files that have since been changed upstream. Manually resolving the merge conflict is generally the only solution. You can find which files cause the issue from the last update log (/root/Updater4ST/updater_<date>.log) which should contain:
 
 ```
 error: The following untracked working tree files would be overwritten by merge:
@@ -257,14 +257,14 @@ git reset -- path/to/file
 then try manualy running the updater again:
 
 ```
-/root/Updater4MC/updater4mc.sh
+/root/Updater4ST/updater4mc.sh
 ```
 
 and reapply your modifications to the updated file, if possible/necessary.
 
 ## host_keys
 
-In order to allow immediate SSH access to a new appliance, MailCleaner VA images ship with a generic set of SSH host keys. These keys are the same for every installation. This creates a potential for a man-in-the-middle attack to be able to read SSH session information in plain text if it could intercept the connections using this known set of host keys. Given that the MailCleaner firewall only allows SSH connections from your local IP network by default, this threat should be limited to compromised or malicious devices within the same LAN as your MailCleaner machine(s). 
+In order to allow immediate SSH access to a new appliance, SpamTagger Plus VA images ship with a generic set of SSH host keys. These keys are the same for every installation. This creates a potential for a man-in-the-middle attack to be able to read SSH session information in plain text if it could intercept the connections using this known set of host keys. Given that the SpamTagger Plus firewall only allows SSH connections from your local IP network by default, this threat should be limited to compromised or malicious devices within the same LAN as your SpamTagger Plus machine(s). 
 
 These keys should be rotated out for a unique set on your appliance by patch '92', so if you are seeing this watchdog, it appears that your machine has not yet installed that update successfully, or the change was reverted.
 
@@ -284,7 +284,7 @@ apt-get dist-upgrade -y
 
 then try again.
 
-An impact of this is that you will be prompted, upon your next login, with a warning that the host keys of the MailCleaner machine have changed. This is to be expected and you can follow the instructions in that prompt to remove the old key from your clients' .known_hosts files, then approve the new key on your next connection. 
+An impact of this is that you will be prompted, upon your next login, with a warning that the host keys of the SpamTagger Plus machine have changed. This is to be expected and you can follow the instructions in that prompt to remove the old key from your clients' .known_hosts files, then approve the new key on your next connection. 
 
 ## Internal_keys
 
@@ -364,7 +364,7 @@ Reports troubles with last automatic update. Will report
 * if the main /etc/mailcleaner.conf file is invalid and thus cannot provide the necessary details to do an update
 * if it started running over 1 hour ago and never finished.
 
-You can try manually running the updater (/root/Updater4MC/updater4mc.sh) or inspect the last log (/root/Updater4MC/updater_<date>.log).
+You can try manually running the updater (/root/Updater4ST/updater4mc.sh) or inspect the last log (/root/Updater4ST/updater_<date>.log).
 
 May appear alongside other watchdogs with a better description of the issue.
 
@@ -378,9 +378,9 @@ Watchogs are added and removed regularly. Check to make sure you are on the late
 
 # Custom Watchdogs
 
-If you are considering writing your own custom module, please consider submitting it as a Pull Request to our GitHub page. The documentation that follows will instruct you to use the 'CUSTOM_mod_' naming convention. These will be included in the WebUI but will not be reported to us, ever if you use Enterprise Edition, so it is a way to have modules that only exist and report locally. This will also ensure that you don't risk having a naming conflict with watchdogs that exist in the Git tree or that would be fetched from our Enterprise servers. If you are satisfied with the results of the custom module and believe that it will be useful for others, please rename it to a 'MC_mod_' and submit a Pull Request with that name.
+If you are considering writing your own custom module, please consider submitting it as a Pull Request to our GitHub page. The documentation that follows will instruct you to use the 'CUSTOM_mod_' naming convention. These will be included in the WebUI but will not be reported to us, ever if you use Enterprise Edition, so it is a way to have modules that only exist and report locally. This will also ensure that you don't risk having a naming conflict with watchdogs that exist in the Git tree or that would be fetched from our Enterprise servers. If you are satisfied with the results of the custom module and believe that it will be useful for others, please rename it to a 'ST_mod_' and submit a Pull Request with that name.
 
-You can create your own watchdogs that will be displayed in the WebUI. To do this, copy one of the 'MC_mod_SKELETON.pl' or 'MC_mod_SKELETON.sh' scripts with a filename starting with 'CUSTOM_mod_' then change this file to accomplish whatever task you need it to check. The output file should contain:
+You can create your own watchdogs that will be displayed in the WebUI. To do this, copy one of the 'ST_mod_SKELETON.pl' or 'ST_mod_SKELETON.sh' scripts with a filename starting with 'CUSTOM_mod_' then change this file to accomplish whatever task you need it to check. The output file should contain:
 
 ```
 A text description of the error (optional)

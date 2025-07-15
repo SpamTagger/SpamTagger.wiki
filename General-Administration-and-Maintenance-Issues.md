@@ -1,20 +1,20 @@
-MailCleaner has several tools in place which typically allow it to run, without any manual maintenance for quite some time. These features include:
+SpamTagger Plus has several tools in place which typically allow it to run, without any manual maintenance for quite some time. These features include:
 
-* [Automatic updates](https://github.com/MailCleaner/MailCleaner/wiki/Updater4MC)
-* [Watchdogs](https://github.com/MailCleaner/MailCleaner/wiki/Watchdogs)
+* [Automatic updates](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Updater4ST)
+* [Watchdogs](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Watchdogs)
 * Anti-breakdown tools (below)
 
 However, there are some occasional problems that will require manual intervention which are discussed here.
 
 ## Exim Queue Management
 
-MailCleaner uses 3 different Exim queues, one for each of the MTA stages. As shown from [`Monitoring->Status`](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#Status), these queues can get backed up. This is especially the case for incoming email at Stage 4 when the recipient address does not exist (see [Address verification](https://github.com/MailCleaner/MailCleaner/wiki/Administrator-Interface#address-verification) to mitigate this), or if the back-end mail server is malfunctioning. It will also happen for invalid outgoing addresses in the Stage 1 queue, or for bounce messages.
+SpamTagger Plus uses 3 different Exim queues, one for each of the MTA stages. As shown from [`Monitoring->Status`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Status), these queues can get backed up. This is especially the case for incoming email at Stage 4 when the recipient address does not exist (see [Address verification](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#address-verification) to mitigate this), or if the back-end mail server is malfunctioning. It will also happen for invalid outgoing addresses in the Stage 1 queue, or for bounce messages.
 
 Regardless of the cause, you can search, force and delete items from the Exim queue as discussed here.
 
 ### Basic commands
 
-MailCleaner ships with a custom compiled version of Exim so that we can enable many of the features not enabled in Debian's package. It installs to a custom path so as not to conflict with the Debian version if it gets installed: `/opt/exim4/bin/`.
+SpamTagger Plus ships with a custom compiled version of Exim so that we can enable many of the features not enabled in Debian's package. It installs to a custom path so as not to conflict with the Debian version if it gets installed: `/opt/exim4/bin/`.
 
 Within that directory, the main commands that you will need are:
 
@@ -82,7 +82,7 @@ With `-Mrm` it will remove that item from the queue (deleting it):
 /opt/exim4/bin/exiqgrep -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf -M ABCD-000000000123-1234
 ```
 
-Note that in MailCleaner, the queue files are located at `/var/mailcleaner/spool/exim_stage{1,2,4}/input/`. There will be 2 files, both starting with the Exim ID. The one ending `-D` contains the actual message data. The one ending with `-H` contains the Exim header information including how long it has been queued, when it was last attempted, etc.
+Note that in SpamTagger Plus, the queue files are located at `/var/mailcleaner/spool/exim_stage{1,2,4}/input/`. There will be 2 files, both starting with the Exim ID. The one ending `-D` contains the actual message data. The one ending with `-H` contains the Exim header information including how long it has been queued, when it was last attempted, etc.
 
 It is likely that you'll want to perform these actions in bulk from the output of `exiqgrep`, as mentioned above, and as demonstrated in these examples.
 
