@@ -82,7 +82,7 @@ By including the `__INCLUDE__` statement above, the output file just mentioned w
 
 Assuming that this line appears in the base template for Stage 1, you will see that the dumped contents of that file appear in the appropriate location in `/var/spamtagger/spool/tmp/exim/exim_stage1.conf`.
 
-### `__VARIABLE__` substitutions
+## `__VARIABLE__` substitutions
 
 The base templates and `__INCLUDE__` templates can contain variables formatted like `__VARIABLE__`. This is a spamtagger-specific syntax and is not natively understood by Exim.
 
