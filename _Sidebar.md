@@ -18,4 +18,4 @@
 * [API Documentation](https://github.com/SpamTagger/SpamTagger-Plus/wiki/API)
 * [Alpha Testing](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Alpha-Testing)
 
-Expand `▶ Pages` above to view the Table of Contents for the article you are already reading, or to browse additional topics. You can also [search for keywords](https://github.com/search?q=repo%3ASpamTagger Plus%2FSpamTagger Plus+SEARCH+TERM&type=wikis) in the Wiki.
+Expand `▶ Pages` above to view the Table of Contents for the article you are already reading, or to browse additional topics. You can also [search for keywords](https://github.com/search?q=repo%3ASpamTagger-Plus%2FSpamTagger Plus+SEARCH+TERM&type=wikis) in the Wiki.
