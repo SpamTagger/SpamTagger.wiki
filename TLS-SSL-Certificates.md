@@ -101,11 +101,97 @@ where `mailcleaner.host` is the "Subject" of the certificate which should match 
 
 Let's Encrypt provides a variety of verification mechanisms to confirm that you actually own the domain that the certificate is being requested for. The main methods for this are DNS-based and will require that the domain that you are requesting the certificate for points to the machine generating the certificate or a similar mechanism. This is made simple if the most generating the certificate shares the exact hostname of your MailCleaner machine by way of serving as a NAT firewall or similar. Please see the Let's Encrypt certificate for more details.
 
-<!-- pfsense here
 #### Pfsense
 
-You can add your instructions here.
--->
+Pfsense provides a graphical interface for generating certificates. You can do so as follows:
+
+1) Log into pfsense and install the following packages from System -> Package Manager:
+ - acme
+ - cron
+
+2) Go to Services -> Acme Certificates, click on the "General Settings" tab, and ensure that "Cron Entry" and "Write Certificates" is ticked.
+
+3) Click on the "Account Keys" tab, click "Add", and fill in the following fields:
+
+Name = Staging
+Description = Staging
+ACME Server = Let's Encrypt Staging (For TESTING purposes)
+Email Address = use an email address you want to receive important info to
+
+Then click on "Create new account key", and assuming that gets a tick-mark, click "Register ACME account key" (which should also get a tick-mark)
+
+Now add a second account key with the following fields:
+
+Name = Prod
+Description = Production
+ACME Server = Let's Encrypt Production (Applies rate limits to certificate requests)
+Email Address = once again use an email address you want to receive important info to
+
+Then click on "Create new account key", and assuming that gets a tick-mark, click "Register ACME account key" (which should also get a tick-mark)
+
+4) Click the "Certificates" tab, click "Add", and fill in the following fields (leave others at defaults):
+
+Name = Antispam_LE_Cert
+ACME Account = Staging
+Private Key = 2048-bit RSA
+
+in the "Domain SAN list", click the Add button and fill in as follows:
+
+Mode = enabled
+Domainname = your.spamtagger.fqdn (where this is your actual SpamTagger fully qualified domain name)
+Method = DNS-Manual
+
+Put in any other alternate names as additional entries into the Domain SAN list (this will allow the certificate to cover the use of these domains alongside your primary domain), just use the up and down arrows to ensure your primary domain is at the top of the list.
+
+DNS-Sleep = 120
+Certificate renewal after = 30
+
+5) Bring up the portal page for your DNS so you can add entries, then click the "Issue" button on the pfsense Certificates tab.  I say this because this process can fail and need amending if you take too long between hitting Issue or Renew and having a valid DNS entry in place, so best to be prepared.
+
+When you hit issue, you will get a page of green text as a reply.  This will list what TXT record and the value of the TXT record should be for each Domain SAN you configured in step 4.  You will need to take this information and enter it into your domain DNS portal, and once done hit the "Renew" button.  If you are successful you will get a long bunch of green text back which would include the text version of the certificate with a line before it saying "Certificate Success".  If you get any other response then you will need to read the green text, amend, and hit renew again.
+
+6) When you are successful, go to the Certificates tab and create a second certificate entry with every field the same as the first EXCEPT for changing the ACME Account from Staging to Prod.  This is because the production version of Let's Encrypt is rate-limited on giving out certificates so you need to ensure you have all the variables correct prior to requesting a production certificate, otherwise the process could become inordinately long.
+
+7) Repeat step 5, but for the Prod certificate.
+
+Once you are successful, go to Services -> Cron and you will see all the scheduled tasks that pfsense performs.  Please try to avoid deleting any.  You should see an entry mentioning acme_command.sh "renewall" which is the 30 day renewal process that has been set to occur.  We now need to add a Cron job to copy the certificate and its chain to Spamtagger:
+
+8) Log into the shell of pfsense either by SSH or locally, and run the command ./ssh-keygen
+
+Press enter to accept the default path (make a note of this path though as it will be used in the next steps - it's in the format id_xxxxx and I'll refer to xxxxx in the subsequent steps)
+Press enter to leave the passphrase empty (this is important)
+
+9) Copy the public key to SpamTagger using:
+
+ssh-copy-id -i ~/.ssh/id_xxxxx.pub root@<the IP address of your master SpamTagger server>
+
+10) Run the following command
+
+chmod 600 ~/.ssh/id_xxxxx
+
+11) Test the file transfer with:
+
+scp -i /root/.ssh/id_xxxxx /conf/acme/Antispam_LE_Cert.crt /conf/acme/Antispam_LE_Cert.key /conf/acme/Antispam_LE_Cert.fullchain root@<the IP address of your master SpamTagger server>
+
+This should be almost instantaneous and you can check the contents of the Antispam_LE_Cert.key file on both locations to ensure they are the same.
+
+12) Once the file transfer has been checked and is working, go back to the Services -> Cron page in pfsense, click Add, and fill out the details as follows:
+
+Minute = 30
+Hour = 3
+Day of the Month = *
+Month of the Year = *
+Day of the Week = 7
+User = root
+Command = scp -i /root/.ssh/id_xxxxx /conf/acme/Antispam_LE_Cert.crt /conf/acme/Antispam_LE_Cert.key /conf/acme/Antispam_LE_Cert.fullchain root@<the IP address of your master SpamTagger server>
+
+13) Finally, we now need to add a Cron entry into SpamTagger to run the update_cert.sh script on a weekly basis.  The format for that command should be:
+
+update_cert.sh Antispam_LE_Cert.fullchain Antispam_LE_Cert.key
+
+This should stop the associated SpamTagger services, copy over the certificate, and restart the services.
+
+14) You can now inspect the certificate by browsing to the SpamTagger website and inspecting its certificate.  You should now be in possession of a valid Let's Encrypt certificate.
 
 ## Changes in SpamTagger Plus
 
