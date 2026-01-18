@@ -1,4 +1,4 @@
-SpamTagger Plus uses ClaimAV as the default antivirus software when scanning messages. There is a basic set of virus signatures which come with ClamAV which get updated by the program `freshclam` which runs every 15 minutes via the mail `mailcleaner-cron.pl` script. These signatures are used by all SpamTagger Plus machines; Enterprise Edition and Community Edition.
+SpamTagger uses ClaimAV as the default antivirus software when scanning messages. There is a basic set of virus signatures which come with ClamAV which get updated by the program `freshclam` which runs every 15 minutes via the mail `mailcleaner-cron.pl` script. These signatures are used by all SpamTagger machines; Enterprise Edition and Community Edition.
 
 In addition to these, Enterprise Edition clients get access to the premium signatures provided by SecurityInfo.com .
 

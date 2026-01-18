@@ -1,4 +1,4 @@
-Note: If you would like to override the score of a built-in rule or create your own see [this guide](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Custom-SpamC-Rules-and-Adjustments)
+Note: If you would like to override the score of a built-in rule or create your own see [this guide](https://github.com/SpamTagger/SpamTagger/wiki/Custom-SpamC-Rules-and-Adjustments)
 
 This article includes a list of some of the most common SpamC rules which will hit, including a brief explanation of each.
 
@@ -6,7 +6,7 @@ Ideally, every rule would have an explanation, as defined in the `describe` sect
 
 Note that if these descriptions are insufficient, or you don't find the rule you are looking for, you can always go straight to the source and find the rule definitions.
 
-SpamTagger Plus includes several upstream rule sets and plugins which are located in `/var/lib/spamassassin/3.004000/updates_spamassassin_org/`.
+SpamTagger includes several upstream rule sets and plugins which are located in `/var/lib/spamassassin/3.004000/updates_spamassassin_org/`.
 
 We also provide our own rules and plugins in `/usr/mailcleaner/share/spamassassin`. More for Enterprise Edition customers. 
 
@@ -110,7 +110,7 @@ The full circle name used by the sending server is dynamic.
 
 ### RDNS_NONE
 
-SpamTagger Plus checks that the sending server is using a "Full Circle DNS" name. This can be checked [here](http://multirbl.valli.org/fcrdns-test/).
+SpamTagger checks that the sending server is using a "Full Circle DNS" name. This can be checked [here](http://multirbl.valli.org/fcrdns-test/).
 
 ### SARE_ADLTSUB10
 
@@ -152,9 +152,9 @@ An URI is composed of a long hexadecimal sequence
 
 A link contained in the mail is obfuscated.
 
-## SpamTagger Plus rules (Community and Enterprise)
+## SpamTagger rules (Community and Enterprise)
 
-These rules are included within this repository (`share/spamassassin`; or `/usr/mailcleaner/share/spamassassin` on the appliance), and are used by all SpamTagger Plus installations, unless they are overridden.
+These rules are included within this repository (`share/spamassassin`; or `/usr/mailcleaner/share/spamassassin` on the appliance), and are used by all SpamTagger installations, unless they are overridden.
 
 ### BOTNET_BADDNS
 
@@ -240,4 +240,4 @@ This rule give a score when the message was identified as spam by our partner Me
 
 ### ST_URI_EASYMONEY_LVL4
 
-(SpamTagger Plus rule) Message contains a sentence like "claim your free copy" or "Check secret story". This rule detects sentences done with this pattern "one of the words(claim see check) + your + one of the word(free full secret) + one of the word (copy story)"
+(SpamTagger rule) Message contains a sentence like "claim your free copy" or "Check secret story". This rule detects sentences done with this pattern "one of the words(claim see check) + your + one of the word(free full secret) + one of the word (copy story)"

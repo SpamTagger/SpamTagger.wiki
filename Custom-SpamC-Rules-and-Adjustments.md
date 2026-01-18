@@ -1,19 +1,19 @@
-For a description of many of the most commonly hit built-in rules, [see this Wiki](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Common-SpamC-Rules).
+For a description of many of the most commonly hit built-in rules, [see this Wiki](https://github.com/SpamTagger/SpamTagger/wiki/Common-SpamC-Rules).
 
 ## Adjust the score for an existing rule
 
 We strongly suggest that you take a statistical approach to adjusting SpamC scores. Lowering the score of a SpamC rule may seem a good idea if it was a major contributor to a false-positive but it may be unwise to do so before knowing how often it is also contributing to successfully catching true-positives. If you lower the score, you may find that you now have a new false-negative problem.
 
-For Enterprise Edition, we provide curated rules and scores which are adjusting in small increments over a long period of time as we see them contribute more or less to the various [spam and non-spam reports](https://github.com/SpamTagger/SpamTagger-Plus/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative) that we receive to find a good balance. However, your mail can be very specific, so the option does exist for you can to adjust the scores on your own.
+For Enterprise Edition, we provide curated rules and scores which are adjusting in small increments over a long period of time as we see them contribute more or less to the various [spam and non-spam reports](https://github.com/SpamTagger/SpamTagger/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative) that we receive to find a good balance. However, your mail can be very specific, so the option does exist for you can to adjust the scores on your own.
 
 ### Finding the rule that needs to be disabled/adjusted
 
 If a message was delivered to the inbox, you can find which rules hit either by:
 
-* Opening the email headers and looking for the `X-SpamTagger Plus-SpamCheck` header. This will list all of the rules that hit (for SpamC and Newsl), the score that the rule applied, and the gap between the required score (should always be `5`), and the actual sum of scores for rules hit.
-* In [`Management->Tracing`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Tracing) you can search for the message and click the magnifying glass icon when you find it. This will show all of the logs including a line in the Filtering Engine section with the same information as the header which was just discussed.
+* Opening the email headers and looking for the `X-SpamTagger-SpamCheck` header. This will list all of the rules that hit (for SpamC and Newsl), the score that the rule applied, and the gap between the required score (should always be `5`), and the actual sum of scores for rules hit.
+* In [`Management->Tracing`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Tracing) you can search for the message and click the magnifying glass icon when you find it. This will show all of the logs including a line in the Filtering Engine section with the same information as the header which was just discussed.
 
-If a message was trapped as spam, you can access the message preview with the envelope icon from the spam quarantine and expand headers section to find the `X-SpamTagger Plus-SpamCheck` there. You correlate the Rule IDs to their descriptions in the `Rules score` section (SpamC only; Newsl descriptions are not yet shown here).
+If a message was trapped as spam, you can access the message preview with the envelope icon from the spam quarantine and expand headers section to find the `X-SpamTagger-SpamCheck` there. You correlate the Rule IDs to their descriptions in the `Rules score` section (SpamC only; Newsl descriptions are not yet shown here).
 
 ### Disable/adjust a rule globally
 
@@ -39,13 +39,13 @@ where the `ALL_CAPS` indicate the existing rule ID.
 
 ### Disable/adjust for a particular domain or user
 
-In the web interface there are options to override the scores of existing rules [for a recipient domain](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#spamc-rules-adjustment). See that link for more details.
+In the web interface there are options to override the scores of existing rules [for a recipient domain](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#spamc-rules-adjustment). See that link for more details.
 
 It is possible to mimic what the domain override mechanism is doing in order to apply the override for a specific recipient address, for a specific sending domain, etc. This falls into the general discussion of `meta` rules below.
 
 ## Creating new SpamC rules
 
-Creating a custom rule should be done carefully. Creating too many rules, or clumsy rules with complicated Regular Expressions can slow down the filtering process and cause your SpamTagger Plus to have worse performances. A rule that is not created carefully can also hit many messages that it was not intended to hit and could result in way more false-positives (or false-negatives for a rule with a negative score).
+Creating a custom rule should be done carefully. Creating too many rules, or clumsy rules with complicated Regular Expressions can slow down the filtering process and cause your SpamTagger to have worse performances. A rule that is not created carefully can also hit many messages that it was not intended to hit and could result in way more false-positives (or false-negatives for a rule with a negative score).
 
 As mentioned in the previous section, you will need to create your rules in custom file in `/usr/mailcleaner/share/spamassassin` (`/usr/mailcleaner/share/newsld/siteconfig` for newsletter rules). These files are read in lexical order, so if you will be creating a `meta` rules, dependent on other existing rules, you should use a file that is sorted after the file where those rules are defined.
 
@@ -95,7 +95,7 @@ Ignoring these and treating them literally would would look like this:
 body    LITERAL_RULE    /\*\* Offering now for \$1,000 \(USD\) \*\*/
 ```
 
-Examples will follow of using RegEx. We also recommend that you [test your RegEx](https://regex101.com) using the content of an actual email before saving any rules in SpamTagger Plus.
+Examples will follow of using RegEx. We also recommend that you [test your RegEx](https://regex101.com) using the content of an actual email before saving any rules in SpamTagger.
 
 ### `body` and `rawbody`
 
@@ -181,7 +181,7 @@ score    NO_FREEMAIL_FOR_BOB    -2.0
 describe NO_FREEMAIL_FOR_BOB    Negate ST_FREEMAIL for bob@domain.com
 ```
 
-In this example, we are assuming that the original score for `ST_FREEMAIL` was 2.0 and are negating it with the same negative score, as discussed with the [overrides for recipient domains](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#spamc-rules-adjustment).
+In this example, we are assuming that the original score for `ST_FREEMAIL` was 2.0 and are negating it with the same negative score, as discussed with the [overrides for recipient domains](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#spamc-rules-adjustment).
 
 ### Ignore a rule for a specific sender address
 
@@ -207,13 +207,13 @@ describe NO_FREEMAIL_FOR_BOB      Negate ST_FREEMAIL for bob@domain.com
 
 ## Testing rules
 
-To test if a new rule would have hit the email that you are targetting, you can copy that email to SpamTagger Plus, or find the path to it in the Quarantine (`/var/mailcleaner/spam/...`). You can then run the email directly against a specific rule file (and standard rules) using:
+To test if a new rule would have hit the email that you are targetting, you can copy that email to SpamTagger, or find the path to it in the Quarantine (`/var/mailcleaner/spam/...`). You can then run the email directly against a specific rule file (and standard rules) using:
 
 ```
 /usr/local/bin/spamassassin -p rules_file.cf < email.eml
 ```
 
-Or you can simulate the real SpamTagger Plus scan by testing against all the rules
+Or you can simulate the real SpamTagger scan by testing against all the rules
 
 ```
 /usr/local/bin/spamassassin --siteconfigpath=/usr/mailcleaner/share/spamassassin/ -t -d < email.eml
@@ -229,7 +229,7 @@ On each node of a cluster, add the recipient addresses or domains for the users 
 
 If you have a cluster, make sure that you synchronize your custom file between all machines.
 
-The new rules will not take effect until the SpamC daemon (`spamd`) has been restarted. You can do this from [`Monitoring->status`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Status) by clicking the restart icon next to "SpamAssassin Daemon" in the services list, or with:
+The new rules will not take effect until the SpamC daemon (`spamd`) has been restarted. You can do this from [`Monitoring->status`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Status) by clicking the restart icon next to "SpamAssassin Daemon" in the services list, or with:
 
 ```
 /usr/mailcleaner/etc/init.d/spamd restart

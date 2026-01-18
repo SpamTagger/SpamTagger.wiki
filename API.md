@@ -1,4 +1,4 @@
-SpamTagger Plus has two different APIs which are generally used for different purposes. 
+SpamTagger has two different APIs which are generally used for different purposes. 
 
 ## SOAP API
 
@@ -9,7 +9,7 @@ https://localhost:5132/mailcleaner.wsdl
 https://localhost:5132/soap/index.php?wsdl
 ```
 
-By default, the SOAP interface is only available from localhost, but this can be opened up by adding rules to the [firewall](https://github.com/SpamTagger/SpamTagger-Plus/wiki/SpamTagger Plus-Firewall).
+By default, the SOAP interface is only available from localhost, but this can be opened up by adding rules to the [firewall](https://github.com/SpamTagger/SpamTagger/wiki/SpamTagger-Firewall).
 
 The code for these endpoints serve as the documentation documentation, as directed below:
 

@@ -1,6 +1,6 @@
 # Day-to-day updates
 
-SpamTagger Plus machines run the following `cron` task as `root`:
+SpamTagger machines run the following `cron` task as `root`:
 
 ```
 0,15,30,45 * * * *  /usr/mailcleaner/scripts/cron/mailcleaner_cron.pl > /dev/null
@@ -29,16 +29,16 @@ There is also a nightly `cron` task:
 
 which primarily does 2 things:
 
-* Performs a `git pull` on `/usr/mailcleaner/` to apply the latest patches from this repository. This will deploy almost all new features which don't require changes to the database or running of system commands. The latest patch hash is shown after the '-' in the ['patch level'](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Patch-level), eg: '91-**3645b23**'
-* Runs scripts from it's own repository (after pulling) in `/root/Updater4ST/updates/`. These scripts will perform actions which cannot reasonably be done by `git`, including updating packages, applying patches to files outside the `git` repository, etc. For significant update scripts, the [version](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#version) will be bumped to that update's publication date. Regardless, the latest applied update script number will appear before the '-' in the [patch level](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Patch-level), eg: '**91**-3645b23'
+* Performs a `git pull` on `/usr/mailcleaner/` to apply the latest patches from this repository. This will deploy almost all new features which don't require changes to the database or running of system commands. The latest patch hash is shown after the '-' in the ['patch level'](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Patch-level), eg: '91-**3645b23**'
+* Runs scripts from it's own repository (after pulling) in `/root/Updater4ST/updates/`. These scripts will perform actions which cannot reasonably be done by `git`, including updating packages, applying patches to files outside the `git` repository, etc. For significant update scripts, the [version](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#version) will be bumped to that update's publication date. Regardless, the latest applied update script number will appear before the '-' in the [patch level](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Patch-level), eg: '**91**-3645b23'
 
-You can manually run this script to have it run out-of-schedule, or modify the `cron` task to always run at at time other than `22:30`. However, you should make sure that it does not conflict with the [`Configuration->General settings->Periodic tasks->Daily task run at`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Patch-level) time. The updater script will stop and start all services if there were any changes in `git` or any update scripts, so this would interrupt the sending of quarantine reports. The updates typically take less than 10 minutes. Summary reports usually only take a couple of minutes, but could potentially take more than hour on a machine with 10's of thousands of reports. Since the default report time is 00:00 and this is rarely changed to be earlier in the evening, 22:30 was selected as a safe default time.
+You can manually run this script to have it run out-of-schedule, or modify the `cron` task to always run at at time other than `22:30`. However, you should make sure that it does not conflict with the [`Configuration->General settings->Periodic tasks->Daily task run at`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Patch-level) time. The updater script will stop and start all services if there were any changes in `git` or any update scripts, so this would interrupt the sending of quarantine reports. The updates typically take less than 10 minutes. Summary reports usually only take a couple of minutes, but could potentially take more than hour on a machine with 10's of thousands of reports. Since the default report time is 00:00 and this is rarely changed to be earlier in the evening, 22:30 was selected as a safe default time.
 
 # Major version updagrades
 
 ## Upgrading from previous OS release
 
-Please see the [Migration Guide](/SpamTagger/SpamTagger-Plus/wiki/Cloning-Migration-Guide).
+Please see the [Migration Guide](/SpamTagger/SpamTagger/wiki/Cloning-Migration-Guide).
 
 ### Other considerations
 

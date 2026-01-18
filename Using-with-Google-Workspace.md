@@ -25,7 +25,7 @@ In the Organizations section, highlight your domain (top-level org).
      
 In the Inbound gateway box, enter the IP address of the inbound mail gateway server.
 
-If you have more than one gateway server, enter an IP range in CIDR notation or separate each IP address with a comma. For example, the following should be set if you are using the SpamTagger Plus Cloud service:
+If you have more than one gateway server, enter an IP range in CIDR notation or separate each IP address with a comma. For example, the following should be set if you are using the SpamTagger Cloud service:
 
 ```
 193.246.63.0/24,195.176.194.0/24

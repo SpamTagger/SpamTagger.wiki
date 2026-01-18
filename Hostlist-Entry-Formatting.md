@@ -1,4 +1,4 @@
-In SpamTagger Plus, there are several features which allow for policies on a hostname or IP basis. Here we will discuss the acceptable formats for these input boxes and some shorthands that are available to improve functionality beyond a static list.
+In SpamTagger, there are several features which allow for policies on a hostname or IP basis. Here we will discuss the acceptable formats for these input boxes and some shorthands that are available to improve functionality beyond a static list.
 
 ## List of input fields that this applies to
 
@@ -43,7 +43,7 @@ If you want to list a large block of IPs but have one or two in that block which
 
 This will make an exception for the individual IP as well as the block '192.168.0.0/30' (the range 192.168.0.0 - 192.168.0.3).
 
-Not all services used in SpamTagger Plus actually understand this exception syntax natively, so what happens on the back-end is that  after all IP ranges are collected, they are simplified, then IP math is done to break or remove any ranges where the exceptions exist. The result is that the equivalent expanded list of all positive matches gets dumped to the config file every time that the service is restarted.
+Not all services used in SpamTagger actually understand this exception syntax natively, so what happens on the back-end is that  after all IP ranges are collected, they are simplified, then IP math is done to break or remove any ranges where the exceptions exist. The result is that the equivalent expanded list of all positive matches gets dumped to the config file every time that the service is restarted.
 
 ## DNS shorthands
 

@@ -11,7 +11,7 @@ There are a variety of rules that can be created for sender email addresses. The
 
 ## Enabling Sender Rules
 
-In order for sender rules to be evaluated and for the user to be able to create their own rules, each type must be enabled both globally ([`Configuration->Anti-spam->Enable access to...`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Anti-spam)), as well as for the domain ([`Configuration->Domain->select domain->Filtering->Enable access to...`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Filtering)).
+In order for sender rules to be evaluated and for the user to be able to create their own rules, each type must be enabled both globally ([`Configuration->Anti-spam->Enable access to...`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Anti-spam)), as well as for the domain ([`Configuration->Domain->select domain->Filtering->Enable access to...`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Filtering)).
 
 Note that Newslists are always enabled.
 
@@ -31,11 +31,11 @@ Note that you have the option to not quarantine newsletters, this is effectively
 
 These rules can be created at a variety of levels:
 
-* [`Configuration->Anti-Spam`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Anti-Spam) - These rules apply to all recipients no matter what.
-* [`Configuration->Domains->[select domain]->Filtering`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Filtering) - These rules will apply to all recipients within that domain (must be enabled)
-* [`Configuration->Management->Users->[search email address]`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Search-by-email-address) - These rules will apply only to that recipient email address (must be enabled in the Domain's Filtering settings)
-* User's [`Configuration->Address settings`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/User-Interface#Address-settings) - These rules apply only to that recipient email address (must be enabled in the Domain's Filtering settings)
-* Releasing a message from the [Quarantine Report](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Quarantine-Reports#Force-message-prompt) - Users will get a pop-up message to allow you to create a Newslist and/or Whitelist entry that applies to that recipient (if enabled for the domain)
+* [`Configuration->Anti-Spam`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Anti-Spam) - These rules apply to all recipients no matter what.
+* [`Configuration->Domains->[select domain]->Filtering`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Filtering) - These rules will apply to all recipients within that domain (must be enabled)
+* [`Configuration->Management->Users->[search email address]`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Search-by-email-address) - These rules will apply only to that recipient email address (must be enabled in the Domain's Filtering settings)
+* User's [`Configuration->Address settings`](https://github.com/SpamTagger/SpamTagger/wiki/User-Interface#Address-settings) - These rules apply only to that recipient email address (must be enabled in the Domain's Filtering settings)
+* Releasing a message from the [Quarantine Report](https://github.com/SpamTagger/SpamTagger/wiki/Quarantine-Reports#Force-message-prompt) - Users will get a pop-up message to allow you to create a Newslist and/or Whitelist entry that applies to that recipient (if enabled for the domain)
 
 ## Sender Rule Formatting
 
@@ -101,9 +101,9 @@ There is a table in the 'mc_config' database which is called 'wwlists' (original
 
 ## Bulk insertion
 
-Our advice on Blacklists and Whitelists is to use them as little as possible, so we discourage inserting too many and instead trying to remedy mis-classifications using other adjustments, including sending [reports](https://github.com/SpamTagger/SpamTagger-Plus/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative) to us so that we can better train the filters.
+Our advice on Blacklists and Whitelists is to use them as little as possible, so we discourage inserting too many and instead trying to remedy mis-classifications using other adjustments, including sending [reports](https://github.com/SpamTagger/SpamTagger/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative) to us so that we can better train the filters.
 
-If you do want to insert these rules in bulk, you can connect to your master SpamTagger Plus node (in case of cluster), then use the tool `/usr/mailcleaner/tools/insert_bulk_wwlists.sh`. Running it without any options will provide instructions, more clearly described here:
+If you do want to insert these rules in bulk, you can connect to your master SpamTagger node (in case of cluster), then use the tool `/usr/mailcleaner/tools/insert_bulk_wwlists.sh`. Running it without any options will provide instructions, more clearly described here:
 
 The script requires that you provide it with a file in a very specific format, namely:
 
@@ -160,4 +160,4 @@ It will return all rules that were found, including more general sender and reci
 
 If a user or admin goes overboard with creating too many rule, it can cause the webpage to fail to load. This happens when the `max_input_vars` value is exceeded in the PHP configuration. This is a limit on the number of configurable page elements which grows every time that a new entry is added. If you reach the point where this is happening, we would strongly encourage you to remove most of these rules and make other adjustments. No recipient should have thousands of senders who they cannot afford to miss mail from, or thousands of senders who couldn't likewise have spams caught by other means.
 
-If, for some reason, this is a supported use-case on your appliance, you can increase the `max_input_vars` value in `/var/home/jpm/coding/SpamTagger/SpamTagger-Plus/etc/apache/php.ini`. The default is `3000` which should be more than enough for anyone.
+If, for some reason, this is a supported use-case on your appliance, you can increase the `max_input_vars` value in `/var/home/jpm/coding/SpamTagger/SpamTagger/etc/apache/php.ini`. The default is `3000` which should be more than enough for anyone.

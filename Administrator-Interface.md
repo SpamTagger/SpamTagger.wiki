@@ -1,10 +1,10 @@
 # Home
 
-The Admin home screen, presented upon login or after clicking the SpamTagger Plus logo in the top-left of the interface, provides an overall summary of system health, statistics and news.
+The Admin home screen, presented upon login or after clicking the SpamTagger logo in the top-left of the interface, provides an overall summary of system health, statistics and news.
 
 ### InfoBox
 
-The InfoBox loads a list of messages from the SpamTagger Plus servers with important administrator news and alerts. These often include important changelogs, like the availability new packages (normally installed automatically), suggested settings changes (eg. accommodations for changes made by major mail hosts), or other information.
+The InfoBox loads a list of messages from the SpamTagger servers with important administrator news and alerts. These often include important changelogs, like the availability new packages (normally installed automatically), suggested settings changes (eg. accommodations for changes made by major mail hosts), or other information.
 
 ### Today's Counts
 
@@ -18,7 +18,7 @@ Status warnings are a summary of the same errors presented in the System Status 
 
 ### System Warnings (aka Watchdogs)
 
-This box will only appear if there are active watchdog alerts. There can be a variety of warnings from any node in the cluster, each of which is documented [here](/SpamTagger/SpamTagger-Plus/wiki/Watchdogs).
+This box will only appear if there are active watchdog alerts. There can be a variety of warnings from any node in the cluster, each of which is documented [here](/SpamTagger/SpamTagger/wiki/Watchdogs).
 
 # Configuration
 
@@ -30,7 +30,7 @@ This section is the only one that applies to only the one node. All other sectio
 
 ### Wizard
 
-In the current SpamTagger Plus release, some configuration is done using a web-based wizard, available on port 4242. This configurator can be disabled via the Network Settings after the initial setup is complete, at which time the Wizard item will no longer appear on this page. When it is there, it is simply a link to port 4242 at the same base URL.
+In the current SpamTagger release, some configuration is done using a web-based wizard, available on port 4242. This configurator can be disabled via the Network Settings after the initial setup is complete, at which time the Wizard item will no longer appear on this page. When it is there, it is simply a link to port 4242 at the same base URL.
 
 ### Network Settings
 
@@ -52,7 +52,7 @@ Each of the next 4 settings will be configured automatically by the DHCP server 
 
 #### IPv4 address
 
-The IPv4 address for that SpamTagger Plus node.
+The IPv4 address for that SpamTagger node.
 
 #### Network mask
 
@@ -86,7 +86,7 @@ Each of the next 3 settings will be configured automatically by the DHCP server 
 
 #### IPv6 address
 
-The IPv6 address for that SpamTagger Plus node.
+The IPv6 address for that SpamTagger node.
 
 #### Prefix length
 
@@ -162,7 +162,7 @@ If 'Use time server' is disabled, you can manually set the Time for the machine.
 
 ### Proxies
 
-These settings provide the option to to proxy any outgoing traffic via HTTP(S) and/or SMTP through a proxying host in the event that your SpamTagger Plus machine does not have a direct path to the internet, or if you would like to obscure the IP of your machine without using NAT.
+These settings provide the option to to proxy any outgoing traffic via HTTP(S) and/or SMTP through a proxying host in the event that your SpamTagger machine does not have a direct path to the internet, or if you would like to obscure the IP of your machine without using NAT.
 
 #### HTTP proxy
 
@@ -182,7 +182,7 @@ The unique ID of the appliance within your cluster. It is strongly discouraged t
 
 Links to a request form for a Enterprise Edition Trial if you are not already signed up for Enterprise Edition.
 
-#### Free trial for SpamTagger Plus options (Enterprise Edition) / Get commercial Add-ons (Community Edition)
+#### Free trial for SpamTagger options (Enterprise Edition) / Get commercial Add-ons (Community Edition)
 
 Links to the relevant contact form to try one or more of our commercial options.
 
@@ -194,9 +194,9 @@ Form to submit registration details for Enterprise Edition. This form executes `
 
 Form to register your machine for Community Edition. This form executes `/usr/mailcleaner/bin/register_ce.sh` which, once enabled, will allow for downloading of bayes data and uploading of anonymous statistics.
 
-#### Unregister your SpamTagger Plus
+#### Unregister your SpamTagger
 
-This will unregister from either Enterprise Edition or Community Edition. This form will execute `/usr/mailcleaner/bin/unregister_mailcleaner.sh`. In either case, it will send a request to the SpamTagger Plus registration servers. For Enterprise Edition it will also remove the premium support SSH keys, revert theming to Community Edition and remove proprietary RBLs and data sources.
+This will unregister from either Enterprise Edition or Community Edition. This form will execute `/usr/mailcleaner/bin/unregister_mailcleaner.sh`. In either case, it will send a request to the SpamTagger registration servers. For Enterprise Edition it will also remove the premium support SSH keys, revert theming to Community Edition and remove proprietary RBLs and data sources.
 
 ## General Settings
 
@@ -208,7 +208,7 @@ Global settings for the installation.
 
 This is the default language for the User Interface prior to selecting a language at login. Note that the Admin interface is only available in English.
 
-Note: SpamTagger Plus accepts community translations via [Weblate](https://hosted.weblate.org/projects/mailcleaner/)
+Note: SpamTagger accepts community translations via [Weblate](https://hosted.weblate.org/projects/mailcleaner/)
 
 #### Default domain
 
@@ -218,7 +218,7 @@ It will also be the domain that is pre-selected if the next setting is enabled.
 
 #### Display domain selector
 
-This option enables a drop-down box of all active domains hosted by the SpamTagger Plus machine. For ease of use, you may wish to enable this for your users. However, you may also wish to disable it if you wish to keep the list of other domains hosted by SpamTagger Plus a secret from other domains' users. Note that MX records are public information, so the domains in this list is not a secret for knowledgeable enough spammers or malicious senders.
+This option enables a drop-down box of all active domains hosted by the SpamTagger machine. For ease of use, you may wish to enable this for your users. However, you may also wish to disable it if you wish to keep the list of other domains hosted by SpamTagger a secret from other domains' users. Note that MX records are public information, so the domains in this list is not a secret for knowledgeable enough spammers or malicious senders.
 
 ### Support address
 
@@ -226,19 +226,19 @@ This is the email address that will receive administrator alerts (such as watchd
 
 ### System mail sender address
 
-This will be the sender address which is used by the postmaster (ie. by the Exim daemon and for SpamTagger Plus summary reports and other emails). It should be an email address at a domain hosted by your SpamTagger Plus in order to ensure deliverability, however it can be a 'noreply' address and does not need to be monitored.
+This will be the sender address which is used by the postmaster (ie. by the Exim daemon and for SpamTagger summary reports and other emails). It should be an email address at a domain hosted by your SpamTagger in order to ensure deliverability, however it can be a 'noreply' address and does not need to be monitored.
 
 ### False negative reporting address
 
 This is an address which should receive reports of mail that the users thinks should have been caught as spam, but which were not. Historically, this was used with the Outlook plugin which is now no longer supported.
 
-You can send emails as an attachment `spam` AT `mailcleaner.net`. They must contain valid SpamTagger Plus headers, otherwise they will be discarded. These reports may be used to flag IPs or domains to be added to our RBLs, to train the bayesian analysis database, or to go under manual review for new SpamC rules or other changes.
+You can send emails as an attachment `spam` AT `mailcleaner.net`. They must contain valid SpamTagger headers, otherwise they will be discarded. These reports may be used to flag IPs or domains to be added to our RBLs, to train the bayesian analysis database, or to go under manual review for new SpamC rules or other changes.
 
 ### False positive reporting address
 
 This is an address which should receive reports of mail that was caught as spam but which the users thinks should not have been. In practice, this address is used when the user clicks to 'request filter adjustment' for an item in their quarantine.
 
-You can send emails as an attachment `spam` AT `mailcleaner.net`. They must contain valid SpamTagger Plus headers, otherwise they will be discarded. These reports may be used to flag IPs or domains to be added to our RBLs, to train the bayesian analysis database, or to go under manual review for new SpamC rules or other changes. We do not guarantee that any report will result directly in any changes to filtering behaviour.
+You can send emails as an attachment `spam` AT `mailcleaner.net`. They must contain valid SpamTagger headers, otherwise they will be discarded. These reports may be used to flag IPs or domains to be added to our RBLs, to train the bayesian analysis database, or to go under manual review for new SpamC rules or other changes. We do not guarantee that any report will result directly in any changes to filtering behaviour.
 
 ### Company
 
@@ -304,7 +304,7 @@ This is the destination hostname/IP and port where the `rsyslog` server is runni
 
 This form is for enabling the backing up of all delivered messages via the email archiving protocol (eg. MailArchiva).
 
-Note that messages are archived as they leave SpamTagger Plus. This means that outbound relayed messages get archived by Exim Stage 1 as the deliver is attempted to the remote recipient. Inbound messages are archived only upon delivery to the destination server by Exim Stage 4. ie. Messages that are quarantined but never released will not be sent to the archiver. This will prevent you from archiving spam, but also means that you could fail to archive false-positives if they are not released.
+Note that messages are archived as they leave SpamTagger. This means that outbound relayed messages get archived by Exim Stage 1 as the deliver is attempted to the remote recipient. Inbound messages are archived only upon delivery to the destination server by Exim Stage 4. ie. Messages that are quarantined but never released will not be sent to the archiver. This will prevent you from archiving spam, but also means that you could fail to archive false-positives if they are not released.
 
 There is currently no support for archiving the messages internally.
 
@@ -324,7 +324,7 @@ This tab provides access to the configuration wizard for domains. Initially, the
 
 Before you do this, you may wish to review the 'Domain default settings'. These are the settings that a newly created domain will be pre-configured with when it is created. They will take a snapshot of those settings and will not be updated when the defaults are updated. Alternatively, when you create a new domain, you can select to have it take it's snapshot from any other already existing domain.
 
-New domains can only be added by the top-level administrators, this is to prevent client administrators in a multi-tenant environment from being able to add a domain which could hijack outgoing email (intentionally, or not) since SpamTagger Plus uses the delivery information for locally configured domains over public MX records.
+New domains can only be added by the top-level administrators, this is to prevent client administrators in a multi-tenant environment from being able to add a domain which could hijack outgoing email (intentionally, or not) since SpamTagger uses the delivery information for locally configured domains over public MX records.
 
 The following is a description of the available settings within the domain configuration wizard after the domain has been added (as well as the list of domain default settings), as organized by the drop-down menu for that domain.
 
@@ -390,7 +390,7 @@ If this box is selected, hostnames in the first box will be treated as MX record
 
 ### Address verification
 
-IMPORTANT: In a typical configuration you DO NOT need to configure users in SpamTagger Plus. This is because SpamTagger Plus is capable of using an external source for verifying that an email address exists (and with LDAP, it can also configure whether the email address is an alias). By configuring a valid verification method at this step, SpamTagger Plus will automatically know when a new address is created or when an old address is deleted and will reject invalid addresses automatically.
+IMPORTANT: In a typical configuration you DO NOT need to configure users in SpamTagger. This is because SpamTagger is capable of using an external source for verifying that an email address exists (and with LDAP, it can also configure whether the email address is an alias). By configuring a valid verification method at this step, SpamTagger will automatically know when a new address is created or when an old address is deleted and will reject invalid addresses automatically.
 
 For Enterprise Edition users, billing is done on a per-user basis, so it is essential that an accurate list of users is maintained. Without a valid verification method (or locally defined email address list; see Management->Users), all recipient addresses will assumed to be valid. Mail for all addresses will be scanned, quarantined and will only be rejected upon final delivery if your delivery server is configured to do so. Even if those message go on to be rejected by the delivery server, they will be seen as billable users, since they were scanned.
 
@@ -416,7 +416,7 @@ LDAP server - The IP or hostname of the LDAP server to be queried. If the server
 
 Base DN - This is the 'Distinguised Name' for the domain within the LDAP directory. Usually this is something like: `DC=MyDomain,DC=COM` or `DC=MyDomain,DC=local` if your domain were `mydomain.com`, but it can be more complicated.
 
-Bind User - This is the LDAP username that SpamTagger Plus will authenticate with. It needs to be a user that can read that domain's directory, but it does not require write permissions or any other special permissions. It is recommended that you create a dedicated user account so that you can limit the level of access. This username may be required to be prefixed according to the structure of your directory, eg. `mydomain\mailcleaner` if the username is `mailcleaner` within the `mydomain` unit.
+Bind User - This is the LDAP username that SpamTagger will authenticate with. It needs to be a user that can read that domain's directory, but it does not require write permissions or any other special permissions. It is recommended that you create a dedicated user account so that you can limit the level of access. This username may be required to be prefixed according to the structure of your directory, eg. `mydomain\mailcleaner` if the username is `mailcleaner` within the `mydomain` unit.
 
 Bind password - This is the password for the above bind user. Note that this password is not hashed in the database because it is needed to be in plain-text for Exim to be able to authenticate with it. Any admin with access to this domain in the WebUI or access to the SQL database directly will be able to see it. This is another reason why it is best use a dedicated user account.
 
@@ -426,11 +426,11 @@ Only addresses in group - This setting will allow you to restrict the lookups to
 
 * local
 
-With this option set, all email addresses must be manually added via Management->Users. You will manually need to keep the addresses in sync with the back-end server by adding or deleting them from SpamTagger Plus any time that they are added or deleted there. This is strongly discouraged.
+With this option set, all email addresses must be manually added via Management->Users. You will manually need to keep the addresses in sync with the back-end server by adding or deleting them from SpamTagger any time that they are added or deleted there. This is strongly discouraged.
 
 * none
 
-With this option, no verification will be done. All addresses will be assumed to be valid. All messages will be accepted by the Incoming MTA, the message will be filtered and if the message is not seen as spam then delivery will be attempted. For addresses that do not exist, this means that your SpamTagger Plus will end up generating bounce messages, since it has taken custody of the message and assumes responsibility for informing the recipient. This is opposed to the other methods where the recipient is rejected during the connection from the remote sender, where that machine is responsible for the bounce. Sending bounce messages in response to invalid recipients can result in your SpamTagger Plus machine getting blacklisted due to "Backscatter", so it is strongly recommended that you have some form of recipient verification. Also note that mail quarantined for invalid addresses will result in undeliverable quarantine summaries being queued and extra billable users for Enterprise Edition.
+With this option, no verification will be done. All addresses will be assumed to be valid. All messages will be accepted by the Incoming MTA, the message will be filtered and if the message is not seen as spam then delivery will be attempted. For addresses that do not exist, this means that your SpamTagger will end up generating bounce messages, since it has taken custody of the message and assumes responsibility for informing the recipient. This is opposed to the other methods where the recipient is rejected during the connection from the remote sender, where that machine is responsible for the bounce. Sending bounce messages in response to invalid recipients can result in your SpamTagger machine getting blacklisted due to "Backscatter", so it is strongly recommended that you have some form of recipient verification. Also note that mail quarantined for invalid addresses will result in undeliverable quarantine summaries being queued and extra billable users for Enterprise Edition.
 
 ### Preferences
 
@@ -440,7 +440,7 @@ These preferences define the default settings for users of the domain. Most can 
 
 This is the default user interface and quarantine summary language for the domain. This does not override the default language of the user interface landing page (as defined in Configuration->General settings->Defaults) since the domain is not known by the time that page is loaded, but it will apply after the user logs in.
 
-Note: SpamTagger Plus accepts community translations via [Weblate](https://hosted.weblate.org/projects/mailcleaner/).
+Note: SpamTagger accepts community translations via [Weblate](https://hosted.weblate.org/projects/mailcleaner/).
 
 #### Group user's quarantines
 
@@ -452,7 +452,7 @@ This option allows you to define how often summary reports are sent to users of 
 
 #### Summary type
 
-This option allows you to decide the formatting of the summary emails. Note that you can create a custom set of templates for each type as described in the [Templating Guide](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Web-UI-Templates---Theming), and as enabled in the Templates section of the Domains wizard.
+This option allows you to decide the formatting of the summary emails. Note that you can create a custom set of templates for each type as described in the [Templating Guide](https://github.com/SpamTagger/SpamTagger/wiki/Web-UI-Templates---Theming), and as enabled in the Templates section of the Domains wizard.
 
 * html
 
@@ -482,7 +482,7 @@ Some users may not treat messages in the Junk folder as seriously as messages he
 
 * quarantine
 
-This is the default, and most commonly used option. With this, spam messages are held in SpamTagger Plus's Spam Quarantine. Summary emails listing the trapped messages will be sent according to the 'Summary frequency' above and users can use these emails to be aware of and optionally release false-positives via the user interface or a pop-up window link.
+This is the default, and most commonly used option. With this, spam messages are held in SpamTagger's Spam Quarantine. Summary emails listing the trapped messages will be sent according to the 'Summary frequency' above and users can use these emails to be aware of and optionally release false-positives via the user interface or a pop-up window link.
 
 * drop
 
@@ -526,7 +526,7 @@ Use SSL - When enabled an encrypted IMAPS connection will be made, otherwise a p
 
 Username modifier - This defines how the input from the username field should be modified before attempting to log in to the IMAP server. This supports: 'only use entered username' which will strip off the domain name, only using it to find these domain settings, then authenticate with just the user portion (eg. 'user@domain.com' would just authenticate as 'user'). 'add the domain using @ character' which will keep or add the domain name with the '@' symbol when authenticating. 'add the domain using % character' which will add or replace the domain suffix using a '%' in place of the '@'. The proper selection will be determined by how the IMAP server is configured.
 
-Address lookup - This defines how the authenticated username should be mapped to a SpamTagger Plus user account. The first option is typically the only one used in practice. 
+Address lookup - This defines how the authenticated username should be mapped to a SpamTagger user account. The first option is typically the only one used in practice. 
 
 [TODO]: <> (Document other lookup types)
 
@@ -540,7 +540,7 @@ Authenticates using the LDAP protocol, including to Active Directory. Note that 
 
 This option will query the LDAP server with a defined user to verify that the specified username actually exists, as well as to get information about that users email aliases and proper account mapping. The username and password provided by the user are then tested before allowing the login.
 
-This option requires most of the same settings defined in the [Address Verification](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#address-verification) section, or in the IMAP section above, except:
+This option requires most of the same settings defined in the [Address Verification](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#address-verification) section, or in the IMAP section above, except:
 
 User attribute - This is the attribute which should be used to search for the content of the username which was submitted. For Active Directory this is usually 'sAMAccountName' and for generic LDAP this is usually 'user'. Whichever directory entry contains this attribute matching the user input will be used to correlate to all 'proxyAddresses' to establish aliases.
 
@@ -558,7 +558,7 @@ Enables the dangerous content filtering for the domain. That is, content quarant
 
 #### Enable greylisting
 
-Enables the temporary rejection of newly seen domain as configured in Configuration->SMTP->Greylisting. [More details on greylisting](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Greylisting).
+Enables the temporary rejection of newly seen domain as configured in Configuration->SMTP->Greylisting. [More details on greylisting](https://github.com/SpamTagger/SpamTagger/wiki/Greylisting).
 
 #### Reject unauthorized messages from this domain
 
@@ -632,11 +632,11 @@ These settings will also let you set up other validation measures and enable fur
 
 #### Allow users to use SMTP authentication
 
-Enabling this will all users within the domain to send outgoing mail via SpamTagger Plus by connecting on port 25 or 587 and using the AUTH mechanism send outgoing mail (to domains not hosted by that SpamTagger Plus installation). Using port 587 is strongly recommended so that you can disable AUTH on port 25 (see Configuration->SMTP->SMTP Checks->Block authenticated relaying on port 25) and prevent public brute force login attempts.
+Enabling this will all users within the domain to send outgoing mail via SpamTagger by connecting on port 25 or 587 and using the AUTH mechanism send outgoing mail (to domains not hosted by that SpamTagger installation). Using port 587 is strongly recommended so that you can disable AUTH on port 25 (see Configuration->SMTP->SMTP Checks->Block authenticated relaying on port 25) and prevent public brute force login attempts.
 
 #### Forbid unencrypted outgoing SMTP sessions
 
-Enabling this requires that connection to SpamTagger Plus attempting to send outgoing mail use TLS/SSL encryption.
+Enabling this requires that connection to SpamTagger attempting to send outgoing mail use TLS/SSL encryption.
 
 #### Enable BATV (Bounce Address Tag Validation)
 
@@ -690,7 +690,7 @@ This alternative form of archiving simply appends a BCC address to every email. 
 
 ### Templates
 
-This lets you select which template files to use for users of this domain. See our [Templating Guide](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Web-UI-Templates---Theming) for more information.
+This lets you select which template files to use for users of this domain. See our [Templating Guide](https://github.com/SpamTagger/SpamTagger/wiki/Web-UI-Templates---Theming) for more information.
 
 #### Web user GUI
 

@@ -4,11 +4,11 @@ DMARC build on top of Sender Policy Framework (SPF) and DomainKeys Identified Ma
 
 ## Enabling DMARC for your outgoing mail
 
-This is discussed [here](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Outgoing-Relay-Deliverability-Tips#configuring-dmarc).
+This is discussed [here](https://github.com/SpamTagger/SpamTagger/wiki/Outgoing-Relay-Deliverability-Tips#configuring-dmarc).
 
 ## Enable or disable DMARC reporting
 
-To enable or disable the sending of DMARC reports (to alert supposed senders to the use and misuse of their domain) you can toggle [`Configuration->SMTP->SMTP checks->Enable reporting to DMARC domains`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#SMTP-checks).
+To enable or disable the sending of DMARC reports (to alert supposed senders to the use and misuse of their domain) you can toggle [`Configuration->SMTP->SMTP checks->Enable reporting to DMARC domains`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#SMTP-checks).
 
 You will need to restart the Incoming MTA to apply this change.
 

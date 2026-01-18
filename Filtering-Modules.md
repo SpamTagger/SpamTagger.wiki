@@ -1,9 +1,9 @@
-SpamTagger Plus is largely a tool for centralized management of a handful of common Anti-Spam modules and [Content Filtering](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Content-Filtering) modules. The coordination of these modules is handled by MailScanner, then the decision for what to do after all of the modules have been evaluated is made by our SpamHandler library.
+SpamTagger is largely a tool for centralized management of a handful of common Anti-Spam modules and [Content Filtering](https://github.com/SpamTagger/SpamTagger/wiki/Content-Filtering) modules. The coordination of these modules is handled by MailScanner, then the decision for what to do after all of the modules have been evaluated is made by our SpamHandler library.
 
 Each email passing through the Filtering Engine will have a `SpamCheck` header which summarizes the results of all modules and the decision that is made based on those. For example
 
 ```
-X-SpamTagger Plus-SpamCheck: is spam, Newsl (score=-1.0, required=5.0,
+X-SpamTagger-SpamCheck: is spam, Newsl (score=-1.0, required=5.0,
 	ST_NEWS_HSBJANSWERS=-3, ST_NEWS_NIPRBL=2, position : 0,
 	not decisive), Spamc (score=4.0, required=5.0, HTML_MESSAGE 0.0,
 	HTML_FONT_LOW_CONTRAST 0.0, MPART_ALT_DIFF 0.7,
@@ -38,7 +38,7 @@ The module order for each will be noted in the headers like `position : 1`.
 
 ## TrustedSources
 
-This module ([`Configuration->Anti-spam->TrustedSources`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#TrustedSources)) operates in the opposite manner to the rest. If a message is flagged by this module, it will **not** be treated as spam.
+This module ([`Configuration->Anti-spam->TrustedSources`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#TrustedSources)) operates in the opposite manner to the rest. If a message is flagged by this module, it will **not** be treated as spam.
 
 Example header: `X-TrustedSources: is ham (message authenticated by SMTP from [146.4.119.1]) position : 1, ham decisive`
 
@@ -46,7 +46,7 @@ For best performance, it should be first in the evaluation order to prevent spen
 
 ## NiceBayes
 
-This module ([`Configuration->Anti-spam->NiceBayes`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#NiceBayes)) performs Bayesian statistical analysis on emails based on training data from numerous user reports of both confirm spam and non-spam messages.
+This module ([`Configuration->Anti-spam->NiceBayes`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#NiceBayes)) performs Bayesian statistical analysis on emails based on training data from numerous user reports of both confirm spam and non-spam messages.
 
 Example header: `X-NiceBayes: is not spam (18.72%) position : 6, not decisive`
 
@@ -62,7 +62,7 @@ This is to say that this module tends to be the most responsive to new trends, b
 
 Note that the SpamC filter also has it's own Bayes plugin which should find similar results to NiceBayes, but which only applies a score to overall SpamC total based on it's confidence rather than guaranteeing that it is hit. 
 
-See our guide on [reporting false-positives and false-negatives](https://github.com/SpamTagger/SpamTagger-Plus/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative) which provides information on how to help train the Bayes databases.
+See our guide on [reporting false-positives and false-negatives](https://github.com/SpamTagger/SpamTagger/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative) which provides information on how to help train the Bayes databases.
 
 Note that you can manually run `bogofilter` to see if a message would have been classified differently after a recent Bayes updates you can try:
 
@@ -74,11 +74,11 @@ The paths provide above are to the `bogofilter` command, then the `nicebayes` co
 
 ## ClamSpam Module
 
-The ClamSpam module ([`Configuration->Anti-spam->ClamSpam`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#ClamSpam)) runs a second ClamAV daemon with specific signatures designed to identify spam instead of viruses. 
+The ClamSpam module ([`Configuration->Anti-spam->ClamSpam`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#ClamSpam)) runs a second ClamAV daemon with specific signatures designed to identify spam instead of viruses. 
 
 Example header: `X-ClamSpam: is spam (ScamNailer.Phish.info_AT_noreply.org.UNOFFICIAL), position 7, decisive`
 
-You can manually scan a message with `clamspam` again by either uploading it to the SpamTagger Plus server or locating it's path in the quarantine (as shown here):
+You can manually scan a message with `clamspam` again by either uploading it to the SpamTagger server or locating it's path in the quarantine (as shown here):
 
 ```
 /opt/clamav/bin/clamdscan --config-file=/usr/mailcleaner/etc/clamav/clamscand.conf /var/mailcleaner/spam/<domain>/<recipient>/<exim-id>
@@ -86,41 +86,41 @@ You can manually scan a message with `clamspam` again by either uploading it to 
 
 ## PreRBLs
 
-The PreRBLs module ([`Configuration->Anti-spam->PreRBLs`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#PreRBLs)) performs DNS lookups for listings of the IP (and perhaps hostname) of the sending SMTP server to any configured RBL server. It will flag the message as spam if a listing is found, because this indicates that the sending machine has a poor reputation (ie. it is know to be a common source of spam).
+The PreRBLs module ([`Configuration->Anti-spam->PreRBLs`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#PreRBLs)) performs DNS lookups for listings of the IP (and perhaps hostname) of the sending SMTP server to any configured RBL server. It will flag the message as spam if a listing is found, because this indicates that the sending machine has a poor reputation (ie. it is know to be a common source of spam).
 
 Example header: `X-PreRBLs: is spam (MCIPRBL) position : 8, spam decisive`
 
-See the [RBLs Wiki](https://github.com/SpamTagger/SpamTagger-Plus/wiki/RBLs) for more.
+See the [RBLs Wiki](https://github.com/SpamTagger/SpamTagger/wiki/RBLs) for more.
 
 ## UriRBLs
 
-Similar to PreRBLs, except that the UriRBLs module ([`Configuration->Anti-spam->UriRBLs`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#UriRBLs)) performs DNS lookups for content within the email, including URLs, sender addresses, domains, bitcoin addresses, message hashes, etc. It will flag the message as spam if a listing is found, because this indicates that the content has been found in other emails that were reported to be spam.
+Similar to PreRBLs, except that the UriRBLs module ([`Configuration->Anti-spam->UriRBLs`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#UriRBLs)) performs DNS lookups for content within the email, including URLs, sender addresses, domains, bitcoin addresses, message hashes, etc. It will flag the message as spam if a listing is found, because this indicates that the content has been found in other emails that were reported to be spam.
 
 Example header: `X-UriRBLs: is spam (MCURIBL), position : 9, spam decisive`
 
-See the [RBLs Wiki](https://github.com/SpamTagger/SpamTagger-Plus/wiki/RBLs) for more.
+See the [RBLs Wiki](https://github.com/SpamTagger/SpamTagger/wiki/RBLs) for more.
 
 ## SpamC
 
-SpamC is the daemonized instantiation of [SpamAssassin](https://spamassassin.apache.org/), a heuristic based anti-spam tool. This module ([`Configuration->Anti-spam->SpamC`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#SpamC)) allows for searching the header and body of emails for complicated patterns and combinations of patterns and to apply scores for each. SpamTagger Plus is configured to treat a cumulative SpamC score of 5 or more to be spam.
+SpamC is the daemonized instantiation of [SpamAssassin](https://spamassassin.apache.org/), a heuristic based anti-spam tool. This module ([`Configuration->Anti-spam->SpamC`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#SpamC)) allows for searching the header and body of emails for complicated patterns and combinations of patterns and to apply scores for each. SpamTagger is configured to treat a cumulative SpamC score of 5 or more to be spam.
 
 Example header: `X-Spamc: is spam (6.0/5.0) position : 6, spam decisive`
 
 SpamC is the most performance heavy anti-spam moule, since the shear volume of rules takes a fair amount of time to evaluate. Because of this, it is recommend to have it run last.
 
-We have a [separate Wiki](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Custom-SpamC-Rules-and-Adjustments) discussing how most SpamC rules are created and how you can create and adjust them. However, SpamC also has a number of plugins which perform more complex actions and return a score to the parent SpamC process. This includes plugins which duplicate some of the other modules, including a Bayesian analysis plugin, RBL plugins and an OCR plugin. Since all rules and plugins contribute to a single score, no one rule causes a message to be considered spam (unless intentionally set so high that it is impractical for it to not flag the message).
+We have a [separate Wiki](https://github.com/SpamTagger/SpamTagger/wiki/Custom-SpamC-Rules-and-Adjustments) discussing how most SpamC rules are created and how you can create and adjust them. However, SpamC also has a number of plugins which perform more complex actions and return a score to the parent SpamC process. This includes plugins which duplicate some of the other modules, including a Bayesian analysis plugin, RBL plugins and an OCR plugin. Since all rules and plugins contribute to a single score, no one rule causes a message to be considered spam (unless intentionally set so high that it is impractical for it to not flag the message).
 
 Because of this, SpamC perhaps the most fickle module, except perhaps the NiceBayes module. Hitting or missing as single, minor rule could bump a message with a score of 4.9 to a score of 5.0, or vice versa, resulting in the determination flipping. Because of this, SpamC rule adjustments and additions are the most dynamic way of altering the false-positive to false-negative ratio and where much of the effort goes for Enterprise Edition.
 
 ## Newsletter Module (Newsl)
 
-The Newsletter module is a hidden second instance of the SpamC module which is always run and which has a separate decision process at the end. This module runs with a [`different set of rules than SpamC`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Custom-SpamC-Rules-and-Adjustments) which are dedicated to recognize newsletters instead of spam.
+The Newsletter module is a hidden second instance of the SpamC module which is always run and which has a separate decision process at the end. This module runs with a [`different set of rules than SpamC`](https://github.com/SpamTagger/SpamTagger/wiki/Custom-SpamC-Rules-and-Adjustments) which are dedicated to recognize newsletters instead of spam.
 
 Example header: `Newsl (score=5.0, required=5.0, ST_NEWS_NIPRBL=5)`
 
 This functions exactly the same as the SpamC module, except that the decision on how to handle a positive result is done separately, according to a different user preference and with a different Whitelist (called the "Newslist").
 
-The default preference will be to quarantine Newsletters (ie. treat them like spam), but this can be configured per-domain from [`Configuration->Domains->[select domain]->Filtering`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#filtering), per-user by the admin from [`Management->Users->[search email address]->Address settings`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Address-settings) or by the user themselves at [`Configuration->Address settings`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/User-Interface#Address-settings).
+The default preference will be to quarantine Newsletters (ie. treat them like spam), but this can be configured per-domain from [`Configuration->Domains->[select domain]->Filtering`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#filtering), per-user by the admin from [`Management->Users->[search email address]->Address settings`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Address-settings) or by the user themselves at [`Configuration->Address settings`](https://github.com/SpamTagger/SpamTagger/wiki/User-Interface#Address-settings).
 
 Items identified as a Newsletter will be grouped separately in Quarantine Report emails, they will have an extra indicator in the web Quarantine and the option to Whitelist will be replaced with the option to Newslist. 
 

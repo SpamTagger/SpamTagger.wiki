@@ -1,6 +1,6 @@
-SpamTagger Plus has a number of Watchdogs which report common errors to to the system administrator via an optional [`Home->System warnings`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#System-warnings) field which will appear if any problems exist, and via e-mail during the [`Configuration->General settings->Periodic tasks->Run daily tasks at`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Periodic-tasks) time, if you have configured a [`Configuration->General settings->Defaults->System support address`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Defaults).
+SpamTagger has a number of Watchdogs which report common errors to to the system administrator via an optional [`Home->System warnings`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#System-warnings) field which will appear if any problems exist, and via e-mail during the [`Configuration->General settings->Periodic tasks->Run daily tasks at`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Periodic-tasks) time, if you have configured a [`Configuration->General settings->Defaults->System support address`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Defaults).
 
-If you are using SpamTagger Plus Enterprise Edition, these reports will also be sent to SpamTagger Plus so that our staff can periodically review the warnings on your behalf. Note that there are also a few extra watchdogs that are only included with Enterprise Edition.
+If you are using SpamTagger Enterprise Edition, these reports will also be sent to SpamTagger so that our staff can periodically review the warnings on your behalf. Note that there are also a few extra watchdogs that are only included with Enterprise Edition.
 
 Below are a list of the current Watchdogs as well as recommendations on the possible resolutions.
 
@@ -55,7 +55,7 @@ where **N** is the length. If you see this error, it is likely that OpenSSL will
 
 ## detect_bad_git.sh
 
-This indicates that the last time the automatic update script (/root/Updater4ST/updater4mc.sh) ran, it exited with an error showing that the Git repository couldn't be synced due to local corruption. You can try to diagnose the issue by moving to the SpamTagger Plus repository and checking the status and/or attempting to pull changes:
+This indicates that the last time the automatic update script (/root/Updater4ST/updater4mc.sh) ran, it exited with an error showing that the Git repository couldn't be synced due to local corruption. You can try to diagnose the issue by moving to the SpamTagger repository and checking the status and/or attempting to pull changes:
 
 ```
 cd /usr/mailcleaner
@@ -179,11 +179,11 @@ NOTE: An update to the init scripts should have removed the chance of seeing thi
 
 ## detect_Summaries
 
-Reports an inability for the summaries to be sent due to an inability to connect to the database on the previous day. This normally indicates that the Summaries have conflicted with a SpamTagger Plus restart. This will happen if the summaries are sent too soon after the nightly updates at 10:30pm, or if they are still running prior to the updates. Consider changing the daily task timing from Configuration->General Settings->Periodic Tasks.
+Reports an inability for the summaries to be sent due to an inability to connect to the database on the previous day. This normally indicates that the Summaries have conflicted with a SpamTagger restart. This will happen if the summaries are sent too soon after the nightly updates at 10:30pm, or if they are still running prior to the updates. Consider changing the daily task timing from Configuration->General Settings->Periodic Tasks.
 
 ## detect_unsync_git
 
-Less severe than detect_bad_git. This simply reports that there is something in your Git tree that has diverged from origin/master. This will happen if you or a SpamTagger Plus staff member is testing experimental commits or making other changes that have been commited but not merged upstream. You will have to navigate to /usr/mailcleaner and reset the tree to match origin/master for this to disappear.
+Less severe than detect_bad_git. This simply reports that there is something in your Git tree that has diverged from origin/master. This will happen if you or a SpamTagger staff member is testing experimental commits or making other changes that have been commited but not merged upstream. You will have to navigate to /usr/mailcleaner and reset the tree to match origin/master for this to disappear.
 
 ## disk_full
 
@@ -264,7 +264,7 @@ and reapply your modifications to the updated file, if possible/necessary.
 
 ## host_keys
 
-In order to allow immediate SSH access to a new appliance, SpamTagger Plus VA images ship with a generic set of SSH host keys. These keys are the same for every installation. This creates a potential for a man-in-the-middle attack to be able to read SSH session information in plain text if it could intercept the connections using this known set of host keys. Given that the SpamTagger Plus firewall only allows SSH connections from your local IP network by default, this threat should be limited to compromised or malicious devices within the same LAN as your SpamTagger Plus machine(s). 
+In order to allow immediate SSH access to a new appliance, SpamTagger VA images ship with a generic set of SSH host keys. These keys are the same for every installation. This creates a potential for a man-in-the-middle attack to be able to read SSH session information in plain text if it could intercept the connections using this known set of host keys. Given that the SpamTagger firewall only allows SSH connections from your local IP network by default, this threat should be limited to compromised or malicious devices within the same LAN as your SpamTagger machine(s). 
 
 These keys should be rotated out for a unique set on your appliance by patch '92', so if you are seeing this watchdog, it appears that your machine has not yet installed that update successfully, or the change was reverted.
 
@@ -284,7 +284,7 @@ apt-get dist-upgrade -y
 
 then try again.
 
-An impact of this is that you will be prompted, upon your next login, with a warning that the host keys of the SpamTagger Plus machine have changed. This is to be expected and you can follow the instructions in that prompt to remove the old key from your clients' .known_hosts files, then approve the new key on your next connection. 
+An impact of this is that you will be prompted, upon your next login, with a warning that the host keys of the SpamTagger machine have changed. This is to be expected and you can follow the instructions in that prompt to remove the old key from your clients' .known_hosts files, then approve the new key on your next connection. 
 
 ## Internal_keys
 

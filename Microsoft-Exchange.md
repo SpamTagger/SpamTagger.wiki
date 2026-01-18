@@ -1,11 +1,11 @@
-For Exchange Online/Office 365 [go here](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Office-365).
+For Exchange Online/Office 365 [go here](https://github.com/SpamTagger/SpamTagger/wiki/Office-365).
 
 ## SMTP Address Verification
 
 Exchange does not natively reject invalid addresses during the SMTP connection. 
-This can cause problems for SpamTagger Plus customers who select the [SMTP Callout](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#callout-connector) option.
+This can cause problems for SpamTagger customers who select the [SMTP Callout](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#callout-connector) option.
 
-However, Exchange can be configured to reject invalid addresses, resulting in a “550 5.5.1 User unknown” error. SpamTagger Plus, in turn, can bounce these messages. 
+However, Exchange can be configured to reject invalid addresses, resulting in a “550 5.5.1 User unknown” error. SpamTagger, in turn, can bounce these messages. 
 This will protect the infrastructure against Denial of Services and the user count will reflect only valid addresses in the system.
 
 ### Exchange 2003
@@ -36,10 +36,10 @@ Install-AntispamAgents.ps1
 4. Open Exchange Management Console
 5. Install a new connector (note: there might be multiple connectors which receive messages
 on the same TCP port, e.g. one for internal connections and one for incoming messages once
-filtered by SpamTagger Plus).
+filtered by SpamTagger).
 Name: Mailcleaner MAIL-1x
 Network: Use these local IP addresses to receive mail: "IP address of Hub"
-Receive mail from remote servers that have these IP address: "IP address of SpamTagger Plus"
+Receive mail from remote servers that have these IP address: "IP address of SpamTagger"
 Permission Groups (x) Anonymous users
 6. Add relay accesses (for forwading, mailing lists, ...) from the shell:
 > Get-ReceiveConnector "Mailcleaner MAIL-1x" | Add-ADPermission -User "NT
@@ -53,7 +53,7 @@ RecipientValidationEnabled:$true")
 
 ### Exchange 2013 - 2016
 
-https://www.mailcleaner.net/downloads/SpamTagger Plus_Exchange_13_16.pdf
+https://www.mailcleaner.net/downloads/SpamTagger_Exchange_13_16.pdf
 
 ## Direct Tagged messages to Spam folder
 
@@ -85,17 +85,17 @@ https://support.microsoft.com/en-us/help/4520412/2020-ldap-channel-binding-and-l
 
 ### Warning
 
-If you are currently using LDAP without SSL for SpamTagger Plus and any other purposes, it is possible that communication will break if you disable non-SSL communication prior to migrating all clients needed. Before proceeding, you should ensure that you enable SSL communication to Active Directory in addition to leaving regular non-SSL communication enabled. Only after you have confirmed that all SpamTagger Plus domain and all of your other network dependencies on Active Directory have successfully migrated should you disable non-SSL LDAP (port 389).
+If you are currently using LDAP without SSL for SpamTagger and any other purposes, it is possible that communication will break if you disable non-SSL communication prior to migrating all clients needed. Before proceeding, you should ensure that you enable SSL communication to Active Directory in addition to leaving regular non-SSL communication enabled. Only after you have confirmed that all SpamTagger domain and all of your other network dependencies on Active Directory have successfully migrated should you disable non-SSL LDAP (port 389).
  
 ### Access
 
-Once you have confirmed that the LDAPS service is listening, you will need to ensure that SpamTagger Plus is able to actually reach the service. This specifically means ensuring that it is willing to accept port 636 connections from SpamTagger Plus.
+Once you have confirmed that the LDAPS service is listening, you will need to ensure that SpamTagger is able to actually reach the service. This specifically means ensuring that it is willing to accept port 636 connections from SpamTagger.
 
 If you are confident that the port is available, skip to the next section.
 
-If you use SpamTagger Plus Cloud, the server needs to be available from our two ranges of IPs: 195.176.194.0/24 and 193.246.63.0/24. If you would like to verify this configuration you can request that our staff run the following test for you.
+If you use SpamTagger Cloud, the server needs to be available from our two ranges of IPs: 195.176.194.0/24 and 193.246.63.0/24. If you would like to verify this configuration you can request that our staff run the following test for you.
 
-If you are using a SpamTagger Plus Virtual Appliance,`telnet` allows you to open a connection to the host and port of your choice. A test will look like:
+If you are using a SpamTagger Virtual Appliance,`telnet` allows you to open a connection to the host and port of your choice. A test will look like:
 
 ```
 telnet your.ldaps.server 636
@@ -104,13 +104,13 @@ Connected to your.ldaps.server.
 Escape character is '^]'.
 ```
 
-The result shown here is a successful connection. You can simply enter `quit` to disconnect. If the command hangs on `Trying 1.1.1.1...` then it appears that SpamTagger Plus cannot reach your server on that port.
+The result shown here is a successful connection. You can simply enter `quit` to disconnect. If the command hangs on `Trying 1.1.1.1...` then it appears that SpamTagger cannot reach your server on that port.
 
 If this test does not succeed you may need to make adjustments to the Access Control List for Active Directory or check for a rule on your firewall.
 
 ### Updating Existing Domains
 
-Below are the instructions for configuring SpamTagger Plus once you are sure that the LDAPS service is available.
+Below are the instructions for configuring SpamTagger once you are sure that the LDAPS service is available.
 
 If you are a Virtual Appliance user with a large number of domains and are not sure which are currently using LDAP, you can quickly get a list querying the database. To open the database connection, connect to the master database with:
 
@@ -169,7 +169,7 @@ If you have never configured LDAP(S) for your domain(s), you may not be familiar
 ```
 LDAP server: remote.mydomain.com:636    // The host and port running the LDAPS service
 Base DN: DC=mydomain,DC=com    // Distinguished Name; the reference to the domain within the directory
-Bind user: mailcleaner    // A user account within the directory for SpamTagger Plus to log in with; no special privileges needed; password should never expire
+Bind user: mailcleaner    // A user account within the directory for SpamTagger to log in with; no special privileges needed; password should never expire
 Bind password: p@ssw0rd    // The password for the Bind User
 Use ssl: Checked    //
 Only addresses in group: [blank]     // Restrict inbound email to only specific groups; probably leave blank
@@ -180,7 +180,7 @@ Only addresses in group: [blank]     // Restrict inbound email to only specific 
 ```
 Authentication server: remote.mydomain.com:636    // The host and port running the LDAPS service
 Base DN: DC=mydomain,DC=com    // Distinguished Name; the reference to the domain within the directory
-Bind user: mailcleaner    // A user account within the directory for SpamTagger Plus to log in with; no special privileges needed; password should never expire
+Bind user: mailcleaner    // A user account within the directory for SpamTagger to log in with; no special privileges needed; password should never expire
 Bind password: p@ssw0rd    // The password for the Bind User
 User attribute: sAMAccountName    // The attribute used to match the authentication username; usually sAMAccountName, proxyAddresses, or mail
 Use SSL: Checked    // Whether or not the port is encrypted; required for LDAPS

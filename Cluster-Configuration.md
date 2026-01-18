@@ -1,12 +1,12 @@
 ## Installation
 
-Independently [install](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Installation-Guide) each host. If you are building the whole cluster from scratch, you can clone the VM, but then be sure to follow the extra steps mentioned. If you've been using the first machine for any period of time in production, do not clone it; just start a new machine from scratch.
+Independently [install](https://github.com/SpamTagger/SpamTagger/wiki/Installation-Guide) each host. If you are building the whole cluster from scratch, you can clone the VM, but then be sure to follow the extra steps mentioned. If you've been using the first machine for any period of time in production, do not clone it; just start a new machine from scratch.
 
 During the installation process you will be asked to set up the networking, including setting up a hostname and Host ID. Be sure to set each with a hostname or IP which will be resolvable/routable by the other nodes.
 
 If you are cloning a new machine, you will want to do so after finishing the first-run configuration, then leaving the machine for about an hour to finish installing update. Then shut it down, perform the cloning of the VM, then start each of the duplicates one at a time and run `/usr/mailcleaner/scripts/installer/installer.pl` again. You will need to reconfigure them with unique networking information, hostnames and Host IDs. You can start the initial VM again once the duplicates are done being re-configured. This will prevent their IPs and hostnames from conflicting.
 
-While the nodes have yet to be clustered, this is the best time to [register](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#registration) each, since they will attempt to redirect HTTP(S) connections to the master after they are clustered.
+While the nodes have yet to be clustered, this is the best time to [register](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#registration) each, since they will attempt to redirect HTTP(S) connections to the master after they are clustered.
 
 Once installed and registered, you will have to get the passwords created for each during the installation process. You can find these in the file `/etc/mailcleaner.conf` as `MYMAILCLEANERPWD`.
 
@@ -40,7 +40,7 @@ You should first ensure that the node is removed from your domain's MX record. Y
 
 ### Warnings about data
 
-All SpamTagger Plus nodes store their own data locally. Spam and Content quarantine items are located on each nodes.
+All SpamTagger nodes store their own data locally. Spam and Content quarantine items are located on each nodes.
 
 If you remove the node, you won't be able to easily release these items, because the web interface (on the master node) now no longer queries the removed machine and does not know where to locate it when provide with the Host ID that no longer exists.
 
@@ -54,6 +54,6 @@ If you are uncertain of the Host ID that you would like to remove, select `2)` a
 
 Select `3)` and enter the slave ID.
 
-Select `q` to quit and apply changes to SpamTagger Plus Firewall.
+Select `q` to quit and apply changes to SpamTagger Firewall.
 
-At this point, you can log in to the web admin interface and go to [`Monitoring->Status`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Status) to confirm that the node is not in the cluster anymore.
+At this point, you can log in to the web admin interface and go to [`Monitoring->Status`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Status) to confirm that the node is not in the cluster anymore.

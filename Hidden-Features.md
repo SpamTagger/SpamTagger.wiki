@@ -1,5 +1,7 @@
 ## Context for MailCleaner Users
 
+SpamTagger is a very open platform. It provides full access to essentially all of the source code and configuration files. This is a very good thing, because it allows admins the flexibility to apply their own changes and configurations beyond what is possible in the Administrator Interface. However, you need to do so with extreme caution. Changes to the source code or system components can easily break expected behavior or block the Git repository from updating.
+
 Historically, many of the MailCleaner features discussed on this page were achievable through the modification of the source code on a running system. This had always been strongly discouraged for MailCleaner because the source was controlled by Git and modifications could break updates or could break mailflow in real time. In SpamTagger Plus, such changes are generally not possible at all after we adopted read-only Bootc filesystem images.
 
 You can still potentially [build your own](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Building) SpamTagger Plus images with modifications and use `bootc switch` to rebase an existing machine to your modified version, but this would probably be quite a bit of work to maintain for changes that you are [bound to share](https://github.com/SpamTagger/SpamTagger-Plus/blob/main/LICENSE) anyways.
@@ -34,11 +36,11 @@ It is recommended that you migrate to the dedicated file if you have been using 
 
 ## More Frequent Summary Reports
 
-SpamTagger Plus sends summaries about the mail caught in spam filters per day, week or month.
+SpamTagger sends summaries about the mail caught in spam filters per day, week or month.
 
 If you want to get it more often within any of those cycles, this is doable but there are **STRONG** downsides since the code sending these summaries was not meant to be use that way. 
 
-To avoid getting those downsides, we recommend just using the Tag mode of SpamTagger Plus. The mail server or user's mail reader should be able to be configured to direct messages with the Subject tag directly to a Junk folder. This will allow for immediate access to the messages, without having them clog up the Inbox or getting confused with legitimate messages.
+To avoid getting those downsides, we recommend just using the Tag mode of SpamTagger. The mail server or user's mail reader should be able to be configured to direct messages with the Subject tag directly to a Junk folder. This will allow for immediate access to the messages, without having them clog up the Inbox or getting confused with legitimate messages.
 
 If necessary, an admin could schedule additional reports, since this the existing reports are simply a child process of the regular `cron` task anyways. For this example, let us say you want your user to get the summaries every 2 hours during the workday and that your existing daily tasks run at 09:00. This can be done by supplementing for the remaining instances with another `cron` task. Edit the `crontab` file with:
 
@@ -56,8 +58,41 @@ In this example `support@spamtagger.org` is the user who will be getting the add
 
 The `crontab` should only be modified on the master server of a cluster. In the above example, you can set a mail address like `support@spamtagger.org`, a whole domain like `spamtagger.org` or `-a` if this would have to be done for all users of all domains.
 
-As noted briefly, the reports include incidents since the start of the day, for as many days back as you define. So, this means that multiple reports per day can be tedious since the copy sent at `17:00` will contain all of the same entries as `15:00`, plus any received in the last 2 hours. Even if there was nothing caught in the last 2 hours, SpamTagger Plus does not keep track of previous reports, so it will send the identical notification again.
+As noted briefly, the reports include incidents since the start of the day, for as many days back as you define. So, this means that multiple reports per day can be tedious since the copy sent at `17:00` will contain all of the same entries as `15:00`, plus any received in the last 2 hours. Even if there was nothing caught in the last 2 hours, SpamTagger does not keep track of previous reports, so it will send the identical notification again.
 
 ## Modified Exim configuration templates
 
 See [this dedicated article](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Custom-Exim-Templates).
+
+### Exim Stage 1 (Incoming MTA)
+
+This is the most sophisticated template, which does most of the filtering which is configured in [`Configuration->SMTP`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#SMTP), the initial [`Configuration->Domains->[select domain]->Recipient verification`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Recipient-verification) and many other checks. It eventually passes acceptable mail to Stage 2. Outgoing messages are delivered directly by Stage 1 without passing through the other MTA stages.
+
+It uses the configuration template `/usr/mailcleaner/etc/exim/exim_stage1.conf_template_4.98`.
+
+### Exim Stage 2 (Filtering MTA)
+
+This is the most simplistic template. It essentially just listens to accept forwarded messages from Exim Stage 1 and then saves them to a directory where they will be filtered by MailScanner.
+
+It uses the configuration template `/usr/mailcleaner/etc/exim/exim_stage2.conf_template_4.98`.
+
+### Exim Stage 4 (Outgoing MTA)
+
+This template handles final delivery of all incoming emails. After MailScanner finishes scanning the message which were queue by Stage 2, it provides the results to the SpamHandler module. SpamHandler decides whether to place the message in a quarantine, drop it or to place it in the queue for this stage. This MTA will handle find the proper delivery location, perform DKIM signing and queue the messages for later delivery if necessary. It also handles the Copy-To and Archiving steps.
+
+It uses the configuration template `/usr/mailcleaner/etc/exim/exim_stage4.conf_template_4.98`.
+
+### Included files
+
+The templates have various `__INCLUDE__` and `.include_if_exists` statements which will insert additional code from other files. For example:
+
+```
+__INCLUDE__ stage1/ldap
+```
+
+This will insert, unmodified, the contents of `/usr/mailcleaner/etc/exim/stage1/ldap` at that location. This file is likewise also generated from a template named `/usr/mailcleaner/etc/exim/custom/stage1/ldap_template_4.98`.
+
+If there is no versioned template file, it will look for an unversioned one, ie. `/usr/mailcleaner/etc/exim/custom/stage1/ldap_template`.
+
+The dumper script does a "glob" search for all additional '*_template' files, so you can potentially split your configuration into a separate file, add an `__INCLUDE__` to the base template and then have the dumper substitute any existing `__VARIABLES__`.
+>>>>>>> d589873 (SpamTagger-Plus -> SpamTagger)

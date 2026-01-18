@@ -1,6 +1,6 @@
 ## How to report an incorrectly classified mail (False-Positive or False-Negative)
 
-SpamTagger Plus was designed as a community and collaborative anti-spam software. To be more precise, the SpamTagger Plus core team maintains many databases in real-time to improve the spam detection based on reports for all of our users.
+SpamTagger was designed as a community and collaborative anti-spam software. To be more precise, the SpamTagger core team maintains many databases in real-time to improve the spam detection based on reports for all of our users.
 
 When a user reports a mis-classified email to us we will train those databases, add entries to our reputation databases and possibly create SpamC (SpamAssassin rules) to address targeted issues so that you and all other users can benefit from those reports.
 
@@ -13,11 +13,11 @@ For each of the following reports, when we ask you to send it to a specific emai
 
 ### False-Positives
 
-If you get messages that you think should not have been stopped by SpamTagger Plus but they were, please report those to nospam@mailcleaner.net
+If you get messages that you think should not have been stopped by SpamTagger but they were, please report those to nospam@mailcleaner.net
 
 ### False-Negatives Spams
 
-If you get messages that you think should have been stopped by SpamTagger Plus but they were not, please report those to spam@mailcleaner.net
+If you get messages that you think should have been stopped by SpamTagger but they were not, please report those to spam@mailcleaner.net
 
 ### False-Negative Newsletters
 
@@ -43,12 +43,12 @@ Email reported to virus@mailcleaner.net are shared daily with our anti-virus par
 
 ## Why do some of my emails arrive with `{?Spam}` in the subject (or similar)
 
-The SpamTagger Plus user experience operates in 2 main ways depending on your user preference setting. If you have access to log in to SpamTagger Plus you will find this preference from [`Configuration->Address settings->For each message detected as spam`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/User-Interface#Address-settings):
+The SpamTagger user experience operates in 2 main ways depending on your user preference setting. If you have access to log in to SpamTagger you will find this preference from [`Configuration->Address settings->For each message detected as spam`](https://github.com/SpamTagger/SpamTagger/wiki/User-Interface#Address-settings):
 
 * retain in quarantine (AKA Quarantine Mode)
 * deliver with subject keyword (AKA Tag Mode)
 
-If you see a pattern like `{?Spam}` in the subject, it is probably because you are running in Tag Mode. This tag is added so that you can still receive the message, instead of having to recover it from the [`Quarantine`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/User-Interface#Quarantine) or via a daily summary report, but you will be able to still treat it with caution.
+If you see a pattern like `{?Spam}` in the subject, it is probably because you are running in Tag Mode. This tag is added so that you can still receive the message, instead of having to recover it from the [`Quarantine`](https://github.com/SpamTagger/SpamTagger/wiki/User-Interface#Quarantine) or via a daily summary report, but you will be able to still treat it with caution.
 
 In most cases, you administrator can configure your mail server to automatically send messages with this tag into your Junk folder instead of your Inbox. If they have not done so, you can probably set up a filter in your mail reading application to do this instead.
 
@@ -68,9 +68,9 @@ When an attachment is stripped, the email will contain an attachment like `Atten
 
     host1:20240101/1abcde-00000000000-1234
 
-You can provide this ID to one of your system administrators. If you don't know who this is, check the Headers of any incoming email and look for the email address in the `X-SpamTagger Plus-Information` header.
+You can provide this ID to one of your system administrators. If you don't know who this is, check the Headers of any incoming email and look for the email address in the `X-SpamTagger-Information` header.
 
-If you are using the SpamTagger Plus Cloud Service, please use this form to request that the item be released:
+If you are using the SpamTagger Cloud Service, please use this form to request that the item be released:
 
     http://www.mailcleaner.net/support/dangerous-content-release.html
 
@@ -78,10 +78,10 @@ If you are using the SpamTagger Plus Cloud Service, please use this form to requ
 
 Password protected archives are a very well known way of distributing viruses, since the scanner cannot access the virus in order to identify it.
 
-SpamTagger Plus has a default policy to block password-protected archive files. Content protection features will override regular whitelists, but your admin can potentially make exceptions to this policy [as discussed here](https://github.com/SpamTagger/SpamTagger-Plus/wiki/FAQ-%E2%80%90-Administrators#whitelisting-a-domain-for-password-protected-archive-detection).
+SpamTagger has a default policy to block password-protected archive files. Content protection features will override regular whitelists, but your admin can potentially make exceptions to this policy [as discussed here](https://github.com/SpamTagger/SpamTagger/wiki/FAQ-%E2%80%90-Administrators#whitelisting-a-domain-for-password-protected-archive-detection).
 
 Without a whitelist, you can propose that the sender does one of the following:
 
-* encrypt mail with  PGP / smime, which will not be blocked by SpamTagger Plus by default
+* encrypt mail with  PGP / smime, which will not be blocked by SpamTagger by default
 * drop the secure content on an online storage with restricted access, and provide a private link
-* send the secure content through another private domain not filtered by SpamTagger Plus
+* send the secure content through another private domain not filtered by SpamTagger
