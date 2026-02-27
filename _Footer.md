@@ -1,0 +1,3 @@
+The SpamTagger wiki is a community-maintained resource. Please feel free to add, update and improve documents to help others have a better SpamTagger experience.
+
+Note that the wiki is being migrated from MailCleaner and some documents may contain outdated and inaccurate information. If you run into information which is no longer correct and need assistance, please feel free to open a [discussion thread](https://github.com/SpamTagger/SpamTagger/discussions).
