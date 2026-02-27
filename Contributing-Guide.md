@@ -1,6 +1,6 @@
 # Contributing to SpamTagger
 
-SpamTagger Community Edition has long been a popular Open-Source email filtering solution. While the project is guided by the SpamTagger team, we are happy to accept contributions and feedback from whoever is gracious enough to help. Find more information below on how you can help make SpamTagger better.
+SpamTagger is a fully Open Source, community-maintained email filtering solution. We are happy to accept contributions and feedback from whoever is gracious enough to help. Find more information below on how you can help make SpamTagger better.
 
 ## Software License
 
@@ -16,11 +16,7 @@ To open a Pull Request, you will need to fork the project, make changes to your 
 
 Given that the SpamTagger source code is licensed under the GPLv3, you can feel free to modify it to meet your needs so long as your changes are likewise made available.
 
-However, please note that modifications can have a detrimental impact on a machine running in production. SpamTagger's [Updater4ST script]() performs updates by pulling changes from the upstream SpamTagger repository. Changes to your local machine, or changing your origin repository to a different upstream can cause your machine to stop receiving updates.
-
-For Enterprise Edition support you **must not change** any SpamTagger file without our agreement in order to maintain your warranty and support level assistance.
-
-If you break SpamTagger code, your warranty will be void and our support time involved in restoring SpamTagger will be charged at the rate of $200 USD per hour.
+However, please note that modifications can have a detrimental impact on a machine running in production.
 
 Assistance via GitHub issues is provided on a best effort basis. If you show a good faith effort to provide valuable contributions to the source code, we will do our best to provide assistance in that effort. If you are working on unsupported boutique modifications, we may provide some assistance, but will generally recommend that you return to the default specifications.
 
@@ -28,17 +24,24 @@ Assistance via GitHub issues is provided on a best effort basis. If you show a g
 
 ### Alpha/Beta testing of upcoming major release
 
-We are looking for tester of the upcoming major release, currently codenamed [SpamTagger](https://github.com/SpamTagger/SpamTagger/wiki/Contributing-Guide). Check out that link for ways to contribute to that effort
+We are looking for tester of the upcoming release. The migration to Debian Trixie, Bootc, and dozens of other less consequential changes have almost definitely been updated incorrectly or broken, and it will help immensely to have additional hands and eyes to verify that everything is working as expected.
+
+We are not quite ready for active testers, but as soon as we are a [discussion](https://github.com/SpamTagger/SpamTagger/discussions) will be opened requesting volunteers and including the information necessary to get started. If you are interested, you can use the `Watch` function for this repository in GitHub and select `All activity` or `Custom` with `Discussions` enabled in order to get notified when new discussions begin.
+
+There are a series of open Issues for the [Alpha Milestone](https://github.com/SpamTagger/SpamTagger/milestone/1) which track progress until a functional first release is available.
 
 ### Wiki Documentation
 
-The [Wiki](https://github.com/SpamTagger/SpamTagger/wiki/) for this repository could always use more work. It some guides are known to contain broken links (some even link to `https://broken.link` as a placeholder). Some pages contain `[TODO]: <> (comments)` with recommended enhancements already in place. Many could use screenshots to enhance their usability. The FAQs don't have enough Qs. Finally, all new topics on different production environments or use-cases are welcome!
+This [Wiki](https://github.com/SpamTagger/SpamTagger/wiki/) could always use more and better information. Some guides are known to contain broken links (some even link to `https://broken.link` as a placeholder). Others contain `[TODO]: <> (comments)` with recommended enhancements already in place. Many could use screenshots to enhance their usability. The FAQs don't have enough Qs. Finally, all new topics on different production environments or use-cases are welcome!
 
 ### Translations 
 
+A translation system has not yet been set up for SpamTagger. We will likely renew the integration with Weblate, as was used for MailCleaner, but we may also look into existing resources existing sets of translation strings.
+<!--
 If you want to contribute to a translation of SpamTagger, you can do so with [Weblate](https://www.mailcleaner.org/translations/).
 
 **PULL REQUESTS TRANSLATING THE INTERFACE IN THIS REPO WILL NOT BE ACCEPTED. YOU MUST USE WEBLATE**
+-->
 
 ### New features and bug fixes
 
