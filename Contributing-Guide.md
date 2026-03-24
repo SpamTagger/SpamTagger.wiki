@@ -20,6 +20,35 @@ However, please note that modifications can have a detrimental impact on a machi
 
 Assistance via GitHub issues is provided on a best effort basis. If you show a good faith effort to provide valuable contributions to the source code, we will do our best to provide assistance in that effort. If you are working on unsupported boutique modifications, we may provide some assistance, but will generally recommend that you return to the default specifications.
 
+## Tips for developing for (or around) the Bootc environment
+
+Official SpamTagger appliances are deployed via VM images where the filesystem is version controlled by `bootc`. This deploys the container image as a read-only layer which includes the SpamTagger source code. This provides numerous advantages for users, but also introduces a bit of extra hassle for developers.
+
+### Developing in a container
+
+If you pull the official container image and run it with `docker`/`podman` the filesystem will not be read-only, since this image is not yet deployed with `bootc` (`bootc` ingests that image same image and adds the additional restrictions before writing the official VM disk images).
+
+A fairly simple way to do this is to use [`distrobox`](https://distrobox.it). You can create a development container in Distrobox like:
+
+```
+distrobox-create -i ghcr.io/spamtagger/spamtagger-bootc:spamtagger-13 -n spamtagger --init
+```
+
+then enter the container:
+
+```
+distrobox-enter -n spamtagger
+```
+
+### Cautions about container image
+
+The official container images clone this repository to `/opt/spamtagger`, however, in order to optimize for size, the Git history and metadata is removed. You are probably best off to just remove that directory and re-clone it:
+
+```
+rm -rf /opt/spamtagger
+git clone https://github.com/SpamTagger/SpamTagger /opt/spamtagger
+```
+
 ## Areas where we would appreciate your help
 
 ### Alpha/Beta testing of upcoming major release
