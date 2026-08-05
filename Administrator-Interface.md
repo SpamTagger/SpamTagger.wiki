@@ -230,15 +230,17 @@ This will be the sender address which is used by the postmaster (ie. by the Exim
 
 ### False negative reporting address
 
-This is an address which should receive reports of mail that the users thinks should have been caught as spam, but which were not. Historically, this was used with the Outlook plugin which is now no longer supported.
+This is the address which will be included in the email headers for messages not flagged as spam. This can be used by mail reader extensions to report the message contents as having been erroneously allowed. However, there is currently no support for doing so in any major mail reader.
 
-You can send emails as an attachment `spam` AT `mailcleaner.net`. They must contain valid SpamTagger headers, otherwise they will be discarded. These reports may be used to flag IPs or domains to be added to our RBLs, to train the bayesian analysis database, or to go under manual review for new SpamC rules or other changes.
+In the future SpamTagger will restore a global reporting address to receive these. It will require valid SpamTagger headers, otherwise they will be discarded. These reports may be used to flag IPs or domains to be added to our RBLs, to train the bayesian analysis database, or to go under manual review for new SpamC rules or other changes.
 
 ### False positive reporting address
 
 This is an address which should receive reports of mail that was caught as spam but which the users thinks should not have been. In practice, this address is used when the user clicks to 'request filter adjustment' for an item in their quarantine.
 
-You can send emails as an attachment `spam` AT `mailcleaner.net`. They must contain valid SpamTagger headers, otherwise they will be discarded. These reports may be used to flag IPs or domains to be added to our RBLs, to train the bayesian analysis database, or to go under manual review for new SpamC rules or other changes. We do not guarantee that any report will result directly in any changes to filtering behaviour.
+You can set this to your own address in order to provide insight into addresses which could be whitelisted or rules which could be modified.
+
+In the future SpamTagger will restore a global reporting address to receive these. It will require valid SpamTagger headers, otherwise they will be discarded. These reports may be used to remove flagged IPs or domains from our RBLs, to train the bayesian analysis database, or to go under manual review for new SpamC rules or other changes.
 
 ### Company
 
@@ -342,7 +344,7 @@ See the Management->Users section for information on User aliases.
  
 #### System mail sender address
 
-This is the email address that will be used as the 'From' for summary reports. These will override the address set in Configuration->General Settings->Defaults unless it is left blank. This allows you to customize the address so that concerns can be addressed to a support address within that domain. This should generally only be set if the domain has it's own administrator(s), or if you give it a unique address for your top-level support staff to be able to triage replies for specific domains.
+This is the email address that will be used as the 'From' for summary reports. These will override the address set in Configuration->General Settings->Defaults unless it is left blank. This allows you to customize the address so that concerns can be addressed to a support address within that domain. This allows you to white-label the address seen by the user. Ensure that it will not get flagged by the back-end system by ensuring that it uses a valid hostname with an MX record including your primary SpamTagger machine. Users may try to reply to this address regarding concerns with quarantined mail, so you should either make it clear that it is a 'noreply' address, or set it to an address that is actually monitored by a support person.
 
 #### False negative reporting address
 
