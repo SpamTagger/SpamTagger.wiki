@@ -1,4 +1,4 @@
-**Note:** Most of the information in this guide currently applies to SpamTagger appliances. A note exists at the end of the document regarding changes in SpamTagger Plus. When SpamTagger Plus is released, these will switch places.
+**Note:** Most of the information in this guide currently applies to SpamTagger appliances. A note exists at the end of the document regarding changes in SpamTagger. When SpamTagger is released, these will switch places.
 
 ## TLS/SSL Certificate Usage in SpamTagger
 
@@ -193,11 +193,11 @@ This should stop the associated SpamTagger services, copy over the certificate, 
 
 14) You can now inspect the certificate by browsing to the SpamTagger website and inspecting its certificate.  You should now be in possession of a valid Let's Encrypt certificate.
 
-## Changes in SpamTagger Plus
+## Changes in SpamTagger
 
-A few things will be different in SpamTagger Plus:
+A few things will be different in SpamTagger:
 
 * A unique self-signed certificate is generated during the installer script which is automatically run upon the first boot of the appliance. This should still be replaced ASAP, but is somewhat more secure that SpamTagger.
 * Commands and services changed slightly, so the exact contents of `update_cert.sh` are a little different.
 * Some third-party documentation used to recommend overriding the default certificate/key locations by editing the Apache2 and Exim configuration templates directly. These files will be read-only, so they cannot be edited. It will be possible to provide a custom template at a different location, but it is still recommended to just use the built-in database mechanism to store and write the certificates.
-* SpamTagger Plus will be using Debian 13 out of the gate and will aim to provide first-class Let's Encrypt support by integrating certificate generation and renewal into the product. This will probably start as another item in the installer, but will eventually be added to the Web UI.
+* SpamTagger will be using Debian 13 out of the gate and will aim to provide first-class Let's Encrypt support by integrating certificate generation and renewal into the product. This will probably start as another item in the installer, but will eventually be added to the Web UI.

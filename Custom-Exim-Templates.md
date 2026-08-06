@@ -2,7 +2,7 @@
 
 Historically, the configuration of Exim templates in MailCleaner was possible by directly editing files in `/usr/spamtagger/etc/exim/`. However, this was always discouraged not only because of the potential risks from a poorly configured file, but also because it involved touching files within the Git source tree which could potentially break future updates.
 
-With the migration to bootable container images for SpamTagger Plus, it is no longer possible to modify any of the files within the read-only filesystem, which includes all of `/usr/spamtagger`. In order to still allow for modifying these configurations and to resolve the longstanding issue with applying changes to the application source directly, custom Exim configurations have been moved to `/etc/spamtagger/exim/` as discussed here.
+With the migration to bootable container images for SpamTagger, it is no longer possible to modify any of the files within the read-only filesystem, which includes all of `/usr/spamtagger`. In order to still allow for modifying these configurations and to resolve the longstanding issue with applying changes to the application source directly, custom Exim configurations have been moved to `/etc/spamtagger/exim/` as discussed here.
 
 ## Warnings
 
@@ -12,15 +12,15 @@ An improperly configured Exim configuration file is very likely to break mail fl
 
 ### Updates
 
-Due to the migration to bootable containers, it is not necessary to maintain special accommodations for different versions of Exim. This method of distributing the OS (including the Exim package) with the matching SpamTagger Plus application code ensures that it is not possible to update one without also updating the other. Because of this, the versioned configurations in SpamTagger, such as `/usr/spamtagger/etc/exim/exim_stage1.conf_template_4.98` are unnecessary.
+Due to the migration to bootable containers, it is not necessary to maintain special accommodations for different versions of Exim. This method of distributing the OS (including the Exim package) with the matching SpamTagger application code ensures that it is not possible to update one without also updating the other. Because of this, the versioned configurations in SpamTagger, such as `/usr/spamtagger/etc/exim/exim_stage1.conf_template_4.98` are unnecessary.
 
 However, this does add a different potential issue. Specifically, in SpamTagger's Updater4MC scripts, updates to new Exim versions would check for changes to the default Exim template files and if any had been made it would refuse to update automatically. The admin would be instructed to migrate their changes to the new version of the configuration file(s) and then manually run the update instead. This prevented important custom configurations from being overwritten and ensured that the configuration template would be compatible with the new Exim version after the update.
 
-Since SpamTagger Plus now uses bootable container images which replace the entire root filesystem all at once it is not easy to know if an impending update will make changes to the Exim version. This means that it is currently not possible to block updates you are using a custom configuration template.
+Since SpamTagger now uses bootable container images which replace the entire root filesystem all at once it is not easy to know if an impending update will make changes to the Exim version. This means that it is currently not possible to block updates you are using a custom configuration template.
 
 This should generally not be too much of a problem because Exim will generally emit warnings for deprecated features for a few releases before they will start causing crashes. However occasionally new releases will require new syntax [as demonstrated by the 'taintedness' changes in 4.94](https://github.com/SpamTagger/SpamTagger/commit/bc31f60cb771aeb6e3bf2ac4873dfc1970197806) and so existing configuration files can cause crashes if they are not updated.
 
-In order to give admins notice, alerts will be added to the InfoBox on the homepage of the WebUI prior to releases with new versions of Exim. However, some Exim updates can be to fix critical vulnerabilities, so the timeline for these warnings will differ depending on the severity. [An issue](https://github.com/SpamTagger/SpamTagger-Plus/issues/51) exists to change the InfoBox in order to send alert emails to the administrator.
+In order to give admins notice, alerts will be added to the InfoBox on the homepage of the WebUI prior to releases with new versions of Exim. However, some Exim updates can be to fix critical vulnerabilities, so the timeline for these warnings will differ depending on the severity. [An issue](https://github.com/SpamTagger/SpamTagger/issues/51) exists to change the InfoBox in order to send alert emails to the administrator.
 
 In the future [tags may be added](https://github.com/SpamTagger/SpamTagger-Bootc/issues/7) with the Exim release which would prevent systems from updating to the next release until a manual `bootc switch` is run.
 
@@ -30,7 +30,7 @@ Here the "base templates" will refer to those which are directly loaded by each 
 
 ### Exim Stage 1 (Incoming MTA)
 
-This is the most sophisticated template, which does most of the filtering which is configured in [`Configuration->SMTP`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#SMTP), the initial [`Configuration->Domains->[select domain]->Recipient verification`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Recipient-verification) and many other checks. It eventually passes acceptable mail to Stage 2. Outgoing messages are delivered directly by Stage 1 without passing through the other MTA stages.
+This is the most sophisticated template, which does most of the filtering which is configured in [`Configuration->SMTP`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#SMTP), the initial [`Configuration->Domains->[select domain]->Recipient verification`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Recipient-verification) and many other checks. It eventually passes acceptable mail to Stage 2. Outgoing messages are delivered directly by Stage 1 without passing through the other MTA stages.
 
 It uses the default configuration template `/usr/spamtagger/etc/exim/exim_stage1.conf_template` and can be overridden with `/etc/spamtagger/exim/exim_stage1.conf_template`.
 
@@ -86,7 +86,7 @@ Assuming that this line appears in the base template for Stage 1, you will see t
 
 The base templates and `__INCLUDE__` templates can contain variables formatted like `__VARIABLE__`. This is a spamtagger-specific syntax and is not natively understood by Exim.
 
-These `__VARIABLE__`s are placeholders for values which are dynamically inserted by the configuration dumper each time the service starts. To get a comprehensive list of the existing variables which can be substituted, you will need to inspect [`/usr/spamtagger/bin/dump_exim_config.pl`](https://github.com/SpamTagger/SpamTagger-Plus/blob/main/bin/dump_exim_config.pl). These values are generally collected from the database, assembled into a Perl hash and then substituted in the templates with `$template->set_replacements(\%hash)`.
+These `__VARIABLE__`s are placeholders for values which are dynamically inserted by the configuration dumper each time the service starts. To get a comprehensive list of the existing variables which can be substituted, you will need to inspect [`/usr/spamtagger/bin/dump_exim_config.pl`](https://github.com/SpamTagger/SpamTagger/blob/main/bin/dump_exim_config.pl). These values are generally collected from the database, assembled into a Perl hash and then substituted in the templates with `$template->set_replacements(\%hash)`.
 
 If you would like to override these variables you can do so with `/etc/spamtagger/exim/custom_variables.toml`. This should be formatted like:
 

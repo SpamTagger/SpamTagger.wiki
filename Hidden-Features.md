@@ -2,9 +2,9 @@
 
 SpamTagger is a very open platform. It provides full access to essentially all of the source code and configuration files. This is a very good thing, because it allows admins the flexibility to apply their own changes and configurations beyond what is possible in the Administrator Interface. However, you need to do so with extreme caution. Changes to the source code or system components can easily break expected behavior or block the Git repository from updating.
 
-Historically, many of the MailCleaner features discussed on this page were achievable through the modification of the source code on a running system. This had always been strongly discouraged for MailCleaner because the source was controlled by Git and modifications could break updates or could break mailflow in real time. In SpamTagger Plus, such changes are generally not possible at all after we adopted read-only Bootc filesystem images.
+Historically, many of the MailCleaner features discussed on this page were achievable through the modification of the source code on a running system. This had always been strongly discouraged for MailCleaner because the source was controlled by Git and modifications could break updates or could break mailflow in real time. In SpamTagger, such changes are generally not possible at all after we adopted read-only Bootc filesystem images.
 
-You can still potentially [build your own](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Building) SpamTagger Plus images with modifications and use `bootc switch` to rebase an existing machine to your modified version, but this would probably be quite a bit of work to maintain for changes that you are [bound to share](https://github.com/SpamTagger/SpamTagger-Plus/blob/main/LICENSE) anyways.
+You can still potentially [build your own](https://github.com/SpamTagger/SpamTagger-Bootc/wiki/Building) SpamTagger images with modifications and use `bootc switch` to rebase an existing machine to your modified version, but this would probably be quite a bit of work to maintain for changes that you are [bound to share](https://github.com/SpamTagger/SpamTagger/blob/main/LICENSE) anyways.
 
 Instead, as many hidden features as possible will be made configurable through a writable directory (`/etc/spamtagger`). If you have additional modifications which you would like in the source, you are encouraged to upstream those modifications so that they can be included as official features (hidden or not).
 
@@ -22,7 +22,7 @@ Mail will be fully whitelisted if it meets 2 criteria:
 
 * The sending mail server host has to be in the file `/etc/spamtagger/exim/full_whitelisted_hosts.list`
 
-Shorthands and CIDR notation are allowed according to the same conditions as other hostlist boxes [as discussed here](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Hostlist-Entry-Formatting#dns-shorthands)
+Shorthands and CIDR notation are allowed according to the same conditions as other hostlist boxes [as discussed here](https://github.com/SpamTagger/SpamTagger/wiki/Hostlist-Entry-Formatting#dns-shorthands)
 
 * The sending mail address has to be in the file `/etc/spamtagger/exim/full_whitelisted_senders.list`
 
@@ -30,7 +30,7 @@ Wildcard addresses can be allowed with '*'. For example you can whitelist a doma
 
 ### Legacy Support
 
-MailCleaner previously had this feature available using the contents of [`Configuration->AntiSpam->Trusted IPs/Networks`](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Administrator-Interface#Trusted-IPs/Networks) instead of the `full_whitelisted_hosts.list` file. If that file does not exist then this field will still be used in order to support legacy configurations.
+MailCleaner previously had this feature available using the contents of [`Configuration->AntiSpam->Trusted IPs/Networks`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Trusted-IPs/Networks) instead of the `full_whitelisted_hosts.list` file. If that file does not exist then this field will still be used in order to support legacy configurations.
 
 It is recommended that you migrate to the dedicated file if you have been using the "Trusted IPs/Networks" field because adding the hosts to that field necessarily means that all other mail from those hosts will skip basic spam filtering also. For example, if you add Office365 to the host list so that you can fully whitelist a single address who use that service, you would also be skipping SpamC, PreRBL, UriRBL, etc. for all other email originating from those IPs. Using the dedicated file does not result in this problem.
 
@@ -62,7 +62,7 @@ As noted briefly, the reports include incidents since the start of the day, for 
 
 ## Modified Exim configuration templates
 
-See [this dedicated article](https://github.com/SpamTagger/SpamTagger-Plus/wiki/Custom-Exim-Templates).
+See [this dedicated article](https://github.com/SpamTagger/SpamTagger/wiki/Custom-Exim-Templates).
 
 ### Exim Stage 1 (Incoming MTA)
 
