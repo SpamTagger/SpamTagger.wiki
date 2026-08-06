@@ -10,14 +10,14 @@ Please make sure that you leave all SpamTagger © Copyrights intact and continue
 
 ## Creating your own template directories
 
-Templates for the web user interface are located in the folder `/usr/mailcleaner/www/user/htdocs/templates` and templates for system emails (eg. the summary reports) are in `/usr/mailcleaner/templates`.
+Templates for the web user interface are located in the folder `/usr/spamtagger/www/user/htdocs/templates` and templates for system emails (eg. the summary reports) are in `/usr/spamtagger/templates`.
 
 The best way to create your own set of templates is to copy all of the files from the `default` template as symlinks to your new template, then only replace the files you want to customize. This way, all of the other files will automatically update whenever changes to the `default` theme are made.
 
 The directory name you select will be the one that is displayed in the drop-down selection so make sure that it is meaningful to you and your users and do not included any spaces or special characters. eg.
 
 ```
-cp -Rs /usr/mailcleaner/www/user/htdocs/templates/default /usr/mailcleaner/www/user/htdocs/templates/yourcompanyname
+cp -Rs /usr/spamtagger/www/user/htdocs/templates/default /usr/spamtagger/www/user/htdocs/templates/yourcompanyname
 ```
 
 ## Applying changes to your template directory
@@ -25,13 +25,13 @@ cp -Rs /usr/mailcleaner/www/user/htdocs/templates/default /usr/mailcleaner/www/u
 Now you can edit the existing files. First, you must selectively delete the symlink for whichever file you would like to modify:
 
 ```
-rm /usr/mailcleaner/www/user/htdocs/templates/default/images/login_header.png
+rm /usr/spamtagger/www/user/htdocs/templates/default/images/login_header.png
 ```
 
 In the case of an image, you can create on from scratch with the recommendations below. In the case of a text file, you can start with an actual copy of the file:
 
 ```
-cp /usr/mailcleaner/www/user/htdocs/templates/default/css/main.css /usr/mailcleaner/www/user/htdocs/templates/yourcompanyname/css/main.css
+cp /usr/spamtagger/www/user/htdocs/templates/default/css/main.css /usr/spamtagger/www/user/htdocs/templates/yourcompanyname/css/main.css
 ```
 
 and make modifications to that file as necessary.

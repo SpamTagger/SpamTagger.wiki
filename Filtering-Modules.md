@@ -67,7 +67,7 @@ See our guide on [reporting false-positives and false-negatives](https://github.
 Note that you can manually run `bogofilter` to see if a message would have been classified differently after a recent Bayes updates you can try:
 
 ```
-/opt/bogofilter/bin/bogofilter -c /usr/mailcleaner/etc/mailscanner/prefilters/bogo_nicebayes.cf -vvv < /var/mailcleaner/spam/<domain>/<recipient>/<exim-id> 
+/opt/bogofilter/bin/bogofilter -c /usr/spamtagger/etc/mailscanner/prefilters/bogo_nicebayes.cf -vvv < /var/spamtagger/spam/<domain>/<recipient>/<exim-id> 
 ```
 
 The paths provide above are to the `bogofilter` command, then the `nicebayes` configuration file, then an example path to an already quarantined item. This is just information, it will not actually cause the quarantined item to to be re-classified.
@@ -81,7 +81,7 @@ Example header: `X-ClamSpam: is spam (ScamNailer.Phish.info_AT_noreply.org.UNOFF
 You can manually scan a message with `clamspam` again by either uploading it to the SpamTagger server or locating it's path in the quarantine (as shown here):
 
 ```
-/opt/clamav/bin/clamdscan --config-file=/usr/mailcleaner/etc/clamav/clamscand.conf /var/mailcleaner/spam/<domain>/<recipient>/<exim-id>
+/opt/clamav/bin/clamdscan --config-file=/usr/spamtagger/etc/clamav/clamscand.conf /var/spamtagger/spam/<domain>/<recipient>/<exim-id>
 ```
 
 ## PreRBLs

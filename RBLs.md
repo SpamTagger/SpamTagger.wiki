@@ -48,16 +48,16 @@ However, because this also happens after the SMTP phase, if the same IP is liste
 
 ## Logs
 
-If you search for any message in [`Managment->Tracing`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Tracing), or in the `/var/mailcleaner/log/mailscanner/` logs, you will see several different logs related to RBLs. Here is an explanation of those logs:
+If you search for any message in [`Managment->Tracing`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Tracing), or in the `/var/spamtagger/log/mailscanner/` logs, you will see several different logs related to RBLs. Here is an explanation of those logs:
 
 ```
-Jan  1 00:00:00 mailcleaner MailScanner[25226]: PreRBLs found sender hostname: hostname.domain.com for x.x.x.x on message 1nldZQ-0001GN-Q4
+Jan  1 00:00:00 spamtagger MailScanner[25226]: PreRBLs found sender hostname: hostname.domain.com for x.x.x.x on message 1nldZQ-0001GN-Q4
 ```
 
 This line is for information purposes only. It is simply providing information on the correlation of hostnames and IP address at the time that the DNS information was checked.
 
 ```
-Jan  1 00:00:00 mailcleaner MailScanner[25226]: PreRBLs (1nldZQ-0001GN-Q4) x.x.x.x SORBS => Hit 127.0.0.6
+Jan  1 00:00:00 spamtagger MailScanner[25226]: PreRBLs (1nldZQ-0001GN-Q4) x.x.x.x SORBS => Hit 127.0.0.6
 ```
 
 This line indicates that a RBL lookup actually found a match. This usually means that the message will go on to be blocked, since only the enabled RBLs at any given stage are actually checked. The example above indicates that the IP `x.x.x.x` was checked against the SORBS RBL and resulted in finding a listing with response `127.0.0.6`. Those response codes are discussed below.
@@ -65,13 +65,13 @@ This line indicates that a RBL lookup actually found a match. This usually means
 Note that the only time that this will appear and the message is not determined to be spam will be if there was a whitelist which overrides the result, or if that Anti-spam module is enabled but not 'decisive' (ie. unable to impact the filtering result; a sort of debugging/dryrun mode).
 
 ```
-Jan  1 00:00:00 mailcleaner MailScanner[25226]: PreRBLs result is spam (SORBS) for 1nldZQ-0001GN-Q4
+Jan  1 00:00:00 spamtagger MailScanner[25226]: PreRBLs result is spam (SORBS) for 1nldZQ-0001GN-Q4
 ```
 
 This is the actual result logged by the relevant Anti-spam module. Unlike the previous, it lacks additional information on which IP and the exact return code. It will only appear if the module is decisive.
 
 ```
-Jan  1 00:00:00 mailcleaner MailScanner[25226]: Message 1nldZQ-0001GN-Q4 from x.x.x.x (sender@domain.com) to recipient@mydomain.com is spam, Newsl (score=0.0, required=5.0, position : 0, not decisive), NiceBayes (0.0%, position : 6, not decisive), PreRBLs (SORBS, position : 8, spam decisive)
+Jan  1 00:00:00 spamtagger MailScanner[25226]: Message 1nldZQ-0001GN-Q4 from x.x.x.x (sender@domain.com) to recipient@mydomain.com is spam, Newsl (score=0.0, required=5.0, position : 0, not decisive), NiceBayes (0.0%, position : 6, not decisive), PreRBLs (SORBS, position : 8, spam decisive)
 ```
 
 This is the final decision by MailScanner after considering all other modules. In this example it shows that despite other modules not perceiving the message to be spam, the listing by SORBS is decisive.
@@ -88,7 +88,7 @@ For SpamC, each RBL source is capable of having a different set of rules hit wit
 
 ## RBL configurations
 
-SpamTagger reads in the configuration for each RBL source from files in `/usr/mailcleaner/etc/rbls`. For example, the `URIBL.cf` file contains:
+SpamTagger reads in the configuration for each RBL source from files in `/usr/spamtagger/etc/rbls`. For example, the `URIBL.cf` file contains:
 
 ```
 name=URIBL

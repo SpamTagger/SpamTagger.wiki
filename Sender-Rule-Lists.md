@@ -103,7 +103,7 @@ There is a table in the 'mc_config' database which is called 'wwlists' (original
 
 Our advice on Blacklists and Whitelists is to use them as little as possible, so we discourage inserting too many and instead trying to remedy mis-classifications using other adjustments, including sending [reports](https://github.com/SpamTagger/SpamTagger/wiki/FAQ-%E2%80%90-Users#how-to-report-an-incorrectly-classified-mail-false-positive-or-false-negative) to us so that we can better train the filters.
 
-If you do want to insert these rules in bulk, you can connect to your master SpamTagger node (in case of cluster), then use the tool `/usr/mailcleaner/tools/insert_bulk_wwlists.sh`. Running it without any options will provide instructions, more clearly described here:
+If you do want to insert these rules in bulk, you can connect to your master SpamTagger node (in case of cluster), then use the tool `/usr/spamtagger/tools/insert_bulk_wwlists.sh`. Running it without any options will provide instructions, more clearly described here:
 
 The script requires that you provide it with a file in a very specific format, namely:
 
@@ -141,17 +141,17 @@ The fields in the file should be separated by a single space.
 Once this file is properly formatted, you just run the script with a path to that file:
 
 ```
-/usr/mailcleaner/tools/insert_bulk_wwlists.sh /path/to/bulk_entry_file.txt
+/usr/spamtagger/tools/insert_bulk_wwlists.sh /path/to/bulk_entry_file.txt
 ```
 
 ## Testing Sender Rules
 
-There is another script `/usr/mailcleaner/bin/check_match_wwlists.pl` to check if there is an existing rule that would hit for a specific sender and recipient combination. This uses the same mechanism for querying the rules table that gets used by SpamHandler when the delivery decision is being made, so the results should be identical.
+There is another script `/usr/spamtagger/bin/check_match_wwlists.pl` to check if there is an existing rule that would hit for a specific sender and recipient combination. This uses the same mechanism for querying the rules table that gets used by SpamHandler when the delivery decision is being made, so the results should be identical.
 
 It requires that the arguments be an exact sender address, then an exact recipient, like:
 
 ```
-/usr/mailcleaner/bin/check_match_wwlists.pl sender@domain.com me@mydomain.com
+/usr/spamtagger/bin/check_match_wwlists.pl sender@domain.com me@mydomain.com
 ```
 
 It will return all rules that were found, including more general sender and recipient rules like ones that apply to `@mydomain.com` as a whole.

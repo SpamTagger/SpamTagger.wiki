@@ -8,8 +8,8 @@ Notes:
 * many of the watchdogs that are specifically checking a daemon's status by monitoring the current day's logs. If you fix a problem, this may not be noticed until the next day when no errors remain in the current log file.
 * At most the watchdog reporting is only generated every 15 minutes, so you will not see them immediately disappear.
 * If you would like to refresh all of the watchdogs immediately, you can use: `
-/usr/mailcleaner/bin/watchdog/watchdogs.pl All ; /usr/mailcleaner/bin/watchdog/watchdogs_report.sh`
-* If you do not care about a particular watchdog, it can be disabled to avoid future alerts by creating a `.disabled` file in the watchdog configuration directory like: `touch /usr/mailcleaner/etc/watchdog/ST_mod_detect_F2B.disabled` 
+/usr/spamtagger/bin/watchdog/watchdogs.pl All ; /usr/spamtagger/bin/watchdog/watchdogs_report.sh`
+* If you do not care about a particular watchdog, it can be disabled to avoid future alerts by creating a `.disabled` file in the watchdog configuration directory like: `touch /usr/spamtagger/etc/watchdog/ST_mod_detect_F2B.disabled` 
 
 ## detect_bad_DKIM.pl
 
@@ -18,7 +18,7 @@ This indicates an issue with one of the DKIM keys on your machine.
 **Note: This watchdog is brand new and an exception was not made for a blank version of the 'default.pkey' file. If you have an 'invalid' message for this key file, check to see if that file is blank before reading further:**
 
 ```
-cat /var/mailcleaner/spool/tmp/mailcleaner/dkim/default.pkey
+cat /var/spamtagger/spool/tmp/spamtagger/dkim/default.pkey
 ```
 
 **If it is, you can ignore the warning for that file. This watchdog will be patched shortly to ignore a blank version of this file if you have not yet generated one.**
@@ -39,12 +39,12 @@ For any domain-specific key you need to generate a new one from:
 
 This error indicates that the private key file cannot actually be read/decoded by OpenSSL. The files are located in the directory:
 
-    /var/mailcleaner/spool/tmp/mailcleaner/dkim/
+    /var/spamtagger/spool/tmp/spamtagger/dkim/
 
 You can see what OpenSSL sees by running:
 
 ```
-openssl rsa -in /var/mailcleaner/spool/tmp/mailcleaner/dkim/<domain.pkey> -noout -text
+openssl rsa -in /var/spamtagger/spool/tmp/spamtagger/dkim/<domain.pkey> -noout -text
 ```
 
 The Watchdog is specifically looking for the line containing: 
@@ -58,7 +58,7 @@ where **N** is the length. If you see this error, it is likely that OpenSSL will
 This indicates that the last time the automatic update script (/root/Updater4ST/updater4mc.sh) ran, it exited with an error showing that the Git repository couldn't be synced due to local corruption. You can try to diagnose the issue by moving to the SpamTagger repository and checking the status and/or attempting to pull changes:
 
 ```
-cd /usr/mailcleaner
+cd /usr/spamtagger
 git status
 git pull
 ```
@@ -72,7 +72,7 @@ If you believe the appliance should still be registered, log in to the web inter
 If you intentionally unregistered the appliance, it is possible that this script failed to be removed. You can simply delete the script and its configuration file:
 
 ```
-rm /usr/mailcleaner/bin/watchdog/ST_mod_detect_Community.sh /usr/mailcleaner/etc/watchdog/ST_mod_detect_Community.conf
+rm /usr/spamtagger/bin/watchdog/ST_mod_detect_Community.sh /usr/spamtagger/etc/watchdog/ST_mod_detect_Community.conf
 ```
 
 ## detect_F2B
@@ -80,7 +80,7 @@ rm /usr/mailcleaner/bin/watchdog/ST_mod_detect_Community.sh /usr/mailcleaner/etc
 This indicates that either the Fail2Ban server is not running at all, or there are too many processes running (ie. there is not exactly 1). The former is much more likely. You can start it with:
 
 ```
-/usr/mailcleaner/etc/init.d/fail2ban start
+/usr/spamtagger/etc/init.d/fail2ban start
 ```
 
 We are working on a solution to automatically start the service if it is not currently running. In the unlikely case that there are multiple fail2ban processes running, using 'restart' instead of 'start' should kill all of them and start only one.
@@ -114,7 +114,7 @@ echo "delete from prefilter where name = 'MessageSniffer'; delete from MessageSn
 In either case, restart mailscanner:
 
 ```
-/usr/mailcleaner/etc/init.d/mailscanner restart
+/usr/spamtagger/etc/init.d/mailscanner restart
 ```
 
 ## detect_PrefTDaemon
@@ -124,7 +124,7 @@ Checks for redundant PrefTDaemon processes
 Restart the Preferences daemon to kill any orphaned processes. This can be done from Monitoring->Status (you will need to expand the Status column with "Show more..."), or with the command:
 
 ```
-/usr/mailcleaner/etc/init.d/preftdaemon restart
+/usr/spamtagger/etc/init.d/preftdaemon restart
 ```
 
 NOTE: An update to the init scripts should have removed the chance of seeing this error during normal operation. If you are regularly seeing this watchdog it is likely that your system has not fully updated.
@@ -136,21 +136,21 @@ Detects the unsuccessful installation of the new Python libraries being used to 
 If you would like to try installing these libraries manually to remove the error, you can do so with:
 
 ```
-/usr/mailcleaner/install/install_pyenv_3-7-7.sh
+/usr/spamtagger/install/install_pyenv_3-7-7.sh
 pip3 install --upgrade pip
-pip3 install mailcleaner-library==1.0.2 --index https://repository.mailcleaner.net/python/ --extra-index https://pypi.org/simple/
+pip3 install spamtagger-library==1.0.2 --index https://repository.spamtagger.net/python/ --extra-index https://pypi.org/simple/
 ```
 
 Start Fail2Ban to confirm that this was successful ('ok' means success, even if there are warnings):
 
 ```
-/usr/mailcleaner/etc/init.d/fail2ban start
+/usr/spamtagger/etc/init.d/fail2ban start
 ```
 
 If successful, remove the log that originally spawned this watchdog:
 
 ```
-rm /var/mailcleaner/log/mailcleaner/install_pyenv.log
+rm /var/spamtagger/log/spamtagger/install_pyenv.log
 ```
 
 ## detect_Spam_Handler
@@ -160,7 +160,7 @@ Checks for redundant Spam_Handler processes
 Restart the SpamHandler daemon to kill any orphaned processes. This can be done from Monitoring->Status (SpamHandler is identified as "Filtering Engine"), or with the command:
 
 ```
-/usr/mailcleaner/etc/init.d/spamhandler restart
+/usr/spamtagger/etc/init.d/spamhandler restart
 ```
 
 NOTE: An update to the init scripts should have removed the chance of seeing this error during normal operation. If you are regularly seeing this watchdog it is likely that your system has not fully updated.
@@ -172,7 +172,7 @@ Checks for redundant StatsDaemon processes
 Restart the StatsDaemon to kill any orphaned processes. This can be done from Monitoring->Status, or with the command:
 
 ```
-/usr/mailcleaner/etc/init.d/statsdaemon restart
+/usr/spamtagger/etc/init.d/statsdaemon restart
 ```
 
 NOTE: An update to the init scripts should have removed the chance of seeing this error during normal operation. If you are regularly seeing this watchdog it is likely that your system has not fully updated.
@@ -183,7 +183,7 @@ Reports an inability for the summaries to be sent due to an inability to connect
 
 ## detect_unsync_git
 
-Less severe than detect_bad_git. This simply reports that there is something in your Git tree that has diverged from origin/master. This will happen if you or a SpamTagger staff member is testing experimental commits or making other changes that have been commited but not merged upstream. You will have to navigate to /usr/mailcleaner and reset the tree to match origin/master for this to disappear.
+Less severe than detect_bad_git. This simply reports that there is something in your Git tree that has diverged from origin/master. This will happen if you or a SpamTagger staff member is testing experimental commits or making other changes that have been commited but not merged upstream. You will have to navigate to /usr/spamtagger and reset the tree to match origin/master for this to disappear.
 
 ## disk_full
 
@@ -200,7 +200,7 @@ Same as previous except that it is based on the inode count (available unique fi
 This watchdog should be deprecated. So long as your machine is fully up-to-date, this can only mean that it apparently failed to be removed from your appliance. Simply remove it with:
 
 ```
-rm /usr/mailcleaner/bin/watchdog/ST_mod_exim_4.92.sh /usr/mailcleaner/etc/watchdog/ST_mod_exim_4.92.conf
+rm /usr/spamtagger/bin/watchdog/ST_mod_exim_4.92.sh /usr/spamtagger/etc/watchdog/ST_mod_exim_4.92.conf
 ```
 
 ## exim_4.94
@@ -211,14 +211,14 @@ This watchdog should also be deprecated. Upon updating for Exim 4.96, the name o
 
 Checks to make sure that you are using the latest supported version of Exim.
 
-There must be something blocking your update. Run `/root/Updater4ST/updater4mc.sh` and watch the output, or check the output from the last automatic attempt in `/var/mailcleaner/log/mailcleaner/updater4mc.log.0`. It will include detailed instructions. Usually this will look like:
+There must be something blocking your update. Run `/root/Updater4ST/updater4mc.sh` and watch the output, or check the output from the last automatic attempt in `/var/spamtagger/log/spamtagger/updater4mc.log.0`. It will include detailed instructions. Usually this will look like:
 
 ```
 ATTENTION: Cannot install Exim 4.98
 
 Your existing exim configuration template{s):
 
-  /usr/mailcleaner/etc/exim/exim_stage1.conf_template_4.97
+  /usr/spamtagger/etc/exim/exim_stage1.conf_template_4.97
 
 contain modifications.
 
@@ -244,7 +244,7 @@ error: The following untracked working tree files would be overwritten by merge:
 followed by the list of files. Once these files are known, you can use the 'git diff' command to find out what changes you made:
 
 ```
-cd /usr/mailcleaner
+cd /usr/spamtagger
 git diff path/to/file
 ```
 
@@ -290,25 +290,25 @@ An impact of this is that you will be prompted, upon your next login, with a war
 
 Reports missing or excessive internal keys in /root/.ssh/authorized_keys
 
-You can generate, propagate and install missing keys with: /usr/mailcleaner/bin/internal_access -gpi
+You can generate, propagate and install missing keys with: /usr/spamtagger/bin/internal_access -gpi
 
-If there are multiple, you should clean all but the last 'mailcleaner-internal' from /root/.ssh/authorized_keys
+If there are multiple, you should clean all but the last 'spamtagger-internal' from /root/.ssh/authorized_keys
 
 Warning: Making these changes can cause you to lose access to the appliance, so be careful that you take a backup of the file first and ensure that connections can still be established before logging out of the existing session.
 
 ## modified_exim1
 
-Checks for modifications to: /usr/mailcleaner/etc/exim/exim_stage1.conf_template
+Checks for modifications to: /usr/spamtagger/etc/exim/exim_stage1.conf_template
 
 Historically many clients have customized this template in order to change Exim settings not available in the UI. Unfortunately, this file is tracked by Git, so changes would be overwitten any time that an upstream change to the file was published. This alert allows us to know who will be impacted by an upstream change.
 
-Currently, this customization is rarely necessary as there are dedicated files to hold customization to all of the most frequently modified settings in the /usr/mailcleaner/etc/exim/stage1 directory. These will not be overwritten since the upstream copy should never change.
+Currently, this customization is rarely necessary as there are dedicated files to hold customization to all of the most frequently modified settings in the /usr/spamtagger/etc/exim/stage1 directory. These will not be overwritten since the upstream copy should never change.
 
 ## nb_mails_in_queue
 
 Reports when there are a greater number of messages in each of the Exim queues than are expected during normal operation. Reasons for queuing vary. Open the queued item list from Monitoring->Status by clicking on the queue count. If the issue is resolved, you can try to flush the queue directly:
 
-https://support.mailcleaner.net/boards/3/topics/49
+https://support.spamtagger.net/boards/3/topics/49
 
 If you have several machines and only one with a backlog, you may wish to temporarily stop the Inbound MTA on that machine until it clears.
 
@@ -330,7 +330,7 @@ This indicates that not only is port 25 authentication enabled, but you have use
 
 in:
 
-    /var/mailcleaner/log/exim_stage1/mainlog
+    /var/spamtagger/log/exim_stage1/mainlog
 
 have those users change to port 587, then close the port as mentioned above when there are no more users on port 25.
 
@@ -339,7 +339,7 @@ have those users change to port 587, then close the port as mentioned above when
 Checks if the Slave DB is in sync. This can happen for a number of reasons during normal operations. The database syncronization has been updated to automatically restore itself during the main Cron tasks. If you see this persist, you can manually run the resync command:
 
 ```
-/usr/mailcleaner/bin/resync_db.sh
+/usr/spamtagger/bin/resync_db.sh
 ```
 
 It is likely that you will be told that the DB is already synced, indicating that this was one of the transient issues mentioned.
@@ -361,7 +361,7 @@ apt-get install tesseract-ocr libopencv-dev libswitch-perl
 Reports troubles with last automatic update. Will report
 
 * if the update exited unsuccessfully
-* if the main /etc/mailcleaner.conf file is invalid and thus cannot provide the necessary details to do an update
+* if the main /etc/spamtagger.conf file is invalid and thus cannot provide the necessary details to do an update
 * if it started running over 1 hour ago and never finished.
 
 You can try manually running the updater (/root/Updater4ST/updater4mc.sh) or inspect the last log (/root/Updater4ST/updater_<date>.log).
@@ -390,7 +390,7 @@ EXEC : 0
 
 where RC is the return code (0 meaning no error, any other value meaning there was an error). If you are going to submit a module to GitHub, please ensure that there is a comment indicating the significance of the return code, or that the significance is obvious from context. This will allow us to no better monitor user reports. EXEC should simply be the execution time in seconds as presented in the example code. If one is to be provided, the text description should be printed first on one line. The order of the other two does not matter.
 
-Once the script is complete, create an accompanying config file in /usr/mailcleaner/etc/watchdog/ with the same name other than the extension being substituted for '.conf'. The contents of this file should be:
+Once the script is complete, create an accompanying config file in /usr/spamtagger/etc/watchdog/ with the same name other than the extension being substituted for '.conf'. The contents of this file should be:
 
 ```
 TAGS=oneday

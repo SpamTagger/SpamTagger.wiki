@@ -11,25 +11,25 @@ For each of the following reports, when we ask you to send it to a specific emai
 * Thunderbird - Right click on the spam message, "Forward and Redirect", "As Attachment"
 * Others - Try to find the "Forward as attachment" button, usually near the "Forward" button or by right clicking the message.
 
-### False-Positives
+<!--### False-Positives
 
-If you get messages that you think should not have been stopped by SpamTagger but they were, please report those to nospam@mailcleaner.net
+If you get messages that you think should not have been stopped by SpamTagger but they were, please report those to nospam@spamtagger.org
 
 ### False-Negatives Spams
 
-If you get messages that you think should have been stopped by SpamTagger but they were not, please report those to spam@mailcleaner.net
+If you get messages that you think should have been stopped by SpamTagger but they were not, please report those to spam@spamtagger.org
 
 ### False-Negative Newsletters
 
-If you get messages that you think should have been classified as newsletter but they were not, please report those to newsletter@mailcleaner.net
+If you get messages that you think should have been classified as newsletter but they were not, please report those to newsletter@spamtagger.org
 
 ### False-Negative Phishing E-mails
 
-If you get messages that you think should have been classified as phishing but they were not, please report those to phishing@mailcleaner.net
+If you get messages that you think should have been classified as phishing but they were not, please report those to phishing@spamtagger.org
 
 ### False-Negative Viruses
 
-If you get messages that you think should have been detected as virus but they were not, please report those to virus@mailcleaner.net
+If you get messages that you think should have been detected as virus but they were not, please report those to virus@spamtagger.org
 
 ### Notes
 
@@ -37,9 +37,10 @@ You will not get a dedicated response to these reports, or necessarily see immed
 
 Community Edition users will only download the latest Bayes data once per month. Enterprise Edition will download it up to every 15 minutes (typically a few times per day).
 
-Email reported to spam@mailcleaner.net are processed daily by a human-assisted parser. One of the features is to detect the URLs used in the message to blacklist them. If these staff reviewers notice regular, or particularly egregious patterns in the mails, they may opt to make a more general adjustment via SpamAssassin rules which are made available to Enterprise Edition users only.
+Email reported to spam@spamtagger.org are processed daily by a human-assisted parser. One of the features is to detect the URLs used in the message to blacklist them. If these staff reviewers notice regular, or particularly egregious patterns in the mails, they may opt to make a more general adjustment via SpamAssassin rules which are made available to Enterprise Edition users only.
 
-Email reported to virus@mailcleaner.net are shared daily with our anti-virus partners so that they can generate new virus signatures.
+Email reported to virus@spamtagger.org are shared daily with our anti-virus partners so that they can generate new virus signatures.
+-->
 
 ## Why do some of my emails arrive with `{?Spam}` in the subject (or similar)
 
@@ -70,9 +71,11 @@ When an attachment is stripped, the email will contain an attachment like `Atten
 
 You can provide this ID to one of your system administrators. If you don't know who this is, check the Headers of any incoming email and look for the email address in the `X-SpamTagger-Information` header.
 
+<!--
 If you are using the SpamTagger Cloud Service, please use this form to request that the item be released:
 
-    http://www.mailcleaner.net/support/dangerous-content-release.html
+    http:///spamtagger.org/support/dangerous-content-release.html
+-->
 
 ## Password protected archive has been blocked
 

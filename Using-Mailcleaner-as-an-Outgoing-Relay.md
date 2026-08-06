@@ -49,4 +49,4 @@ To ensure that outgoing mail has the best possible chance to reach the final des
 
 Relayed messages are counted in the statistics from Monitoring->Status. They can also be found in Management->Tracing where the internal user that you search by will show up in the 'Sender address' field.
 
-If you would like some more high-level insight into the frequency and sources of relayed mail, you can get a summary on a per-node basis with the commandline tool `/usr/mailcleaner/bin/relay_summary.pl`. Use with the `-h` flag for usage instructions. These includes filtering by sender address, the option to provide counts for each sender/recipient pair and the option to list all of the Exim message IDs.
+If you would like some more high-level insight into the frequency and sources of relayed mail, you can get a summary on a per-node basis with the commandline tool `/usr/spamtagger/bin/relay_summary.pl`. Use with the `-h` flag for usage instructions. These includes filtering by sender address, the option to provide counts for each sender/recipient pair and the option to list all of the Exim message IDs.

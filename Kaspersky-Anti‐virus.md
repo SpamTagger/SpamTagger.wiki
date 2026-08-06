@@ -7,7 +7,7 @@
 You will need to upload your Kaspersky key file then run:
 
 ```
-/usr/mailcleaner/install/install_options.sh --kaspersky
+/usr/spamtagger/install/install_options.sh --kaspersky
 ```
 
 When prompted, provide the path to the `.key` file. This will install the Kaspersky package, insert an entry to activate it into the database, update the signatures, then restart the filtering engine.
@@ -26,13 +26,13 @@ echo 'update scanner set active = 0 where name = "kaspersky";' | mc_mysql -m mc_
 Then, stop the service on each host:
 
 ```
-/usr/mailcleaner/etc/init.d/kaspersky stop
+/usr/spamtagger/etc/init.d/kaspersky stop
 ```
 
 and restart MailScanner on each:
 
 ```
-/usr/mailcleaner/etc/init.d/mailscanner restart
+/usr/spamtagger/etc/init.d/mailscanner restart
 ```
 
 Next, you can remove the package completely:
@@ -56,16 +56,16 @@ Here are few commands for administering the Kaspersky antivirus in SpamTagger.
 The daemon handles Kaspersky Kavehost in order to launch the server that will be called by the client for antivirus scanning. You have the ability to stop, start or restart the server Kavehost:
 
 ```
-Usage:    /usr/mailcleaner/etc/init.d/kaspersky  {start|stop|restart}
+Usage:    /usr/spamtagger/etc/init.d/kaspersky  {start|stop|restart}
 ```
 
 ### Updates
 
 Kaspersky is updated automatically every **30 minutes** via: `/opt/kaspersky-updater/kaspersky-update.sh` present in the crontab. 
 
-The updates are logged to `/var/mailcleaner/log/kaspersky/kaspersky_updater.log`.
+The updates are logged to `/var/spamtagger/log/kaspersky/kaspersky_updater.log`.
 
-The virus signature databases are downloaded to at `/var/mailcleaner/kaspersky/bases`.
+The virus signature databases are downloaded to at `/var/spamtagger/kaspersky/bases`.
 
 ### Statistics
 

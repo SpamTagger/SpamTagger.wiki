@@ -51,10 +51,6 @@ Filtering
 > Recipient Filtering > Blocked Recipients (x) Block messages sent to recipients not listed in the GAL (same as cmd "Set-RecipientFilterConfig-
 RecipientValidationEnabled:$true")
 
-### Exchange 2013 - 2016
-
-https://www.mailcleaner.net/downloads/SpamTagger_Exchange_13_16.pdf
-
 ## Direct Tagged messages to Spam folder
 
 With PowerShell, you can direct Spam messages directly to a 'Spambox' folder like:
@@ -115,7 +111,7 @@ Below are the instructions for configuring SpamTagger once you are sure that the
 If you are a Virtual Appliance user with a large number of domains and are not sure which are currently using LDAP, you can quickly get a list querying the database. To open the database connection, connect to the master database with:
 
 ```
-/usr/mailcleaner/bin/mc_mysql -m mc_config
+/usr/spamtagger/bin/mc_mysql -m mc_config
 ```
 
 then run the query:
@@ -169,7 +165,7 @@ If you have never configured LDAP(S) for your domain(s), you may not be familiar
 ```
 LDAP server: remote.mydomain.com:636    // The host and port running the LDAPS service
 Base DN: DC=mydomain,DC=com    // Distinguished Name; the reference to the domain within the directory
-Bind user: mailcleaner    // A user account within the directory for SpamTagger to log in with; no special privileges needed; password should never expire
+Bind user: spamtagger    // A user account within the directory for SpamTagger to log in with; no special privileges needed; password should never expire
 Bind password: p@ssw0rd    // The password for the Bind User
 Use ssl: Checked    //
 Only addresses in group: [blank]     // Restrict inbound email to only specific groups; probably leave blank
@@ -180,7 +176,7 @@ Only addresses in group: [blank]     // Restrict inbound email to only specific 
 ```
 Authentication server: remote.mydomain.com:636    // The host and port running the LDAPS service
 Base DN: DC=mydomain,DC=com    // Distinguished Name; the reference to the domain within the directory
-Bind user: mailcleaner    // A user account within the directory for SpamTagger to log in with; no special privileges needed; password should never expire
+Bind user: spamtagger    // A user account within the directory for SpamTagger to log in with; no special privileges needed; password should never expire
 Bind password: p@ssw0rd    // The password for the Bind User
 User attribute: sAMAccountName    // The attribute used to match the authentication username; usually sAMAccountName, proxyAddresses, or mail
 Use SSL: Checked    // Whether or not the port is encrypted; required for LDAPS

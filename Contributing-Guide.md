@@ -63,6 +63,7 @@ There are a series of open Issues for the [Alpha Milestone](https://github.com/S
 
 This [Wiki](https://github.com/SpamTagger/SpamTagger/wiki/) could always use more and better information. Some guides are known to contain broken links (some even link to `https://broken.link` as a placeholder). Others contain `[TODO]: <> (comments)` with recommended enhancements already in place. Many could use screenshots to enhance their usability. The FAQs don't have enough Qs. Finally, all new topics on different production environments or use-cases are welcome!
 
+<!--
 ### Translations 
 
 A translation system has not yet been set up for SpamTagger. We will likely renew the integration with Weblate, as was used for MailCleaner, but we may also look into existing resources existing sets of translation strings.
@@ -72,6 +73,7 @@ If you want to contribute to a translation of SpamTagger, you can do so with [We
 **PULL REQUESTS TRANSLATING THE INTERFACE IN THIS REPO WILL NOT BE ACCEPTED. YOU MUST USE WEBLATE**
 -->
 
+-->
 ### New features and bug fixes
 
 Feel free to review the [Issues](https://github.com/SpamTagger/SpamTagger/Issues) and see if there is a feature or bug fix that you would like to work on. Please express your intention to do so within the issue before doing any work to make sure that our team has a chance to confirm that the feature is desired or the fix is needed and so that you don't end up duplicating effort. Feel free to suggest your own features and fixes if they have not already been discussed and ruled out.

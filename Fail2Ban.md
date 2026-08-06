@@ -8,7 +8,7 @@
 
 Fail2Ban is a utility which does what it's name describes. With a specified number of failures, it will ban an IP from future connections. The failures which are detected, number of failures required and duration of failures are all configurable, so lets look at how it works in SpamTagger.
 
-The definition of the jails are defined in `/usr/mailcleaner/etc/fail2ban/jail.d`. Those files reference filters in `filters.d` and actions in `actions.d`. SpamTagger has one group of 4 jails for each of `ssh`, `exim`, and `webauth` services. Those have suffixes `1d`, `1w`, `1m`, and `1y`, which indicates the ban duration (1 day, 1 week, 1 month, and 1 year). Each looks back double the previous ban duration for an increasing number of infractions. For instance, mc-exim-1w will look back 2 days for double the number of infractions allowed by mc-exim-1d. This means that rather than banning it a second time for 1 day, it will ban it for a week.It will be banned for 1 month, after the third offense within 2 weeks (with 3 times the 1d infraction), and it will be banned for 1 year with a forth offense within 2 months (with 4 times the 1d infractions). 
+The definition of the jails are defined in `/usr/spamtagger/etc/fail2ban/jail.d`. Those files reference filters in `filters.d` and actions in `actions.d`. SpamTagger has one group of 4 jails for each of `ssh`, `exim`, and `webauth` services. Those have suffixes `1d`, `1w`, `1m`, and `1y`, which indicates the ban duration (1 day, 1 week, 1 month, and 1 year). Each looks back double the previous ban duration for an increasing number of infractions. For instance, mc-exim-1w will look back 2 days for double the number of infractions allowed by mc-exim-1d. This means that rather than banning it a second time for 1 day, it will ban it for a week.It will be banned for 1 month, after the third offense within 2 weeks (with 3 times the 1d infraction), and it will be banned for 1 year with a forth offense within 2 months (with 4 times the 1d infractions). 
 
 Most commands issues to `fail2ban.py` can substitute just the root name (eg. `mc-exim`) and the action will be taken on all 4 jail durations. This simplifies tasks like whitelisting and blacklisting.
 
@@ -31,7 +31,7 @@ mc-webauth-1m |   15 | 1 month
 mc-webauth-1y |   20 | 1 year
 ```
 
-These jails are maintained in `mc_config.fail2ban_jail` within the master database, and are dumped by `dump_fail2ban_config.py` which gets installed with the `mailcleaner-library` Python library.
+These jails are maintained in `mc_config.fail2ban_jail` within the master database, and are dumped by `dump_fail2ban_config.py` which gets installed with the `spamtagger-library` Python library.
 
 # Fail2Ban Filters
 
@@ -43,7 +43,7 @@ Each configuration then executes a ban/unban action defined in the `action.d` di
 
 # Fail2Ban Management
 
-The `mailcleaner-library` python library provides an interface to manage fail2ban (`fail2ban.py`), as well as to query the fail2ban server (`fail2ban-client`).
+The `spamtagger-library` python library provides an interface to manage fail2ban (`fail2ban.py`), as well as to query the fail2ban server (`fail2ban-client`).
 
 ## Query Fail2Ban server:
 
@@ -180,7 +180,7 @@ fail2ban.py whitelist remove -j <jail> -i <ip>
 ## Start / Restart Fail2Ban
 
 ```
-/usr/mailcleaner/etc/init.d/fail2ban start | stop | restart 
+/usr/spamtagger/etc/init.d/fail2ban start | stop | restart 
 ```
 
 # Advanced User

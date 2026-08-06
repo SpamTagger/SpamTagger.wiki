@@ -8,9 +8,9 @@ Note that if these descriptions are insufficient, or you don't find the rule you
 
 SpamTagger includes several upstream rule sets and plugins which are located in `/var/lib/spamassassin/3.004000/updates_spamassassin_org/`.
 
-We also provide our own rules and plugins in `/usr/mailcleaner/share/spamassassin`. More for Enterprise Edition customers. 
+We also provide our own rules and plugins in `/usr/spamtagger/share/spamassassin`. More for Enterprise Edition customers. 
 
-You should be able to use `grep -R RULE_NAME /var/lib/spamassassin/3.004000/updates_spamassassin_org/ /usr/mailcleaner/share/spamassassin` to locate the rule definition. If it is a `meta` rule, this may require you to search further for the component rules.
+You should be able to use `grep -R RULE_NAME /var/lib/spamassassin/3.004000/updates_spamassassin_org/ /usr/spamtagger/share/spamassassin` to locate the rule definition. If it is a `meta` rule, this may require you to search further for the component rules.
 
 Rules change much too quickly for us to maintain a full up-to-date list, so these are just those that we see the most questions about.
 
@@ -154,7 +154,7 @@ A link contained in the mail is obfuscated.
 
 ## SpamTagger rules (Community and Enterprise)
 
-These rules are included within this repository (`share/spamassassin`; or `/usr/mailcleaner/share/spamassassin` on the appliance), and are used by all SpamTagger installations, unless they are overridden.
+These rules are included within this repository (`share/spamassassin`; or `/usr/spamtagger/share/spamassassin` on the appliance), and are used by all SpamTagger installations, unless they are overridden.
 
 ### BOTNET_BADDNS
 
@@ -198,7 +198,7 @@ A fingerprint of the mail is performed and checked versus fingerprints of known 
 
 ## Enterprise Edition only
 
-These rules are included as part of the Enterprise Edition premium data feeds. Community Edition users will not see these rules. These rules are installed in the same directory (`/usr/mailcleaner/share/spamassassin`), in a different set of files.
+These rules are included as part of the Enterprise Edition premium data feeds. Community Edition users will not see these rules. These rules are installed in the same directory (`/usr/spamtagger/share/spamassassin`), in a different set of files.
 
 ### ST_ADULT_BDY_COQUIN_EN
 

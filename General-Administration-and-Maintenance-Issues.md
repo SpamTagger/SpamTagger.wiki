@@ -26,7 +26,7 @@ For several of the examples below, we will want to take output from the first co
 Since there are 3 separate queues, you must always include a `-C` flag followed by the path to the configuration file for that MTA stage. This means each command will look something like:
 
 ```
-/opt/exim4/bin/exim -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf
+/opt/exim4/bin/exim -C /var/spamtagger/spool/tmp/exim/exim_stage1.conf
 ```
 
 ### Search for messages in a queue (`exiqgrep`)
@@ -53,7 +53,7 @@ Output modifiers include:
 You will most likely be running a search like:
 
 ```
-/opt/exim4/bin/exiqgrep -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf -r "@domain\.com" 
+/opt/exim4/bin/exiqgrep -C /var/spamtagger/spool/tmp/exim/exim_stage1.conf -r "@domain\.com" 
 ```
 
 to find the full details of anything destined for a user at "@domain.com". Take care with the search patterns since they are Regular Expressions. You will need to escape special characters like the dot shown above.
@@ -63,7 +63,7 @@ Then, if you want to operate on all of these items, you would also append the `-
 If the `exiqgrep` search provides a lot of results, you can pipe it to `exiqsumm` to summarize the results so that they are a little easier to read:
 
 ```
-/opt/exim4/bin/exiqgrep -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf -r "@domain\.com" | /opt/exim4/bin/exiqsumm
+/opt/exim4/bin/exiqgrep -C /var/spamtagger/spool/tmp/exim/exim_stage1.conf -r "@domain\.com" | /opt/exim4/bin/exiqsumm
 ```
 
 Note that the output of `exiqsumm` will not be useable by `exim`, so do not try to pipe out from it.
@@ -73,16 +73,16 @@ Note that the output of `exiqsumm` will not be useable by `exim`, so do not try 
 With `-M` followed by a message ID, `exim` will attempt to queue the message with that ID:
 
 ```
-/opt/exim4/bin/exiqgrep -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf -M ABCD-000000000123-1234
+/opt/exim4/bin/exiqgrep -C /var/spamtagger/spool/tmp/exim/exim_stage1.conf -M ABCD-000000000123-1234
 ```
 
 With `-Mrm` it will remove that item from the queue (deleting it):
 
 ```
-/opt/exim4/bin/exiqgrep -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf -M ABCD-000000000123-1234
+/opt/exim4/bin/exiqgrep -C /var/spamtagger/spool/tmp/exim/exim_stage1.conf -M ABCD-000000000123-1234
 ```
 
-Note that in SpamTagger, the queue files are located at `/var/mailcleaner/spool/exim_stage{1,2,4}/input/`. There will be 2 files, both starting with the Exim ID. The one ending `-D` contains the actual message data. The one ending with `-H` contains the Exim header information including how long it has been queued, when it was last attempted, etc.
+Note that in SpamTagger, the queue files are located at `/var/spamtagger/spool/exim_stage{1,2,4}/input/`. There will be 2 files, both starting with the Exim ID. The one ending `-D` contains the actual message data. The one ending with `-H` contains the Exim header information including how long it has been queued, when it was last attempted, etc.
 
 It is likely that you'll want to perform these actions in bulk from the output of `exiqgrep`, as mentioned above, and as demonstrated in these examples.
 
@@ -91,7 +91,7 @@ It is likely that you'll want to perform these actions in bulk from the output o
 Immediately try to deliver messages to `bob@domain.com`:
 
 ```
-/opt/exim4/bin/exiqgrep -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf -f "bob@domain.com" -i | xargs opt/exim4/bin/exim -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf -M
+/opt/exim4/bin/exiqgrep -C /var/spamtagger/spool/tmp/exim/exim_stage1.conf -f "bob@domain.com" -i | xargs opt/exim4/bin/exim -C /var/spamtagger/spool/tmp/exim/exim_stage1.conf -M
 ```
 
 This can be useful if the back-end server for that recipient had been offline, but is now up and you would like to deliver all queued messages as soon as possible.
@@ -99,7 +99,7 @@ This can be useful if the back-end server for that recipient had been offline, b
 Delete all messages queue in Stage 4 from the sender 'bob@domain.com':
 
 ```
-/opt/exim4/bin/exiqgrep -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf -f "bob@domain.com" -i | xargs opt/exim4/bin/exim -C /var/mailcleaner/spool/tmp/exim/exim_stage1.conf -Mrm
+/opt/exim4/bin/exiqgrep -C /var/spamtagger/spool/tmp/exim/exim_stage1.conf -f "bob@domain.com" -i | xargs opt/exim4/bin/exim -C /var/spamtagger/spool/tmp/exim/exim_stage1.conf -Mrm
 ```
 
 This can be useful if you did not have recipient verification set up correctly and have some messages for a user/domain that you know will never be delivered.
@@ -111,7 +111,7 @@ Messages are frozen when there is no possibility of delivery, for example if the
 The search flag `-z` will print only the frozen messages, then `-M` will queue it:
 
 ```
-/opt/exim4/bin/exiqgrep -C /usr/mailcleaner/etc/exim/exim_stage4.conf -i -z | xargs /opt/exim4/bin/exim -v -C /usr/mailcleaner/etc/exim/exim_stage4.conf -M
+/opt/exim4/bin/exiqgrep -C /usr/spamtagger/etc/exim/exim_stage4.conf -i -z | xargs /opt/exim4/bin/exim -v -C /usr/spamtagger/etc/exim/exim_stage4.conf -M
 ```
 
 ### Useful links
@@ -123,26 +123,26 @@ You can read some documentations on the web, one is easy to find and complete en
 Occasionally you may see that one of the databases fails to start. They can be checked with:
 
 ```
-/usr/mailcleaner/bin/check_db.pl -m --mycheck # On master
-/usr/mailcleaner/bin/check_db.pl -s --mycheck # On slave
+/usr/spamtagger/bin/check_db.pl -m --mycheck # On master
+/usr/spamtagger/bin/check_db.pl -s --mycheck # On slave
 ```
 
 If there is a problem, you can attempt an automatic repair with:
 
 ```
-/usr/mailcleaner/bin/check_db.pl -m --myrepair # On master
-/usr/mailcleaner/bin/check_db.pl -s --myrepair # On slave
+/usr/spamtagger/bin/check_db.pl -m --myrepair # On master
+/usr/spamtagger/bin/check_db.pl -s --myrepair # On slave
 ```
 
 or perhaps it needs to be updated:
 
 ```
-/usr/mailcleaner/bin/check_db.pl -m --update # On master
-/usr/mailcleaner/bin/check_db.pl -s --update # On slave
+/usr/spamtagger/bin/check_db.pl -m --update # On master
+/usr/spamtagger/bin/check_db.pl -s --update # On slave
 ```
 
-If that database fails to start after all of these actions, you may need to check the logs in `/var/mailcleaner/log/mysql_{master,slave}/mysql.log` to see what the issue is.
+If that database fails to start after all of these actions, you may need to check the logs in `/var/spamtagger/log/mysql_{master,slave}/mysql.log` to see what the issue is.
 
 ## Re-synchronize database
 
-It is possible for the Master and Slave databases to fall out of sync. There is a regular task which should run to try to correct this, and a watchdog which should alert you after several failures of this task to resolve the issue. If for some reason the problem persists, you can try to run `/usr/mailcleaner/bin/resync_db.pl`.
+It is possible for the Master and Slave databases to fall out of sync. There is a regular task which should run to try to correct this, and a watchdog which should alert you after several failures of this task to resolve the issue. If for some reason the problem persists, you can try to run `/usr/spamtagger/bin/resync_db.pl`.

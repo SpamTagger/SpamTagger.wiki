@@ -5,7 +5,7 @@ SpamTagger has two different APIs which are generally used for different purpose
 There are two SOAP API `wsdl` endpoints, available at : 
 
 ```
-https://localhost:5132/mailcleaner.wsdl
+https://localhost:5132/spamtagger.wsdl
 https://localhost:5132/soap/index.php?wsdl
 ```
 
@@ -13,12 +13,12 @@ By default, the SOAP interface is only available from localhost, but this can be
 
 The code for these endpoints serve as the documentation documentation, as directed below:
 
-### `https://localhost:5132/mailcleaner.wsdl`
+### `https://localhost:5132/spamtagger.wsdl`
 
 Listing of the functions
 
 ```
-/www/soap/mailcleaner.php
+/www/soap/spamtagger.php
 ```
 
 Definition of the functions
@@ -45,4 +45,5 @@ Definition of the functions
 
 The rest interface is defined in `/www/api/`.
 
-For your convenience, you can download the [API Documentation](https://cdn.mailcleaner.net/downloads/documentations/en/mailcleaner-api.tar.gz), extract it, then open `index.html` with a web browser.
+<!--
+For your convenience, you can download the [API Documentation](https://cdn.mailcleaner.net/downloads/documentations/en/mailcleaner-api.tar.gz), extract it, then open `index.html` with a web browser.-->

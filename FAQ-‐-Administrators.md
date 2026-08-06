@@ -4,7 +4,7 @@ See [General Administration and Maintenance Issues](https://github.com/SpamTagge
 
 If you need to find what happened to any messaging transiting SpamTagger, the first place to look is the results of a [`Management->Tracing`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Tracing) search.
 
-You will need to define at least the domain of a local user (recipient for inbound mail or sender for outbound mail) and can optionally provide their full address, an external address (the sender or recipient) and some other detail that might be logged by the Incoming MTA (eg. subject or hostname). This is needed in order to greatly speed up search results. If it is ever too restrictive (eg. you need to find all connections from a specific IP, regardless of the local address), you will need to search the logs (`/var/mailcleaner/log`) directly using `grep`. [See below](#Searching-text-logs). 
+You will need to define at least the domain of a local user (recipient for inbound mail or sender for outbound mail) and can optionally provide their full address, an external address (the sender or recipient) and some other detail that might be logged by the Incoming MTA (eg. subject or hostname). This is needed in order to greatly speed up search results. If it is ever too restrictive (eg. you need to find all connections from a specific IP, regardless of the local address), you will need to search the logs (`/var/spamtagger/log`) directly using `grep`. [See below](#Searching-text-logs). 
 
 If searched correctly, your desired email(s) should be listed. If it is not, it is possible that the message you were expecting has not arrived yet, it may have been rejected before the recipient was know (eg. if the IP was blacklisted), or you may have the incorrect search terms.
 
@@ -52,7 +52,7 @@ This provides the three options discussed above:
 
 #### Still too long?
 
-The first two options above will set a default line length to 5000000 (5 million) characters. This should be far an above any what any legitimate sender should ever use, however, it is still possible that it is too short for some badly configured MTAs. To set an even higher, or lower, value, you can write a number to the file `/var/mailcleaner/spool/mailcleaner/exim_max_line_length`
+The first two options above will set a default line length to 5000000 (5 million) characters. This should be far an above any what any legitimate sender should ever use, however, it is still possible that it is too short for some badly configured MTAs. To set an even higher, or lower, value, you can write a number to the file `/var/spamtagger/spool/spamtagger/exim_max_line_length`
 
 Then restart all 3 MTA (Exim) services.
 
@@ -142,7 +142,7 @@ See the info in the User's FAQ for normal false-positive reports. Note that for 
 If you would like to learn about the virus signature, you can search for it like:
 
 ```
-mailcleaner:~$ /opt/clamav/bin/sigtool --find-sigs=Sanesecurity.Malware.8890 --datadir=/var/mailcleaner/spool/clamav/ | /opt/clamav/bin/sigtool --decode-sigs
+spamtagger:~$ /opt/clamav/bin/sigtool --find-sigs=Sanesecurity.Malware.8890 --datadir=/var/spamtagger/spool/clamav/ | /opt/clamav/bin/sigtool --decode-sigs
 VIRUS NAME: Sanesecurity.Malware.8890
 TARGET TYPE: MAIL
 OFFSET: *
@@ -152,14 +152,14 @@ DECODED SIGNATURE:
 
 As shown here, leave off a `.UNOFFICIAL` suffix, if it exists and search by shorter strings, if you don't find anything. This first searches for the signature using `--find-sigs`, which returns the file that the rule is found in and a machine readable version of the rule. It is then piped to the `--decode-sigs` option which will show it in a human-readable form.
 
-Note that some newer rules (eg. in the `yara` format) are fairly human readable and you can just find the definition by locating which file the signature is in with `grep -R <signature> /var/mailcleaner/spool/clamav`, then browse that file.
+Note that some newer rules (eg. in the `yara` format) are fairly human readable and you can just find the definition by locating which file the signature is in with `grep -R <signature> /var/spamtagger/spool/clamav`, then browse that file.
 
-You can whitelist a pernicious signature by inserting it's name into a `.ign2` file within the signature directory `/var/mailcleaner/spool/clamav/`. DO NOT use an existing `.ign2` file, unless it is one you created. The existing files well be overwritten during signature updates. You need to restart `clamd` and `clamspamd` to apply the whitelist.
+You can whitelist a pernicious signature by inserting it's name into a `.ign2` file within the signature directory `/var/spamtagger/spool/clamav/`. DO NOT use an existing `.ign2` file, unless it is one you created. The existing files well be overwritten during signature updates. You need to restart `clamd` and `clamspamd` to apply the whitelist.
  
 You can manually scan a message or attachment again with `clamd` by either uploading it to the SpamTagger server or locating it's path in the content quarantine (as shown here):
 
 ```
-/opt/clamav/bin/clamdscan --config-file=/usr/mailcleaner/etc/clamav/clamd.conf /var/mailcleaner/spool/mailscanner/<date>/<exim-id>/<file>
+/opt/clamav/bin/clamdscan --config-file=/usr/spamtagger/etc/clamav/clamd.conf /var/spamtagger/spool/mailscanner/<date>/<exim-id>/<file>
 ```
 
 ## How to release a message from the Content Quarantine
@@ -172,7 +172,7 @@ When an attachment is stripped, the recipient will find that the email instead c
 
 You should request this ID from them if they did not already provide it. Then you  will be able to use it to search for the message in Management->Content Quarantine and use your judgement as to whether it is safe to release. Otherwise, you can search based on their recipient address (and the sender, if they provided it), but this increases the risk that you might accidentally release an attachment that should not have.
 
-If you need to inspect the item before releasing it, it will be located with a directory with the name of the ID (less the hostname) within `/var/mailcleaner/spool/mailscanner/quarantine`.
+If you need to inspect the item before releasing it, it will be located with a directory with the name of the ID (less the hostname) within `/var/spamtagger/spool/mailscanner/quarantine`.
 
 ## Configuring an SSL Certificate
 
@@ -222,10 +222,10 @@ Upon submitting, you will need to restart Apache on each node for the new certif
 
 ### Automating certificate updates
 
-There is a tool `/usr/mailcleaner/tools/update_cert.sh` which can automate the deployment of a new certificate by directly inserting into the correct fields of the database and restarting all necessary services. This script requires that the new full chain certificate be provided in a single file, as well as the private key in another and is called like:
+There is a tool `/usr/spamtagger/tools/update_cert.sh` which can automate the deployment of a new certificate by directly inserting into the correct fields of the database and restarting all necessary services. This script requires that the new full chain certificate be provided in a single file, as well as the private key in another and is called like:
 
 ```
-/usr/mailcleaner/tools/update_cert.sh /path/to/fullchain.pem /path/to/private.key
+/usr/spamtagger/tools/update_cert.sh /path/to/fullchain.pem /path/to/private.key
 ```
 
 You can add this procedure to any automation tools that you might use, such as with a post installation hook for Let's Encrypt's Certbot.
@@ -236,43 +236,43 @@ When you set the feature [`Configuration->Content Protection->Message format con
 
 You may have the occasional domain which has a legitimate use-case for sending these types of files. In fact, we will actually recommend that you have senders place attachments into a password-protected archiveif they are having a problem with it getting caught by another Content Protection rule, or a virus false-positive. In order to allow this, you can whitelist some domains so that this setting is not enforced.
 
-To do so, please connect to your SpamTagger server (if you use SpamTagger in cluster mode connect to the master). You will need to use the script `/usr/mailcleaner/bin/manage_wh_passwd_archives.sh` in order to add or remove these exceptions. 
+To do so, please connect to your SpamTagger server (if you use SpamTagger in cluster mode connect to the master). You will need to use the script `/usr/spamtagger/bin/manage_wh_passwd_archives.sh` in order to add or remove these exceptions. 
 
-To add `domain.tld` to the whitelist for this feature, use `/usr/bin/mailcleaner/manage_wh_passwd_archives.sh add domain.tld`.
+To add `domain.tld` to the whitelist for this feature, use `/usr/bin/spamtagger/manage_wh_passwd_archives.sh add domain.tld`.
 
-To remove `domain.tld` to the whitelist for this feature, use `/usr/mailcleaner/bin/manage_wh_passwd_archives.sh del domain.tld`
+To remove `domain.tld` to the whitelist for this feature, use `/usr/spamtagger/bin/manage_wh_passwd_archives.sh del domain.tld`
 
-For each server, you then need to restart the Filtering MTA (MailScanner). If you prefer to do it on command line of each machine with `/usr/mailcleaner/etc/init.d/mailscanner restart ms`.
+For each server, you then need to restart the Filtering MTA (MailScanner). If you prefer to do it on command line of each machine with `/usr/spamtagger/etc/init.d/mailscanner restart ms`.
 
 ## Whitelisting a sender or domain for HTML Controls
 
 Similar to the previous section, you can exempt specific domains from being checked for the [`Configuration->Content Protection->HTML controls`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#HTML-controls) checks that all other mail will be held to.
 
-To manage the whitelists for HTML controls use on the master node of your cluster, `/usr/mailcleaner/bin/manage_wh_html_controls.sh`.
+To manage the whitelists for HTML controls use on the master node of your cluster, `/usr/spamtagger/bin/manage_wh_html_controls.sh`.
 
-To add an address to the whitelist use `/usr/mailcleaner/bin/manage_wh_html_controls.sh add user@domain.tld`
+To add an address to the whitelist use `/usr/spamtagger/bin/manage_wh_html_controls.sh add user@domain.tld`
 
-To add a domain to the whitelist use `/usr/mailcleaner/bin/manage_wh_html_controls.sh add domain.tld`
+To add a domain to the whitelist use `/usr/spamtagger/bin/manage_wh_html_controls.sh add domain.tld`
 
-To delete an entry from the whitelist use `/usr/mailcleaner/bin/manage_wh_html_controls.sh del entry`
+To delete an entry from the whitelist use `/usr/spamtagger/bin/manage_wh_html_controls.sh del entry`
 
-To see all whitelists for this feature use `/usr/mailcleaner/bin/manage_wh_html_controls.sh show`
+To see all whitelists for this feature use `/usr/spamtagger/bin/manage_wh_html_controls.sh show`
 
-For each server, you then need to restart the Filtering MTA (MailScanner). If you prefer to do it on command line of each machine with `/usr/mailcleaner/etc/init.d/mailscanner restart ms`.
+For each server, you then need to restart the Filtering MTA (MailScanner). If you prefer to do it on command line of each machine with `/usr/spamtagger/etc/init.d/mailscanner restart ms`.
 
-## What do the values in `/etc/mailcleaner.conf/` mean?
+## What do the values in `/etc/spamtagger.conf/` mean?
 
-Except where specified (eg. cluster-related values), these settings are configured by `/usr/mailcleaner/scripts/installer/installer.pl` when you initially set up the machine (the script that runs on first login only). They should not be changed manually unless your really know what you are doing. Here is what they represent:
+Except where specified (eg. cluster-related values), these settings are configured by `/usr/spamtagger/scripts/installer/installer.pl` when you initially set up the machine (the script that runs on first login only). They should not be changed manually unless your really know what you are doing. Here is what they represent:
 
-* `SRCDIR` (default: /usr/mailcleaner) - This is the directory of the SpamTagger source repository. This should always be the default value. Historically it has been `/opt/mailcleaner`. That should now be a symlink to `/usr/mailcleaner` for compatibility. Most parts of the code will reference `$SRCDIR` to know the source home, or will use a relative path which makes this prefix irrelevant, however, this path has been the expected path for so long that some code and documentation is written to require it to be there. It would be very dangerous to change this.
-* `VARDIR` (default: /var/mailcleaner) - This is the SpamTagger data directory. It is where the logs, database data, and quarantines, as well as other flag files, etc. are located. Similar to the previous point, this should not be changed.
+* `SRCDIR` (default: /usr/spamtagger) - This is the directory of the SpamTagger source repository. This should always be the default value. Historically it has been `/opt/spamtagger`. That should now be a symlink to `/usr/spamtagger` for compatibility. Most parts of the code will reference `$SRCDIR` to know the source home, or will use a relative path which makes this prefix irrelevant, however, this path has been the expected path for so long that some code and documentation is written to require it to be there. It would be very dangerous to change this.
+* `VARDIR` (default: /var/spamtagger) - This is the SpamTagger data directory. It is where the logs, database data, and quarantines, as well as other flag files, etc. are located. Similar to the previous point, this should not be changed.
 * `STHOSTNAME` - This is the hostname of the appliance you are connected to. It is set up by `` and is use in various places.
 * `HELONAME` - Similar to the previous point, this is a customizable value to be used just for the HELO name in the SMTP banner.
 * `HOSTID` - The unique ID for this host within a cluster. This is also set in `installer.pl`. Enterprise licenses are provided which expect a specific HOST ID and if you want to substitute out a clone of the machine, it will need the same ID.
 * `DEFAULTDOMAIN` - Optional setting, [as configured and described here](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface/#default-domain).
 * `ISMASTER` - Boolean (Y or N) indicating if this machine serves as the master node within a cluster.
-* `MASTERIP` - Required for Slave nodes only. This is the IP or hostname of the Master node (configured with `/usr/mailcleaner/scripts/configuration/slaves.pl`).
-* `MASTERPWD` - Required for Slave nodes only. This is the database password of the Master node (configured with `/usr/mailcleaner/scripts/configuration/slaves.pl`).
+* `MASTERIP` - Required for Slave nodes only. This is the IP or hostname of the Master node (configured with `/usr/spamtagger/scripts/configuration/slaves.pl`).
+* `MASTERPWD` - Required for Slave nodes only. This is the database password of the Master node (configured with `/usr/spamtagger/scripts/configuration/slaves.pl`).
 * `MYMAILCLEANERPWD` - The local database password for this host. On the master node, this will match the `MASTERPWD`, but this is not necessarily true for the slaves.
 * `CLIENTID` - For Enterprise Edition, this is the Client ID you entered when registering. It will be used to fetch premium updates.
 * `RESELLERID` - Same as previous for the Reseller ID value.
@@ -304,7 +304,7 @@ For 'Authentication' you can substitute the Bind User with the user you are tryi
 If you have access to SpamTagger via SSH, but not HTTP(S), you can set up a tunnel to it from whatever machine has SSH access. This can be done like:
 
 ```
-ssh root@mailcleaner.remote.host -L 4443:localhost:443
+ssh root@spamtagger.remote.host -L 4443:localhost:443
 ```
 
 Then you should be able to access the WebUI via the tunnel if you connect to port 4443 on the machine where the tunnel was set up. If this was your localhost, for example, you can point your browser to:
@@ -357,25 +357,25 @@ It is best to set a temporary password then login and immediately change it so t
 ### Average mail scan time for spamassassin in seconds
 
 ```
-egrep -o -e "[[:digit:]]+\.[[:digit:]] seconds" /var/mailcleaner/log/mailscanner/spamd.log | egrep -o "[[:digit:]]+\.[[:digit:]]" | awk '{ sum += $1; n++} END { if (n > 0) print sum / n; }'
+egrep -o -e "[[:digit:]]+\.[[:digit:]] seconds" /var/spamtagger/log/mailscanner/spamd.log | egrep -o "[[:digit:]]+\.[[:digit:]]" | awk '{ sum += $1; n++} END { if (n > 0) print sum / n; }'
 ```
 
 ### Number of messages accepted at Stage 1 (Incoming MTA)
 
 ```
-grep -e "<=" /var/mailcleaner/log/exim_stage1/mainlog | wc -l
+grep -e "<=" /var/spamtagger/log/exim_stage1/mainlog | wc -l
 ```
 
 ### Number of messages refused at Stage 1 (Incoming MTA)
 
 ```
-grep -e "rejected RCPT" /var/mailcleaner/log/exim_stage1/mainlog | wc -l
+grep -e "rejected RCPT" /var/spamtagger/log/exim_stage1/mainlog | wc -l
 ```
 
 ### Number of messages analyzed by MailScanner
 
 ```
-grep -e "Profiled SpamCheck" /var/mailcleaner/log/mailscanner/infolog | wc -l
+grep -e "Profiled SpamCheck" /var/spamtagger/log/mailscanner/infolog | wc -l
 ```
 
 ## Resize the hard drive partitions
@@ -388,10 +388,10 @@ fdisk -l
 
 If you have recently increased the disk size and the full size does not yet show up, you will need to reboot.
 
-The partition will need to be unmounted in order to resize it. If you want to resize the root partition, this means that you need to mount it from a recovery partition/image. For the `/var` partition, you can simply stop mailcleaner with:
+The partition will need to be unmounted in order to resize it. If you want to resize the root partition, this means that you need to mount it from a recovery partition/image. For the `/var` partition, you can simply stop spamtagger with:
 
 ```
-/usr/mailcleaner/etc/init.d/mailcleaner stop
+/usr/spamtagger/etc/init.d/spamtagger stop
 ```
 
 then unmount that partition. If you aren't sure of the partition name, you can check with `lsblk`. It should most likely be `/dev/sda3` or `/dev/vda3`.

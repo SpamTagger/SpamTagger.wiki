@@ -1,12 +1,12 @@
 The SpamTagger firewall dynamically generates the `iptables` configuration upon restart by creating the necessary default ports for the machine's local network, as well as by dumping the rules configured in the `external_accesses` table of the `mc_config` database (on the master node). You can access this table by running:
 
 ```
-/usr/mailcleaner/bin/mc_mysql -m mc_config
+/usr/spamtagger/bin/mc_mysql -m mc_config
 ```
 
 from the master node.
 
-If you change the SpamTagger server's firewall rules with `iptables` directly, the changes will only be temporary and will be removed on next reboot. The generation of the these rules is done by `/usr/mailcleaner/bin/dump_firewall.pl`.
+If you change the SpamTagger server's firewall rules with `iptables` directly, the changes will only be temporary and will be removed on next reboot. The generation of the these rules is done by `/usr/spamtagger/bin/dump_firewall.pl`.
 
 ## Adding a firewall rule permanently
 
@@ -25,7 +25,7 @@ iptables -A INPUT -s 192.168.0.1/32 -p tcp -m tcp --dport 22 -j ACCEPT
 This rule will get loaded upon restart the firewall:
 
 ```
-/usr/mailcleaner/etc/init.d/firewall restart
+/usr/spamtagger/etc/init.d/firewall restart
 ```
 
 This is how some of the setting in the administrator interface, such as access to the [web interface](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Web-interface) itself, is enabled.

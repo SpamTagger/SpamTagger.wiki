@@ -1,6 +1,6 @@
 # SpamTagger Installation
 
-SpamTagger is distributed using pre-built VM images for most major virtual hosting environments. You can download these images from [here](https://www.mailcleaner.org/latest-downloads/).
+SpamTagger will be distributed using pre-built VM images for most major virtual hosting environments.<!-- You can download these images from [here](https://spamtagger.org/downloads/).-->
 
 After the download is complete, extract the archive and follow the instructions bundled with your release. For most hypervisors, this will simply mean creating a new VM in your hypervisor software and pointing it to the extracted disk image. For the QCOW2 image, you can optionally re-size and re-name the image using the provided configuration script.
 

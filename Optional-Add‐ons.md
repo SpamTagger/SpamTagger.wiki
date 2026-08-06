@@ -1,6 +1,6 @@
 SpamTagger has a number of additional commercial add-ons which are available to Community and Enterprise Edition users. These are features that we are re-selling on behalf of third parties.
 
-In order to make your SpamTagger options installation easier, we provided an interactive script you can found in your SpamTagger nodes at `/usr/mailcleaner/install/install_options.sh`.
+In order to make your SpamTagger options installation easier, we provided an interactive script you can found in your SpamTagger nodes at `/usr/spamtagger/install/install_options.sh`.
 
 Currently, we support the installation of the following options:
 
@@ -12,7 +12,7 @@ Currently, we support the installation of the following options:
 
 To install an option, make sure you have the licenses provided by our sales department for the corresponding option. Keep this information confidential and do not share it.
 
-To install an option, simply run the script with the option of your choice, all in lowercase. For example: `/usr/mailcleaner/install/install_options.sh --spamhaus`.
+To install an option, simply run the script with the option of your choice, all in lowercase. For example: `/usr/spamtagger/install/install_options.sh --spamhaus`.
 
 Here is the license information **requested** interactively after launching the script:
 * **ESET**:
@@ -27,19 +27,16 @@ A private **token** (which will allows your SpamTagger's to query the SpamHaus R
 You need to be using latest patch level and to have registered your appliance. For Community Edition users, the option to allow the reporting of anonymous statistics must be activated, and the necessary ports must be open on your firewall.
 
 ## RBL Configuration
-For RBLs configuration when installed, please refer to: https://support.mailcleaner.net/boards/3/topics/54-how-to-set-up-rbls
+For RBLs configuration when installed, please refer [here](https://github.com/SpamTagger/SpamTagger/wiki/RBLs#rbl-activation-at-different-stages).
 
 ## Troubleshooting
 
-If you're facing any issues during the installation, please contact us :
-
-* For Community Edition Add-ons, please open a [GitHub Issue](https://github.com/SpamTagger/SpamTagger/issues) for general inquiries, or email `support@mailcleaner.net` for licensing concerns.
-* For Enterprise Edition, please open a [support ticket](http://support.mailcleaner.net) for priority support with all issues.
+If you're facing any issues during the installation, please open a [GitHub Issue](https://github.com/SpamTagger/SpamTagger/issues).
 
 Please provide these details when contacting us:
 
 * The output of the script
-* The log file created into your SpamTagger at `/tmp/mc_install_options.log`
+* The log file created into your SpamTagger at `/tmp/st_install_options.log`
 
 ## Legacy Add-ons
 

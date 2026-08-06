@@ -5,7 +5,7 @@ SpamTagger uses SNMP for internal monitoring (eg. the machine status/statistics 
 SpamTagger has a dedicated MIB that can be accessed at:
 
 ```
-https://[your mailcleaner]/admin/downloads/MAILCLEANER-MIB.txt
+https://[your spamtagger]/admin/downloads/MAILCLEANER-MIB.txt
 ```
 
 This SNMP MIB describes the available data, including daily counts and statistics, spool level, process statuses, versions, etc.
@@ -28,10 +28,12 @@ SNMP v1 and v2c are supported.
 
 Note that if you are using **Paessler MIB importer** for importing the MIB, notes that the importer adds a trailing ".0" to every OID in the file. Removing all of them with a text editor will resolve the case.
 
+<!--
 ## Nagios
 
 There is an unofficial [Nagios plugin for SpamTagger](https://exchange.nagios.org/directory/Plugins/Email-and-Groupware/check_mailcleaner/details)
 
+-->
 ## Example shell script
 
 This is a shell script provided by the community in order to checks the SpamTagger overall status using SNMP values without the need for a dedicated SNMP monitoring tool:
@@ -50,8 +52,6 @@ This is a shell script provided by the community in order to checks the SpamTagg
 #
 
 : <<'SNMP-DOCUMENTATION'
-Source: http://www.mailcleaner.org/doku.php/documentation:snmp_monitoring
-
 
 Here are the few more traps provided by SpamTagger:
 
@@ -112,7 +112,7 @@ Here are the few more traps provided by SpamTagger:
 SNMP-DOCUMENTATION
 
 # Default values
-COMMUNITY="mailcleaner"
+COMMUNITY="spamtagger"
 MC_HOST="127.0.0.1"
 VERBOSE="0"
 

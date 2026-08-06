@@ -14,7 +14,7 @@ In SpamTagger, there are several features which allow for policies on a hostname
 * Services->Web interfaces->Allowed IP/ranges
 * Services->SNMP monitoring->Allowed IP/ranges
 * Services->Database->Allowed IP/ranges
-* /var/mailcleaner/spool/mailcleaner/full_whitelisted_hosts.list
+* /var/spamtagger/spool/spamtagger/full_whitelisted_hosts.list
 
 ## Hostnames
 
@@ -56,31 +56,12 @@ The available shorthands are:
 * /mx - Resolves the A and AAAA records for all MX entries for that hostname
 * /spf - Resolves the A and AAAA for all allowed SPF hosts. Ignores fails and softfails.
 
-Here is an example for each:
+Here is an example for each at the time of writing:
 
-* mailcleaner.net/a  __expands to__  193.246.63.192
-* mailcleaner.net/aaaa  __expands to__  2001:918:ffd1:0:5054:ff:fef8:e218
-* mailcleaner.net/mx  __expands to__  193.246.63.99
-193.246.63.102
-2001:918:ffd1:0:2000:0:2000:99
-195.176.194.13
-195.176.194.32
-193.246.63.97
-2001:918:ffd1:0:2000:0:3000:97
-* mailcleaner.net/spf __expands to__ 195.176.194.0/24
-195.81.131.64/27
-193.246.63.0/24
-195.65.49.0/24
-194.6.183.0/24
-194.158.17.0/26
-2001:0918:FFD1::/48
-62.50.76.40/29
-62.133.56.0/24
-62.50.76.16/28
-194.150.21.200/29
-62.50.74.80/28
-195.143.101.0/26
-62.50.73.144/28
+* spamtagger.org/a  __expands to__  185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153
+* spamtagger.org/aaaa  __expands to__  2606:50c0:8000::153 2606:50c0:8001::153 2606:50c0:8002::153 2606:50c0:8003::153
+* spamtagger.org/mx  __expands to__  149.56.225.6
+* spamtagger.org/spf __expands to__ 149.56.225.6 167.114.94.242 173.209.55.196
 
 Every time the relevant configuration file is dumped, it will expand all of these shorthands to a set of IP ranges and will remove any duplicates before writing the configuration file. As a result, if the DNS information changes, it will take until the next service restart for these changes to be noticed. Services are restarted at least once nightly during the update and log rotation cycle.
 
@@ -88,7 +69,7 @@ If you would like to test these shorthands before saving them, there is a script
 
 
 ```
-Usage: /usr/mailcleaner/bin/dns_lookup.pl [a|aaaa|mx|spf] domain <ip>
+Usage: /usr/spamtagger/bin/dns_lookup.pl [a|aaaa|mx|spf] domain <ip>
 
   	a		query A record
   	aaaa	query AAAA record

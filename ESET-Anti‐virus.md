@@ -9,7 +9,7 @@ During the creation of the ESET MSP account, take note of your password, you wil
 To install, run:
 
 ```
-/usr/mailcleaner/install/install_options.sh --eset
+/usr/spamtagger/install/install_options.sh --eset
 ```
 
 When requested, provide your ESET MSP username (email address) and your 9 character key. Note that this step will validate that the username and key are formatted correctly, but verification that they are valid will not come until the end.
@@ -29,7 +29,7 @@ apt-get install -f
 *and run the installation script again with '--reinstall' as the second option:*
 
 ```
-/usr/mailcleaner/install/install_options.sh --eset --reinstall
+/usr/spamtagger/install/install_options.sh --eset --reinstall
 ```
 
 Otherwise, you will be asked to provide your password. This is the password for your ESET MSP account. Activation will take a moment.
@@ -50,7 +50,7 @@ echo 'update scanner set active = 0 where name = "esetsefs";' | mc_mysql -m mc_c
 then restart MailScanner on each:
 
 ```
-/usr/mailcleaner/etc/init.d/mailscanner restart
+/usr/spamtagger/etc/init.d/mailscanner restart
 ```
 
 Next, if you would like to remove the package completely:

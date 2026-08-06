@@ -21,7 +21,7 @@ If you want to disable a rule, it is best to set its score to 0.001. This will c
 
 If you do want to disable the rule completely, you would instead set the score to `0.0`, which will cause it not to be evaluated. Note that if there are other `meta` rules (discussed below) which depend on this rule, then it will not be possible for them to trigger either. This is another good reason to leave it with a score of `0.001`.
 
-To do either of these actions globally, you will need to create a score adjustment in a custom file in `/usr/mailcleaner/share/spamassassin` (`/usr/mailcleaner/share/newsld/siteconfig` for newsletter rules). 
+To do either of these actions globally, you will need to create a score adjustment in a custom file in `/usr/spamtagger/share/spamassassin` (`/usr/spamtagger/share/newsld/siteconfig` for newsletter rules). 
 
 These files are read in lexical order (numeric, then alphabetical), and the last instance of `score RULE_NAME` will be used, so it is important that your custom file be very late in that order (especially after `99_mc_custom_rules.cf` for Enterprise Edition). Since all of our provided rule are prepended with a number for sorting purposes, we will assume that you are using a file like `my_custom_scores.cf` to ensure that yours comes last.
 
@@ -47,7 +47,7 @@ It is possible to mimic what the domain override mechanism is doing in order to 
 
 Creating a custom rule should be done carefully. Creating too many rules, or clumsy rules with complicated Regular Expressions can slow down the filtering process and cause your SpamTagger to have worse performances. A rule that is not created carefully can also hit many messages that it was not intended to hit and could result in way more false-positives (or false-negatives for a rule with a negative score).
 
-As mentioned in the previous section, you will need to create your rules in custom file in `/usr/mailcleaner/share/spamassassin` (`/usr/mailcleaner/share/newsld/siteconfig` for newsletter rules). These files are read in lexical order, so if you will be creating a `meta` rules, dependent on other existing rules, you should use a file that is sorted after the file where those rules are defined.
+As mentioned in the previous section, you will need to create your rules in custom file in `/usr/spamtagger/share/spamassassin` (`/usr/spamtagger/share/newsld/siteconfig` for newsletter rules). These files are read in lexical order, so if you will be creating a `meta` rules, dependent on other existing rules, you should use a file that is sorted after the file where those rules are defined.
 
 ### Rule formatting
 
@@ -207,7 +207,7 @@ describe NO_FREEMAIL_FOR_BOB      Negate ST_FREEMAIL for bob@domain.com
 
 ## Testing rules
 
-To test if a new rule would have hit the email that you are targetting, you can copy that email to SpamTagger, or find the path to it in the Quarantine (`/var/mailcleaner/spam/...`). You can then run the email directly against a specific rule file (and standard rules) using:
+To test if a new rule would have hit the email that you are targetting, you can copy that email to SpamTagger, or find the path to it in the Quarantine (`/var/spamtagger/spam/...`). You can then run the email directly against a specific rule file (and standard rules) using:
 
 ```
 /usr/local/bin/spamassassin -p rules_file.cf < email.eml
@@ -216,14 +216,14 @@ To test if a new rule would have hit the email that you are targetting, you can 
 Or you can simulate the real SpamTagger scan by testing against all the rules
 
 ```
-/usr/local/bin/spamassassin --siteconfigpath=/usr/mailcleaner/share/spamassassin/ -t -d < email.eml
+/usr/local/bin/spamassassin --siteconfigpath=/usr/spamtagger/share/spamassassin/ -t -d < email.eml
 ```
 
 ## LOTS_OF_MONEY rules
 
 There are several rules associated with the main rule `LOTS_OF_MONEY`. It is generally considered to be pretty suspicious for users to receive emails quoting specific high value money figures, so these are generally very good rules to have. However, you may have one or more people in the company who regularly deal with invoices or other emails which end up getting hit by these rules. Because of this, there is a built-in (but hidden) feature to address this.
 
-On each node of a cluster, add the recipient addresses or domains for the users who are encountering this problem into this file: `/usr/mailcleaner/share/spamassassin/mails_without_LOM`. This will cause 2.0 points to be removed any time one of these rules hits for one of those recipients. This is a little simpler than having to create your own custom rules or overrides. 
+On each node of a cluster, add the recipient addresses or domains for the users who are encountering this problem into this file: `/usr/spamtagger/share/spamassassin/mails_without_LOM`. This will cause 2.0 points to be removed any time one of these rules hits for one of those recipients. This is a little simpler than having to create your own custom rules or overrides. 
 
 ## Applying the new rules
 
@@ -232,5 +232,5 @@ If you have a cluster, make sure that you synchronize your custom file between a
 The new rules will not take effect until the SpamC daemon (`spamd`) has been restarted. You can do this from [`Monitoring->status`](https://github.com/SpamTagger/SpamTagger/wiki/Administrator-Interface#Status) by clicking the restart icon next to "SpamAssassin Daemon" in the services list, or with:
 
 ```
-/usr/mailcleaner/etc/init.d/spamd restart
+/usr/spamtagger/etc/init.d/spamd restart
 ```
