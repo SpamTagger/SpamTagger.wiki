@@ -185,19 +185,19 @@ Links to a request form for a Enterprise Edition Trial if you are not already si
 #### Free trial for SpamTagger options (Enterprise Edition) / Get commercial Add-ons (Community Edition)
 
 Links to the relevant contact form to try one or more of our commercial options.
-
+<!--
 #### Register for Enterprise Edition
 
-Form to submit registration details for Enterprise Edition. This form executes `/usr/mailcleaner/bin/register_mailcleaner.sh` which will use the authentication details to download some features and theming changes immediately, enable premium support SSH keys and 
+Form to submit registration details for Enterprise Edition. This form executes `/usr/spamtagger/bin/register_spamtagger.sh` which will use the authentication details to download some features and theming changes immediately, enable premium support SSH keys and 
 
 #### Register for Community Edition
 
-Form to register your machine for Community Edition. This form executes `/usr/mailcleaner/bin/register_ce.sh` which, once enabled, will allow for downloading of bayes data and uploading of anonymous statistics.
+Form to register your machine for Community Edition. This form executes `/usr/spamtagger/bin/register_ce.sh` which, once enabled, will allow for downloading of bayes data and uploading of anonymous statistics.
 
 #### Unregister your SpamTagger
 
-This will unregister from either Enterprise Edition or Community Edition. This form will execute `/usr/mailcleaner/bin/unregister_mailcleaner.sh`. In either case, it will send a request to the SpamTagger registration servers. For Enterprise Edition it will also remove the premium support SSH keys, revert theming to Community Edition and remove proprietary RBLs and data sources.
-
+This will unregister from either Enterprise Edition or Community Edition. This form will execute `/usr/spamtagger/bin/unregister_spamtagger.sh`. In either case, it will send a request to the SpamTagger registration servers. For Enterprise Edition it will also remove the premium support SSH keys, revert theming to Community Edition and remove proprietary RBLs and data sources.
+-->
 ## General Settings
 
 ### Defaults
@@ -208,8 +208,9 @@ Global settings for the installation.
 
 This is the default language for the User Interface prior to selecting a language at login. Note that the Admin interface is only available in English.
 
-Note: SpamTagger accepts community translations via [Weblate](https://hosted.weblate.org/projects/mailcleaner/)
-
+<!--
+Note: SpamTagger accepts community translations via [Weblate](https://hosted.weblate.org/projects/spamtagger/)
+-->
 #### Default domain
 
 This is the domain that will be assumed if a user tries to login without providing a domain. eg. If this is set to 'domain.com' and the user just enters the username 'alice', it will attempt to authenticate as 'alice@domain.com'.
@@ -418,7 +419,7 @@ LDAP server - The IP or hostname of the LDAP server to be queried. If the server
 
 Base DN - This is the 'Distinguised Name' for the domain within the LDAP directory. Usually this is something like: `DC=MyDomain,DC=COM` or `DC=MyDomain,DC=local` if your domain were `mydomain.com`, but it can be more complicated.
 
-Bind User - This is the LDAP username that SpamTagger will authenticate with. It needs to be a user that can read that domain's directory, but it does not require write permissions or any other special permissions. It is recommended that you create a dedicated user account so that you can limit the level of access. This username may be required to be prefixed according to the structure of your directory, eg. `mydomain\mailcleaner` if the username is `mailcleaner` within the `mydomain` unit.
+Bind User - This is the LDAP username that SpamTagger will authenticate with. It needs to be a user that can read that domain's directory, but it does not require write permissions or any other special permissions. It is recommended that you create a dedicated user account so that you can limit the level of access. This username may be required to be prefixed according to the structure of your directory, eg. `mydomain\spamtagger` if the username is `spamtagger` within the `mydomain` unit.
 
 Bind password - This is the password for the above bind user. Note that this password is not hashed in the database because it is needed to be in plain-text for Exim to be able to authenticate with it. Any admin with access to this domain in the WebUI or access to the SQL database directly will be able to see it. This is another reason why it is best use a dedicated user account.
 
@@ -442,8 +443,9 @@ These preferences define the default settings for users of the domain. Most can 
 
 This is the default user interface and quarantine summary language for the domain. This does not override the default language of the user interface landing page (as defined in Configuration->General settings->Defaults) since the domain is not known by the time that page is loaded, but it will apply after the user logs in.
 
-Note: SpamTagger accepts community translations via [Weblate](https://hosted.weblate.org/projects/mailcleaner/).
-
+<!--
+Note: SpamTagger accepts community translations via [Weblate](https://hosted.weblate.org/projects/spamtagger/).
+-->
 #### Group user's quarantines
 
 This setting allows for multiple email addresses to be mapped to a single user account. When this is enabled, you can manually map 'Address Groups' via Management->Users', or have them automatically mapped by LDAP by selecting it as the Address Verification method, above. See the Management->Users section below for details on this behavior.
@@ -668,7 +670,7 @@ When this option is selected, you just need to ensure that the TXT record which 
 
 This will set up a unique key for the domain you are currently configuring. It will also list the following options:
 
-Selector - This is the further subdomain that will be prefixed to the `_domainkey` subdomain (eg. selector `mailcleaner` for domain `domain.com` would result in a TXT record for `mailcleaner._domainkey.domain.com`). This allows you to set up unique keys for different sources that also preform DKIM signing for your domain, without needing to share the private key.
+Selector - This is the further subdomain that will be prefixed to the `_domainkey` subdomain (eg. selector `spamtagger` for domain `domain.com` would result in a TXT record for `spamtagger._domainkey.domain.com`). This allows you to set up unique keys for different sources that also preform DKIM signing for your domain, without needing to share the private key.
 
 Private key - This is the RSA private key that will be used to DKIM sign messages. You can paste one, if you like, or just click `Generate new private key...`.
 
